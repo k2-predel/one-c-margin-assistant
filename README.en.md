@@ -1,6 +1,20 @@
 # Gross margin assistant for 1C exports
 
-[Русский](README.md) · [Sample CSV](sample.csv) · [Drandidis-AI demonstration](https://drandidis-ai.ru/solution-one-c.html#report-margin)
+[Live demo](https://k2-predel.github.io/one-c-margin-assistant/) · [Codex skill](skills/one-c-financial-analyst/) · [Sample CSV](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [Русский](README.md)
+
+## Codex skill for 1C financial analysis
+
+The [one-c-financial-analyst skill](skills/one-c-financial-analyst/SKILL.md) compares periods, identifies unprofitable orders and traces changes in gross profit to source documents. It includes a [three-month sample](skills/one-c-financial-analyst/sample.csv). CSV and TSV analysis uses Python 3.10+ and the standard library. Optional [Excel dependencies](skills/one-c-financial-analyst/scripts/requirements.txt) support reading flat XLSX sheets and writing an executive workbook with a chart and line items.
+
+```text
+$skill-installer Install https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-financial-analyst
+```
+
+In a new Codex chat, try `$one-c-financial-analyst Compare December and October 2026 in the bundled sample. Explain why the margin went up while gross profit fell. Show the document and produce an Excel report.`
+
+The scripts read files locally. Command output may enter the Codex conversation. Use anonymized data and keep real exports out of GitHub.
+
+## Web application
 
 Download [demo.html](demo.html) and open it locally in a modern browser. Alternatively, open `index.html` in the complete project folder. The interface and the question classifier use Russian. No server, API key, installation or connection to a live 1C database is needed.
 

@@ -2,6 +2,9 @@
 !sample.csv
 *.tsv
 *.txt
+!skills/one-c-financial-analyst/scripts/requirements.txt
+__pycache__/
+*.py[cod]
 *.xls*
 *.zip
 *.pdf
