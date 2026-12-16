@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="355" viewBox="0 0 1060 355" role="img" aria-labelledby="t d">
+<title id="t">Влияние возврата на валовую маржу</title>
+<desc id="d">Вместо 28 тысяч рублей прибыли при марже 28 процентов получаем 20 тысяч при 25 процентах для насосов и 24 тысячи при 30 процентах для редукторов.</desc>
+<rect width="1060" height="355" rx="24" fill="#102235"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#f3f6f7">
+<g transform="translate(40 28)"><path fill="#ff875a" d="M0 0h12a12 12 0 0 1 0 24H0V9h6v9h6a6 6 0 0 0 0-12H0Z"/><text x="34" y="20" font-size="21" font-weight="bold">Drandidis AI</text></g>
+<text x="1018" y="47" text-anchor="end" fill="#82dccc" font-size="16" letter-spacing="2">ВЫГРУЗКА 1С  /  УЧЕБНЫЙ ПРИМЕР</text>
+<text x="40" y="109" font-weight="bold" font-size="36" letter-spacing="-1">Вернули на 20 000 ₽. Что стало с прибылью?</text>
+<path d="M40 135H1020M40 202H1020M40 268H1020" stroke="#334559"/>
+<g font-size="23"><text x="40" y="177">До возврата</text><text x="40" y="243">Вернули два насоса</text><text x="40" y="309">Вернули два редуктора</text></g>
+<g stroke-width="14" stroke-linecap="round"><path d="M356 169h350" stroke="#8ba4bb"/><path d="M356 235h250" stroke="#ff875a"/><path d="M356 301h300" stroke="#76d9cb"/></g>
+<g font-size="25" text-anchor="end"><text x="888" y="177">28 000 ₽</text><text x="888" y="243">20 000 ₽</text><text x="888" y="309">24 000 ₽</text></g>
+<g font-size="31" font-weight="bold" text-anchor="end"><text x="1018" y="178">28%</text><text x="1018" y="244" fill="#ff875a">25%</text><text x="1018" y="310" fill="#76d9cb">30%</text></g>
+</g></svg>

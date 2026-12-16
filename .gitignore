@@ -1,0 +1,12 @@
+*.csv
+!sample.csv
+*.tsv
+*.txt
+*.xls*
+*.zip
+*.pdf
+*.log
+.env*
+node_modules/
+private/
+data/

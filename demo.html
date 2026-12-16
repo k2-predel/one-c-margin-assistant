@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g986OChoLW7BNsz8AFPtSXSyg2yLqgwmhioh5wz0zKU=' 'sha256-YMeUmF/La/GxBI8lqSTEwvgtO5esfdEDQ+dQKcH0tg0=' 'sha256-uEzrPTmBEoI/d+7F12WDGYSQZORo58n8loEmhRofCj8='; style-src 'sha256-5BEXdawj7YonrmsGqOoTwTYRKO770VlKhpzVBli6d3Y='; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Маржа по данным 1С · Ассистент Drandidis-AI</title>
+<style>:root{--ink:#112538;--soft:#516475;--paper:#f6f7f5;--line:#d5deda;--hot:#ff8659;--mint:#77dccc}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 'Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1150px,92%);margin:auto}
+a{color:inherit;text-underline-offset:4px}button,input,select{font:inherit;color:inherit}
+button,summary{cursor:pointer}button{background:none;border:none;padding:0;transition:background .18s,transform .18s}button:hover{color:#874020}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #1783b6;outline-offset:3px}button:disabled{opacity:.45;cursor:default}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar,.top-tools,.row,.intro,.play,.query,.chips,footer,.filters,.pages{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.bar{min-height:75px;padding:12px 0}
+.brand{font-size:23px;font-weight:750;display:flex;align-items:center;letter-spacing:-.055em;text-decoration:none}
+.brand svg{margin-right:10px}.brand span{color:#bb4920;margin-left:4px}
+.status{color:#256252;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:8px;margin-right:12px}
+.status:before{content:'';width:7px;height:7px;border-radius:50%;background:#12866b;box-shadow:0 0 0 4px #dff3ea}
+.under,footer a{text-decoration:underline;text-decoration-color:#9cacae;text-underline-offset:4px;font-weight:600;font-size:14px}
+.navBtn,.action,.pages button{font-weight:620;font-size:15px;padding:11px 20px;border-radius:12px}
+.navBtn,.pages button{background:var(--ink);color:white}.navBtn:hover,.pages button:hover{background:#294461;color:white}
+.intro{align-items:flex-end;margin:38px 0 23px}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.105em;text-transform:uppercase;color:var(--soft);margin:0 0 10px}
+h1,h2,p{margin:0}h1{font-size:clamp(35px,4.35vw,62px);font-weight:650;letter-spacing:-.055em;line-height:1.04}
+.source{display:grid;font-size:14px;color:var(--soft);text-align:right;gap:3px;overflow-wrap:anywhere;max-width:100%}.source span:first-child{color:var(--ink);font-weight:650}
+.play{justify-content:flex-start;gap:12px;margin:18px 0 21px;font-size:14px}.play>span{font-weight:680}
+#options{display:flex;gap:3px;flex-wrap:wrap;border:1px solid #dfe4e2;background:#e8ece9;border-radius:14px;padding:4px}
+#options button{border-radius:10px;padding:8px 13px;font-size:14px;font-weight:560}
+#options button:hover{background:#ffffff80}#options [aria-pressed=true]{color:var(--ink);box-shadow:0 2px 6px #10253016;background:#fff}
+#ask label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.query{flex-wrap:nowrap;gap:10px;padding:8px 8px 8px 19px;background:white;border-radius:18px;border:1px solid #bdcbc9;box-shadow:0 8px 16px -12px #16304022}
+.query:focus-within{border-color:#3276a5}.query input{flex:1;min-width:0;font-size:clamp(17px,1.8vw,22px);font-weight:520;letter-spacing:-.025em;border:0;background:transparent;padding:5px}
+.query input:focus{outline:none}.action{padding:14px 29px;background:var(--hot);color:#142333;font-weight:700;box-shadow:inset 0 -2px 0 #9c3e1a3b}
+.action:hover{background:#ffa17e;color:var(--ink)}
+.chips{justify-content:flex-start;gap:5px 16px;padding:11px 0 14px}
+.chips button{color:#41586c;font-size:14px;border-bottom:1px dotted #93a2a3}.chips button:hover{color:#95320e;border-color:currentColor}
+details{border-top:1px solid var(--line)}
+summary{font-size:15px;padding:16px 0;font-weight:620}
+summary span{font-size:14px;color:var(--soft);margin-left:7px;font-weight:400}
+details p,#scope{max-width:84ch;color:var(--soft);margin:0 0 14px;font-size:15px}
+#settings summary{padding:11px 0 16px}
+.filters{justify-content:flex-start;gap:12px;padding:2px 0 18px;align-items:end}
+.filters label{font-size:13px;flex:1;min-width:135px;color:var(--soft)}
+.filters input,.filters select{display:block;width:100%;margin-top:5px;border:1px solid #bfd0ce;color:var(--ink);font-size:14px;padding:10px 6px;height:44px;background:white;border-radius:10px}
+.filters button{margin-bottom:13px}
+.result{display:grid;grid-template-columns:1.55fr .86fr .68fr;align-items:center;gap:0 3%;background:radial-gradient(ellipse at 63% 90%,#15354a 0%,transparent 60%),#0e2032;border-radius:26px;padding:32px 4%;color:#fff;box-shadow:0 20px 34px -27px #14304980}
+.answer{grid-row:span 2;min-width:0;overflow-wrap:anywhere}
+.answer .eyebrow{color:var(--mint);margin:0 0 18px}
+h2{font-size:clamp(25px,2.4vw,36px);line-height:1.14;letter-spacing:-.034em;font-weight:630}
+.answer h2{font-size:clamp(27px,2.8vw,42px);line-height:1.08;letter-spacing:-.042em;text-wrap:balance}
+#detail{color:#d5e0e9;margin-top:16px;max-width:51ch;font-size:clamp(15px,1.3vw,18px)}
+#calc{font-size:14px;margin-top:15px;color:#a8bed2;line-height:1.6}
+.visual{display:grid;place-items:center;position:relative;text-align:center}.visual svg{max-width:100%;height:auto}.visual>div{position:absolute;display:grid;justify-items:center;gap:2px}
+.visual strong{font-size:clamp(25px,3vw,42px);font-weight:620;letter-spacing:-.055em;line-height:1.22}.visual small{font-size:13px;color:#c5d6e5}#delta{color:#ffa07e;font-weight:600}.visual .long{font-size:20px;max-width:128px;overflow-wrap:anywhere}
+.legend{display:grid;grid-column:2;justify-content:center;gap:3px;color:#c6d4df;font-size:12px;margin-top:5px}
+.legend span:before{content:'';display:inline-block;width:12px;height:3px;background:var(--hot);vertical-align:middle;border-radius:5px;margin-right:7px}
+.legend span+span:before{background:var(--mint)}
+#outer,#inner{transition:stroke-dasharray .5s ease}
+.stats{grid-column:3;grid-row:1/3;min-width:0;border-left:1px solid #43576a;padding-left:clamp(15px,2.4vw,35px);display:grid;gap:22px;color:#b9c9d8;font-size:14px}
+.stats b{display:block;font-weight:590;font-size:clamp(20px,2vw,29px);line-height:1.2;letter-spacing:-.025em;color:white;overflow-wrap:anywhere;margin-top:4px}
+.stats div:last-child b{color:var(--mint)}
+.breakdown{margin:34px 0 18px}.row{margin-bottom:10px}
+.scroll{overflow:auto;background:white;border-radius:15px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:right;white-space:nowrap;border-bottom:1px solid #e6ebe9;padding:14px}
+th:first-child,td:first-child{text-align:left}th{font-size:13px;color:var(--soft);font-weight:600}
+td:first-child{max-width:28rem;overflow-wrap:anywhere;white-space:normal;min-width:7rem}
+td button{font-weight:600;text-align:left;text-decoration:underline;text-decoration-color:#a6babb;text-underline-offset:4px}
+tbody tr:hover{background:#f5faf9}tfoot{font-weight:700;background:#e7eeec}
+.pages{margin:10px 0;justify-content:flex-end;color:var(--soft);font-size:13px}.pages button{font-size:13px;padding:7px 12px}
+#alert,#warn,#notice{padding:16px 18px;border-radius:13px;font-size:15px;background:#ffecdd;border:1px solid #efbc9a;color:#773117;margin:10px 0}
+.drag{outline:4px dashed #d25429;outline-offset:-10px}
+footer{padding:26px 0 45px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+@media(max-width:900px){
+.result{grid-template-columns:1.4fr 1fr}.legend{grid-row:2}.stats{grid-column:1/3;grid-row:3;grid-template-columns:repeat(3,1fr);margin-top:24px;padding:18px 0 0;border:0;border-top:1px solid #405669}
+.source{text-align:left}.intro{margin-top:28px}.status{display:none}.chips{gap:9px 14px}
+}
+@media(max-width:650px){
+.wrap{width:92%}.bar{min-height:62px;gap:8px}.brand{font-size:18px}.brand svg{width:29px;height:29px;margin-right:5px}.top-tools{gap:9px}.top-tools button{font-size:12px}.navBtn{padding:10px}
+.intro{margin:24px 0 16px}.source{font-size:13px}.eyebrow{letter-spacing:.07em;font-size:11px}
+#options button{padding:8px 10px;font-size:13px}.play{margin:15px 0;gap:7px}.query{padding:6px;gap:4px}.query svg{display:none}.action{padding:12px 13px;font-size:14px}.query input{font-size:16px}
+.chips{gap:7px 11px}.chips button{font-size:13px}.result{grid-template-columns:1fr;padding:24px 20px;border-radius:21px}
+.answer{grid-row:1}.visual,.legend,.stats{grid-column:1;grid-row:auto}.visual{margin:12px 0 0}.visual svg{width:184px}.visual strong{font-size:32px}.visual small{font-size:12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-bottom:16px}.stats{grid-template-columns:1fr;gap:10px;margin:0;padding:14px 0}.stats div{display:flex;align-items:center;justify-content:space-between;gap:6px}.stats b{font-size:18px}
+#detail{margin-top:12px}.answer .eyebrow{margin-bottom:12px}.breakdown{margin-top:25px}th,td{font-size:13px;padding:11px}
+}
+@media(max-width:445px){.top-tools{display:contents}#template{order:3;flex:1 0 100%;text-align:right}.bar{gap:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{background:white}header,.play,.query,.chips,.pages,#settings,#help,#method,.row button,footer,.legend,.visual,.under,#reset{display:none!important}.wrap{width:100%}.result{display:block;background:white;padding:0;box-shadow:none}.result *{color:black!important}.stats{display:flex;justify-content:space-between;border:none;padding:0;margin:20px 0}.scroll{overflow:visible}table,th,td{font-size:9pt;padding:5px;white-space:normal}.result,tr{break-inside:avoid}.intro{margin-top:0}}
+</style>
+
+
+
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" target="_blank" rel="noopener noreferrer" href="https://drandidis-ai.ru/solution-one-c.html#report-margin" aria-label="Drandidis-AI, пример на сайте студии">
+    <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect width="36" height="36" fill="#122638" rx="10"/><path d="M9 8h9a10 10 0 0 1 0 20H9V15h5v8h4a5 5 0 0 0 0-10H9Z" fill="#ff8458"/></svg>
+    Drandidis<span>AI</span>
+  </a>
+  <div class="top-tools"><span class="status">Локальный анализ</span><button id="template" class="under">Шаблон CSV</button><button id="open" class="navBtn">Открыть выгрузку</button></div>
+</div></header>
+<main class="wrap">
+<noscript>Для расчёта включите JavaScript в браузере.</noscript>
+<section class="intro">
+  <div><p class="eyebrow">ИИ-ассистент　 /　 Управленческий учёт</p>
+  <h1>Маржа по данным 1С</h1></div>
+  <div class="source"><span id="fileName">Учебные данные</span><span id="range"></span><button id="reset" class="under" hidden>Вернуть учебный пример</button></div>
+</section>
+<input id="file" type="file" accept=".csv,.tsv,.txt" hidden>
+<p id="alert" role="alert" hidden></p>
+<div class="play" id="demo"><span>Что вернул клиент?</span>
+<div id="options" role="group" aria-label="Сценарий возврата">
+<button data-pair="0,0">Без возврата</button><button data-pair="2,0" aria-pressed="true">Два насоса</button><button data-pair="0,2">Два редуктора</button><button data-pair="1,1">По одному</button><button data-pair="4,6">Все товары</button>
+</div></div>
+<form id="ask"><label for="q">Вопрос по выбранным данным</label>
+  <div class="query"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 1Q17 15 31 16Q17 17 16 31Q15 17 1 16Q15 15 16 1" fill="#fa7544"/></svg>
+  <input type="text" id="q" maxlength="240" required value="Как возврат изменил маржу?" autocomplete="off"><button type="submit" class="action">Спросить</button></div>
+</form>
+<div id="chips" class="chips">
+  <button>Как возврат изменил маржу?</button><button>Сколько заработали?</button><button>Самый прибыльный товар</button><button>Есть ли убыток?</button><button>Откуда цифры?</button>
+</div>
+<details id="settings"><summary>Фильтры и группировка <span id="active"></span></summary>
+  <div class="filters">
+    <label>Товар<select id="item"></select></label>
+    <label>Заказ<select id="ref"></select></label>
+    <label>С даты<input type="date" id="from"></label><label>По дату<input type="date" id="to"></label>
+    <label>Группировать<select id="group"><option value="item">По товарам</option><option value="ref">По заказам</option></select></label>
+    <button id="clear" class="under">Сбросить</button>
+  </div>
+</details>
+<div id="warn" role="alert" hidden></div>
+<div id="results">
+<section class="result">
+  <div class="answer" aria-live="polite">
+    <p class="eyebrow" id="topic"></p>
+    <h2 id="headline"></h2>
+    <p id="detail"></p>
+    <p id="calc"></p>
+  </div>
+  <div class="visual">
+    <svg viewBox="0 0 224 224" width="220" height="220" aria-hidden="true">
+      <g transform="rotate(-90 112 112)" fill="none" stroke="#30455b">
+        <circle cx="112" cy="112" r="104" pathLength="100" stroke-width="8" stroke-dasharray=".19 .81"/>
+        <circle cx="112" cy="112" r="88" stroke-width="10"/>
+        <circle id="outer" cx="112" cy="112" r="88" pathLength="100" stroke="#ff895c" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="112" cy="112" r="75" stroke-width="3"/>
+        <circle id="inner" cx="112" cy="112" r="75" pathLength="100" stroke="#77dccc" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <div><small>Валовая маржа</small><strong id="rate"></strong><small id="delta"></small></div>
+  </div>
+  <div class="stats">
+    <div>Выручка без НДС<b id="revenue"></b></div><div>Себестоимость<b id="cost"></b></div><div>Валовая прибыль<b id="profit"></b></div>
+  </div>
+  <div class="legend"><span>С учётом возвратов</span><span id="base"></span></div>
+</section>
+<p id="notice" hidden></p>
+<section class="breakdown">
+  <div class="row"><h2 id="breakTitle">По товарам</h2><button id="print" class="under">Печать / PDF</button></div>
+  <p id="scope"></p>
+  <div class="scroll"><table><thead><tr><th id="groupHead">Товар</th><th>Выручка</th><th>Себестоимость</th><th>Валовая прибыль</th><th>Маржа</th></tr></thead><tbody id="lines"></tbody><tfoot id="total"></tfoot></table></div>
+  <div class="pages" id="pages"></div>
+  <details id="proof"><summary>Строки выгрузки <span id="docLabel"></span></summary>
+  <p>Показаны суммы со знаком операции. Номер строки включает заголовок файла.</p>
+  <div class="scroll"><table><thead><tr><th>№</th><th>Дата</th><th>Документ</th><th>Заказ</th><th>Операция</th><th>Товар</th><th>Выручка</th><th>Себест.</th><th>Прибыль</th></tr></thead><tbody id="documents"></tbody></table></div>
+  <div class="pages" id="docPages"></div></details>
+</section>
+</div>
+<details id="help"><summary>Как подготовить выгрузку из 1С</summary>
+  <p>Сохраните детализацию продаж и возвратов по строкам в текстовом CSV или TSV. Одна строка соответствует одной позиции документа. Оставьте заголовок и уберите промежуточные итоги. Файл Excel сначала сохраните как CSV. Можно перетащить файл на эту страницу.</p>
+  <p>Нужны дата, документ, операция, номенклатура, выручка без НДС и себестоимость. Количество и заказ необязательны. Укажите рубли за всю строку без знака минус. Для возврата укажите сумму сторно себестоимости. Образец можно скачать в шапке.</p>
+  <p>Все операции в одной валюте. Лимит 5 МБ и 25 000 строк. Фильтр по датам учитывает дату каждой операции. Возврат может относиться к продаже прошлого периода. Сравнение без возвратов показывает сумму тех же строк продаж.</p>
+</details>
+<details id="method"><summary>Что умеет локальная модель</summary>
+  <p>Модель сопоставляет вопрос с примерами на русском языке. Она выбирает один из шести видов анализа. Все суммы вычисляет программа по данным файла. Для конкретного товара, периода или заказа воспользуйтесь фильтрами. Ответ относится ко всей указанной выборке.</p>
+  <p>Валовая прибыль равна выручке без НДС за вычетом себестоимости. Маржа — доля этой прибыли в выручке. При нулевой или отрицательной выручке процент не показывается. Для отрицательной маржи читайте числовое значение, шкала колец ограничена диапазоном от 0 до 100 %.</p>
+  <p>Нет прямого подключения к 1С, внешней языковой модели, автоматического закрытия месяца или проверки учётной политики. Для сверки возьмите те же даты и настройки отчёта 1С. Не включайте в файл персональные данные.</p>
+</details>
+<footer><span>Файл обрабатывается в этой вкладке.</span><a target="_blank" rel="noopener noreferrer" href="https://drandidis-ai.ru/solution-one-c.html#report-margin">Как подключить ассистента к 1С</a></footer>
+</main>
+<script>/* Money is integer kopecks, quantities are optional. No text from the file is evaluated. */
+'use strict';
+const Ledger = (() => {
+  const maxBytes = 5 * 1024 * 1024;
+  const maxRows = 25000;
+  const header = 'Дата;Документ;Заказ;Операция;Номенклатура;Количество;Выручка без НДС;Себестоимость';
+  const base = [
+    '03.11.2026;РТ-101;З-401;Продажа;Насос;4;40000;24000',
+    '04.11.2026;РТ-102;З-402;Продажа;Редуктор;6;60000;48000'
+  ];
+  function example(pumps = 2, gears = 0) {
+    const rows = [header, ...base];
+    if (pumps) rows.push(['12.11.2026','ВЗ-017','З-401','Возврат','Насос',pumps,10000*pumps,6000*pumps].join(';'));
+    if (gears) rows.push(['12.11.2026','ВЗ-018','З-402','Возврат','Редуктор',gears,10000*gears,8000*gears].join(';'));
+    return rows.join('\r\n') + '\r\n';
+  }
+  function decode(buffer) {
+    if (buffer.byteLength > maxBytes) throw Error('Размер файла превышает 5 МБ.');
+    try { return new TextDecoder('utf-8', {fatal:true}).decode(buffer); }
+    catch { return new TextDecoder('windows-1251').decode(buffer); }
+  }
+  function fail(line, message) { throw Error('Строка ' + line + '. ' + message); }
+  function splitRow(s, sep, line) {
+    const fields = [];
+    let field = '', quote = false, ended = false;
+    for (let i=0; i<s.length; i++) {
+      const c=s[i];
+      if (quote) {
+        if (c!=='"') field+=c;
+        else if (s[i+1]==='"') { field+='"'; i++; }
+        else { quote=false; ended=true; }
+      } else if (c===sep) {
+        fields.push(field.trim()); field=''; ended=false;
+      } else if (c==='"' && !ended && field.trim()==='') {
+        field=''; quote=true;
+      } else if (c==='"' || (ended && c.trim())) fail(line,'Проверьте кавычки в CSV.');
+      else field+=c;
+    }
+    if (quote) fail(line,'Незакрытые кавычки или перенос строки внутри поля.');
+    fields.push(field.trim());
+    return fields;
+  }
+  function dateKey(s,line) {
+    const a=/^(\d\d?)\.(\d\d?)\.(\d{4})$/.exec(s);
+    const b=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s);
+    if (!a&&!b) fail(line,'Нужна дата ДД.ММ.ГГГГ или ГГГГ-ММ-ДД.');
+    const [y,m,d]=(a?[a[3],a[2],a[1]]:b.slice(1)).map(Number);
+    const dt=new Date(Date.UTC(y,m-1,d));
+    if (y<1900||dt.getUTCFullYear()!==y||dt.getUTCMonth()!==m-1||dt.getUTCDate()!==d) fail(line,'Проверьте дату.');
+    return dt.toISOString().slice(0,10);
+  }
+  function money(s,line,title) {
+    s=s.replace(/[\u00A0\u202F]/g,' ');
+    if (!/^(?:\d+|\d{1,3}(?: \d{3})+)(?:[.,]\d{1,2})?$/.test(s)) {
+      fail(line,'«'+title+'» — нужна сумма от нуля, до двух знаков после запятой. Для возврата укажите сумму без минуса.');
+    }
+    const [r,k='']=s.replace(/ /g,'').split(/[.,]/);
+    const n=Number(r)*100+Number(k.padEnd(2,'0'));
+    if (!Number.isSafeInteger(n)) fail(line,'Слишком большая сумма.');
+    return n;
+  }
+  const clean = s=>s.toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();
+  function parse(text) {
+    if (text.length>maxBytes || /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(text)) throw Error('Ожидается текстовый CSV или TSV до 5 МБ.');
+    const lines=text.replace(/^\uFEFF/,'').split(/\r\n?|\n/);
+    const first=lines.findIndex(s=>s.trim());
+    if(first<0) throw Error('Файл пуст.');
+    const sep=lines[first].includes('\t')?'\t':lines[first].includes(';')?';':',';
+    const names=splitRow(lines[first],sep,first+1).map(clean);
+    const find=(options,optional=false)=>{
+      const ids=names.flatMap((n,i)=>options.includes(n)?[i]:[]);
+      if (ids.length>1) fail(first+1,'Неоднозначный столбец «'+options[0]+'».');
+      if (!optional&&!ids.length) fail(first+1,'Добавьте столбец «'+options[0]+'».');
+      return ids[0]??-1;
+    };
+    const date=find(['дата','период']), doc=find(['документ','регистратор']), type=find(['операция','вид операции']);
+    const product=find(['номенклатура','товар']), order=find(['заказ','заказ клиента'],true);
+    const revenue=find(['выручка без ндс','сумма без ндс','выручка (без ндс)']);
+    const cost=find(['себестоимость','себестоимость продаж','себестоимость без ндс']);
+    const qty=find(['количество','кол-во'],true);
+    const rows=[], seen=new Map();
+    let limit=0;
+    for(let i=first+1; i<lines.length; i++) {
+      if(!lines[i].trim()) continue;
+      const line=i+1, f=splitRow(lines[i],sep,line);
+      if(f.length!==names.length) fail(line,'Число ячеек отличается от заголовка.');
+      if(rows.length>=maxRows) fail(line,'В файле больше 25 000 операций.');
+      const item=f[product], document=f[doc], ref=f[order]||'', op=clean(f[type]);
+      if(!document || !item || [document,item,ref].some(s=>s.length>200 || /^итого|^всего$/i.test(s))) {
+        fail(line,'Проверьте документ, заказ и товар. Уберите строки итогов.');
+      }
+      const sign=['продажа','реализация','реализация товаров и услуг'].includes(op)?1:
+        ['возврат','возврат от покупателя','возврат товаров от клиента','возврат от клиента'].includes(op)?-1:0;
+      if(!sign) fail(line,'Укажите «Продажа» или «Возврат». Уберите итоги и прочие операции.');
+      const net=money(f[revenue],line,'Выручка без НДС'), c=money(f[cost],line,'Себестоимость');
+      limit+=net+c;
+      if(!Number.isSafeInteger(limit)||limit>2**52) fail(line,'Суммы выходят за пределы точного расчёта.');
+      const day=dateKey(f[date],line);
+      const quantity=(f[qty]||'').replace(/[\u00a0\u202f]/g,' ');
+      if(quantity&&!/^(?:\d+|\d{1,3}(?: \d{3})+)(?:[.,]\d{1,6})?$/.test(quantity)) fail(line,'Проверьте количество. Используйте положительное число без единиц измерения.');
+      const q=quantity?Number(quantity.replace(/ /g,'').replace(',','.')):null;
+      if(q!==null&&(!(q>0)||!Number.isFinite(q))) fail(line,'Количество должно быть больше нуля.');
+      const key=JSON.stringify([day,document,ref,item,sign,net,c,q]);
+      if(seen.has(key)) fail(line,'Возможный повтор строки '+seen.get(key)+'. Проверьте выгрузку и объедините одинаковые строки одного документа.');
+      seen.set(key,line);
+      rows.push({line,day,document,ref,item,sign,q,net:net*sign,cost:c*sign});
+    }
+    if (!rows.length) throw Error('В файле нет операций под заголовком.');
+    return rows;
+  }
+  function totals(rows) {
+    let net=0,cost=0;
+    for(const r of rows) {net+=r.net;cost+=r.cost;}
+    const profit=net-cost;
+    return {net,cost,profit,rate:net>0?100*profit/net:null};
+  }
+  function report(rows,field='item') {
+    const groups=new Map();
+    rows.forEach(r=>{
+      const key=r[field]||'Без заказа';
+      if(!groups.has(key)) groups.set(key,[]);
+      groups.get(key).push(r);
+    });
+    const sales=rows.filter(r=>r.sign===1),returns=rows.filter(r=>r.sign===-1);
+    const before=totals(sales), now=totals(rows);
+    const list=Array.from(groups,([key,ops])=>({key,ops,...totals(ops)}));
+    list.sort((a,b)=>b.profit-a.profit||a.key.localeCompare(b.key,'ru'));
+    return {list,now,before,returns,reverse:totals(returns),sales,rows};
+  }
+  return {example,decode,parse,totals,report,maxBytes,clean};
+})();
+if (typeof module!=='undefined') module.exports=Ledger;
+</script><script>/* A small, inspectable nearest-neighbour model for Russian financial questions.
+ * Only labelled examples enter the model. Only the ledger performs arithmetic. */
+'use strict';
+const Analyst = (() => {
+  const corpus = {
+    summary: [
+      'сколько заработали','сколько мы заработали после возвратов','сколько денег осталось','итоги продаж',
+      'какая валовая маржа по товарам','какая маржа в процентах','валовая прибыль в рублях',
+      'выручка и себестоимость','покажи маржу по номенклатуре','посчитай прибыль','маржинальность продаж',
+      'рассчитай выручку','отчет по марже','что у нас с маржей','прибыль по заказам','покажи продажи по товарам'
+    ],
+    effect: [
+      'как возврат изменил маржу','как повлияли возвраты на прибыль','маржа до и после возврата',
+      'почему упала прибыль','почему выросла маржа','как изменилась маржа','что было бы без возвратов',
+      'сравни с продажами без возвратов','сколько потеряли на возвратах','почему снизилась маржинальность',
+      'влияние возврата на маржинальность','что изменилось после возврата','что съело прибыль',
+      'на сколько изменилась прибыль','почему маржа выросла а прибыль упала','разница до и после'
+    ],
+    best: [
+      'что приносит больше прибыли','какой товар самый прибыльный','что принесло больше денег',
+      'топ товаров по прибыли','лидер по прибыли','на чем заработали больше всего',
+      'какая позиция принесла больше всего прибыли','самая высокая маржа в процентах',
+      'где больше всего выручки','покажи самый выгодный заказ','лучший товар','у чего максимальная маржинальность'
+    ],
+    loss: [
+      'какие товары убыточны','где убыток','что продаем в минус','есть ли убыточные позиции',
+      'на чем мы потеряли деньги','убыточный заказ','отрицательная валовая прибыль','кто в минусе',
+      'где себестоимость выше выручки','есть ли потери по товарам','что принесло убыток','где отрицательная маржа'
+    ],
+    audit: [
+      'из каких документов взялись цифры','откуда сумма','расшифруй расчет','покажи строки отчета',
+      'сверить документы','как проверить прибыль','как считали маржу','покажи исходные документы',
+      'чем подтверждается цифра','покажи номера документов','расшифровка по строкам','формула расчета',
+      'откуда взялась маржа','как посчитана прибыль по заказам'
+    ],
+    returns: [
+      'что вернули покупатели','на какую сумму были возвраты','какие товары вернули',
+      'сколько денег вернули клиентам','возвраты по документам','список возвратов','сумма возврата',
+      'что вернул клиент','покажи возвраты','какие позиции покупатель вернул','сколько было возвратов'
+    ]
+  };
+  const clean = s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]+/g,' ').trim();
+  function grams(text) {
+    const set=new Set();
+    for (const word of clean(text).split(' ')) {
+      if(word.length<2) continue;
+      const t='^'+word+'$';
+      for(let k=3;k<=5;k++) for(let i=0;i+k<=t.length;i++) set.add(t.slice(i,i+k));
+    }
+    return set;
+  }
+  function fit(labels) {
+    const df=new Map(), samples=[];
+    for(const [intent,texts] of Object.entries(labels)) {
+      for(const text of texts){
+        const x=grams(text);
+        samples.push({intent,x});
+        x.forEach(g=>df.set(g,(df.get(g)||0)+1));
+      }
+    }
+    const weight=g=>Math.log((1+samples.length)/(1+(df.get(g)||0)))+1;
+    const length=x=>Math.sqrt([...x].reduce((s,g)=>s+weight(g)**2,0));
+    samples.forEach(s=>s.norm=length(s.x));
+    return text=>{
+      const v=grams(text), norm=length(v);
+      if(!norm) return null;
+      const ranked=samples.map(s=>{
+        let dot=0;
+        s.x.forEach(g=>{if(v.has(g)) dot+=weight(g)**2;});
+        return {intent:s.intent,score:dot/(norm*s.norm)};
+      }).sort((a,b)=>b.score-a.score);
+      if(ranked[0].score<0.24) return null;
+      const votes={};
+      for(const {score,intent} of ranked.slice(0,5)) votes[intent]=(votes[intent]||0)+score**3;
+      return Object.keys(votes).sort((a,b)=>votes[b]-votes[a])[0];
+    };
+  }
+  const predict=fit(corpus);
+  const scopeError='Задайте вопрос о выручке, валовой прибыли, марже, возвратах или документах. Я работаю только с выбранными строками.';
+  function classify(text) {
+    const q=clean(text);
+    if (!q || q.length>240) return {error:scopeError};
+    if (/чист[а-я]* приб|налог|ндс|остат|прогноз|план |контрагент|магазин|регион|филиал|менеджер|зарплат|наценк|дивиденд|покупател[ья] [а-я]+ов|по клиент|средн|скидк|сравни перио|прошл|сегодня|недел|месяц|вчера|завтра|квартал|январ|феврал|март|апрел|июн|июл|август|сентябр|октябр|ноябр|декабр|\d|год[ау]?(\s|$)/.test(q)) {
+      return {error:'Такой показатель, номер или период не поддерживается в вопросе. Выберите товар, заказ и даты над ответом, затем спросите о валовой марже или прибыли.'};
+    }
+    if (/(?:^| )(?:у|для|по|за|про|на|от|в) (?!товар|номенклатур|заказ|документ|строк|позици|минус|возврат|прибыл|выруч|марж|сколько|чем|процент|рубл|продаж|кажд|все|сумм|что|единиц)/u.test(q) || /товар[ау]? .*(нет|не указан)/.test(q)) {
+      return {error:'Для точной выборки укажите товар, заказ и даты в фильтрах. Затем спросите о марже или прибыли.'};
+    }
+    let intent=predict(q);
+    if (/^(маржа|маржинальность|выручка|прибыль|валовая прибыль|себестоимость)$/.test(q)) intent='summary';
+    if (/возврат|вернул/.test(q) && /влия|измен|эффект|до |без возврат|после и до|потерял/.test(q)) intent='effect';
+    if (/откуда|расшифр|формул/.test(q)) intent='audit';
+    if (/убыт|в минус/.test(q)) intent='loss';
+    if (/сам[а-я]* (прибыл|высок|выгод)|больше всего|лидер |максимальн/.test(q)) intent='best';
+    if (!intent) return {error:scopeError};
+    const field=/заказ/.test(q)?'ref':/товар|номенклатур|позици/.test(q)?'item':null;
+    const metric=/в процентах|марж/.test(q)?'rate':/выруч/.test(q)?'net':intent==='summary'&&/себестоим/.test(q)?'cost':'profit';
+    return {intent,field,metric,without:q.includes('без возврат')};
+  }
+  return {classify};
+})();
+if(typeof module!=='undefined') module.exports=Analyst;
+</script><script>'use strict';
+(() => {
+  const $ = id=>document.getElementById(id);
+  const set = (id,text)=>{$(id).textContent=text;};
+  const rub = n=>(n/100).toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₽';
+  const num = n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2});
+  const pct = n=>n===null?'—':num(n)+'%';
+  const signed = n=>(n>0?'+':'')+num(n);
+  const pretty = iso=>iso.split('-').reverse().join('.');
+  function message(id,text=''){set(id,text);$(id).hidden=!text;}
+  let rows=[], question={intent:'effect'}, page=0, docPage=0, data, docs=[], ticket=0;
+  let groupLabel='', blocked=false;
+  const labels={effect:'Влияние возвратов',summary:'Итоги продаж',audit:'Проверка расчёта',best:'Лидер выборки',loss:'Проверка на убытки',returns:'Возвраты клиентов'};
+  function explain(d){
+    const {now:a,before:b,list,returns,reverse}=d;
+    const diff=a.profit-b.profit;
+    const facts = 'Выручка без НДС за вычетом себестоимости даёт '+rub(a.profit)+' валовой прибыли.';
+    const overview = question.metric==='rate' ? (a.rate===null?'Маржа не определена':'Валовая маржа · '+pct(a.rate)) :
+      question.metric==='net'?'Выручка · '+rub(a.net):question.metric==='cost'?'Себестоимость · '+rub(a.cost):'Валовая прибыль · '+rub(a.profit);
+    const shift = (diff===0?'Валовая прибыль не изменилась':('Валовая прибыль '+(diff>0?'выросла':'снизилась')+' на '+rub(Math.abs(diff))))+'.';
+    switch(question.intent){
+      case 'effect':
+        if(!returns.length) return ['Возвратов нет',facts];
+        if(question.without) return ['Без возвратов · '+pct(b.rate),'По строкам продаж валовая прибыль составила '+rub(b.profit)+' при выручке '+rub(b.net)+'. После возвратов она составила '+rub(a.profit)+'. Сводка ниже учитывает возвраты.'];
+        if(a.rate===null || b.rate===null) return ['Сравнить проценты нельзя',shift+' При неположительной выручке долю прибыли не рассчитываем.'];
+        return [pct(a.rate)===pct(b.rate)?'Маржа осталась на уровне '+pct(a.rate):'Маржа '+(a.rate>b.rate?'выросла':'снизилась')+' с '+pct(b.rate)+' до '+pct(a.rate),
+          'Покупателям вернули '+rub(-reverse.net)+'. Себестоимость продаж уменьшилась на '+rub(-reverse.cost)+'. '+shift+
+          (diff<0&&a.rate>b.rate?' Вернули менее маржинальный товар. Доля прибыли в оставшейся выручке стала выше.':'')];
+      case 'best': {
+        const metric=question.metric;
+        const by=[...list].filter(x=>x[metric]!==null).sort((a,b)=>b[metric]-a[metric]);
+        if(!by.length) return ['Лидера определить нельзя','У всех позиций выручка неположительная.'];
+        const top=by[0], tied=by.filter(s=>s[metric]===top[metric]).length;
+        return [top.key+' · '+(metric==='rate'?pct(top.rate):rub(top[metric])),
+          (tied>1?'Одинаковый результат у '+tied+' позиций. Показана первая. ':'')+
+          (by.length===1?'В выборке одна позиция с доступным показателем. ':'')+
+          'Сравниваем '+({profit:'валовую прибыль в рублях',rate:'маржу в процентах',net:'выручку без НДС'})[metric]+'. У лидера выручка '+rub(top.net)+', себестоимость '+rub(top.cost)+'. '+(top.profit<0?'У этой позиции убыток.':'')];
+      }
+      case 'loss': {
+        const loss=list.filter(r=>r.profit<0);
+        if (!loss.length) return ['Убыточных позиций нет','В каждой строке сводки валовая прибыль не ниже нуля. По отдельным документам возможны возвраты.'];
+        return ['В минусе '+loss.length+' из '+list.length,'Суммарный убыток этих позиций — '+rub(-loss.reduce((s,r)=>s+r.profit,0))+'. Наибольший убыток у позиции «'+loss.at(-1).key+'». Проверьте даты исходных продаж.'];
+      }
+      case 'returns': {
+        if(!returns.length) return ['Возвратов нет','В выбранных строках только продажи.'];
+        return ['Вернули на '+rub(-reverse.net),'Строк возврата — '+returns.length+'. '+shift+' Ниже показаны документы возврата.'];
+      }
+      case 'audit':
+        return ['От документа до маржи',facts+' Внизу раскрыты строки файла. Продажи прибавляем, возвраты вычитаем.'];
+      default:
+        return [overview,'Из выручки '+rub(a.net)+' вычитаем себестоимость '+rub(a.cost)+'.'+(a.rate===null?'':' На каждые 100 ₽ выручки приходится '+rub(Math.round(a.rate*100))+' валовой прибыли.')];
+    }
+  }
+  function ring(id,rate){
+    const value=Math.max(0,Math.min(100,rate??0));
+    $(id).setAttribute('stroke-dasharray',value+' '+(100-value));
+    $(id).setAttribute('opacity',value?'1':'0');
+  }
+  function addRow(parent,values){
+    const tr=document.createElement('tr');
+    values.forEach(v=>{
+      const td=document.createElement('td');
+      if(v instanceof Node) td.append(v); else td.textContent=v;
+      tr.append(td);
+    });
+    $(parent).append(tr);
+  }
+  const cells=a=>[rub(a.net),rub(a.cost),rub(a.profit),pct(a.rate)];
+  function paged(id,arr,index,fn,size=12) {
+    $(id).replaceChildren();
+    if(printing) return arr;
+    if(arr.length>size) {
+      const first=document.createElement('button'),next=document.createElement('button');
+      first.textContent='Назад';next.textContent='Дальше';
+      first.disabled=index===0;next.disabled=(index+1)*size>=arr.length;
+      first.onclick=()=>fn(index-1);next.onclick=()=>fn(index+1);
+      $(id).append(first,(index+1)+' / '+Math.ceil(arr.length/size),next);
+    }
+    return arr.slice(index*size,(index+1)*size);
+  }
+  function proof(ops,label,open=false) {
+    docs=ops;docPage=0;
+    set('docLabel',label+' · '+docs.length);
+    $('proof').open=open;
+    showDocs();
+  }
+  function showDocs() {
+    $('documents').replaceChildren();
+    const arr=paged('docPages',docs,docPage,n=>{docPage=n;showDocs();},20);
+    for(const r of arr) addRow('documents',[r.line,pretty(r.day),r.document,r.ref||'—',r.sign<0?'Возврат':'Продажа',r.item,rub(r.net),rub(r.cost),rub(r.net-r.cost)]);
+  }
+  function listRows() {
+    $('lines').replaceChildren();$('total').replaceChildren();
+    const arr=paged('pages',data.list,page,n=>{page=n;listRows();});
+    for(const g of arr){
+      const btn=document.createElement('button');
+      btn.textContent=g.key;
+      btn.title='Раскрыть строки выгрузки';
+      btn.onclick=()=>{proof(g.ops,g.key,true);$('proof').scrollIntoView({block:'nearest'});};
+      addRow('lines',[btn,...cells(g)]);
+    }
+    const all=document.createElement('button');all.textContent='Все строки';
+    all.onclick=()=>proof(data.rows,groupLabel,true);
+    addRow('total',[all,...cells(data.now)]);
+  }
+  function show(){
+    if(blocked) return;
+    page=0;
+    const field=$('group').value;
+    const [item,ref,from,to]=['item','ref','from','to'].map(id=>$(id).value);
+    const chosen=rows.filter(r=>(!item||item===r.item)&&(!ref||ref===r.ref)&&(!from||r.day>=from)&&(!to||r.day<=to));
+    const filters=[item,ref,from&&'с '+pretty(from),to&&'по '+pretty(to)].filter(Boolean);
+    groupLabel=field==='ref'?'По заказам':'По товарам';
+    set('active',[groupLabel,...filters].join(' · '));
+    $('results').hidden=!chosen.length;
+    message('warn',chosen.length?'':'В выбранном диапазоне нет строк. Сбросьте фильтры или измените даты.');
+    if(!chosen.length) return;
+    data=Ledger.report(chosen,field);
+    const {now:a,before:b,returns}=data;
+    const [title,detail]=explain(data);
+    set('topic',labels[question.intent]+'　/　'+(filters.length?filters.join(' · '):groupLabel));
+    set('headline',title);set('detail',detail);
+    set('calc',a.rate===null?'Маржа не определена при выручке не выше нуля.':rub(a.profit)+' ÷ '+rub(a.net)+' × 100 = '+pct(a.rate));
+    set('rate',pct(a.rate));$('rate').classList.toggle('long',pct(a.rate).length>6);
+    set('base','Без возвратов · '+pct(b.rate));
+    set('delta',a.rate===null||b.rate===null?'нет сравнения':signed(a.rate-b.rate)+' п. п.');
+    ring('outer',a.rate);ring('inner',b.rate);
+    set('revenue',rub(a.net));set('cost',rub(a.cost));set('profit',rub(a.profit));
+    set('breakTitle',groupLabel);set('groupHead',field==='ref'?'Заказ':'Товар');
+    set('scope','Строк в расчёте — '+chosen.length+' из '+rows.length+'. Нажмите на '+(field==='ref'?'заказ':'товар')+', чтобы увидеть исходные документы.');
+    const flags=[];
+    if(data.list.some(r=>r.net<0||r.cost<0))flags.push('Возвраты превышают продажи по сумме или себестоимости. Проверьте границы периода.');
+    if(chosen.some(r=>r.cost===0))flags.push('Есть нулевая себестоимость. Проверьте, завершён ли расчёт себестоимости в 1С.');
+    if(field==='ref'&&chosen.some(r=>!r.ref))flags.push('Строки без номера заказа собраны в отдельную группу.');
+    message('notice',flags.join(' '));
+    listRows();
+    if(question.intent==='returns'&&returns.length)proof(returns,'Возвраты',true);
+    else proof(chosen,'Вся выборка',question.intent==='audit');
+  }
+  function chooseItem(text) {
+    const words=Ledger.clean(text).split(/[^a-zа-я0-9]+/);
+    const opts=[...$('item').options].filter(o=>o.value);
+    const found=opts.filter(o=>{
+      const name=Ledger.clean(o.value);
+      if(name.length<4||name.includes(' ')) return false;
+      const stem=name.replace(/(ка|ки|ы|а|и|я)$/,'');
+      return words.some(w=>w.startsWith(stem)&&/^(а|у|ом|ами|ы|и|ам|ов|ах|е|ка|ку|ки|ок|кам|ками|ках)?$/.test(w.slice(stem.length)));
+    });
+    if(found.length===1){
+      $('item').value=found[0].value;
+      const prefix=Ledger.clean(found[0].value).replace(/(ка|ки|ы|а|и|я)$/,'');
+      return words.filter(w=>!w.startsWith(prefix)).join(' ').trim().replace(/ (по|у|на|для)$/,'');
+    }
+    if(found.length>1) return '';
+    return text;
+  }
+  function ask(text) {
+    const query=chooseItem(text);
+    const result=Analyst.classify(query);
+    const error=result.error || (result.field==='ref'&&$('ref').disabled?'В выгрузке нет номеров заказов. Для группировки добавьте столбец «Заказ».':'');
+    blocked=!!error;
+    if(error){$('results').hidden=true;message('warn',error);return;}
+    question=result;
+    if(result.field) $('group').value=result.field;
+    show();
+  }
+  function fill(id,title){
+    const values=[...new Set(rows.map(r=>r[id]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
+    const frag=document.createDocumentFragment();
+    frag.append(new Option(title,''));
+    for(const val of values)frag.append(new Option(val,val));
+    $(id).replaceChildren(frag);
+    $(id).disabled=!values.length;
+  }
+  function clear(){
+    for(const id of ['from','to','item','ref'])$(id).value='';
+    $('group').value='item';
+    $('q').value='Как возврат изменил маржу?';
+    ask($('q').value);
+  }
+  function load(next,fileName=''){
+    rows=next;
+    message('alert');message('warn');
+    set('fileName',fileName||'Учебные данные');
+    const days=rows.map(r=>r.day).sort();
+    set('range',pretty(days[0])+' — '+pretty(days.at(-1)));
+    $('demo').hidden=!!fileName;$('reset').hidden=!fileName;
+    fill('item','Все товары');fill('ref','Все заказы');
+    $('group').options[1].disabled=$('ref').disabled;
+    $('settings').open=!!fileName;
+    clear();
+  }
+  function demo(pair){
+    ticket++;
+    for(const b of $('options').children)b.setAttribute('aria-pressed',String(b.dataset.pair===pair));
+    load(Ledger.parse(Ledger.example(...pair.split(',').map(Number))));
+  }
+  async function importFile(file) {
+    if(!file)return;
+    const key=++ticket;
+    try{
+      if(!/\.(csv|tsv|txt)$/i.test(file.name))throw Error('Сохраните выгрузку как CSV или TSV.');
+      if(file.size>Ledger.maxBytes)throw Error('Лимит файла — 5 МБ.');
+      const buffer=await file.arrayBuffer();
+      if(key!==ticket)return;
+      const data=Ledger.parse(Ledger.decode(buffer));
+      load(data,file.name);
+    }catch(error){
+      if(key!==ticket)return;
+      message('alert','Файл не загружен. '+error.message+' Ниже остаются прежние данные.');
+      $('help').open=true;
+    }
+  }
+  $('open').onclick=()=>$('file').click();
+  $('file').onchange=()=>{importFile($('file').files[0]);$('file').value='';};
+  document.addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('drag');});
+  document.addEventListener('dragleave',()=>document.body.classList.remove('drag'));
+  document.addEventListener('drop',e=>{
+    e.preventDefault();document.body.classList.remove('drag');
+    if(e.dataTransfer.files.length!==1){message('alert','Перенесите один CSV за раз. Ниже прежние данные.');return;}
+    importFile(e.dataTransfer.files[0]);
+  });
+  $('ask').onsubmit=e=>{e.preventDefault();ask($('q').value);};
+  for(const button of $('chips').children)button.onclick=()=>{ $('q').value=button.textContent;ask($('q').value); };
+  for(const button of $('options').children)button.onclick=()=>demo(button.dataset.pair);
+  for(const id of ['item','ref','from','to','group'])$(id).onchange=()=>{if(blocked)ask($('q').value);else show();};
+  $('clear').onclick=clear;
+  $('reset').onclick=()=>demo('2,0');
+  $('template').onclick=()=>{
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob(['\uFEFF',Ledger.example()],{type:'text/csv;charset=utf-8'}));
+    a.download='sample.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  };
+  let printing=false;
+  window.addEventListener('beforeprint',()=>{if(data){printing=true;listRows();showDocs();}});
+  window.addEventListener('afterprint',()=>{if(data){printing=false;listRows();showDocs();}});
+  $('print').onclick=()=>window.print();
+  demo('2,0');
+})();
+</script></body></html>
