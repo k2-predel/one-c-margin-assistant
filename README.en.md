@@ -1,6 +1,20 @@
 # Gross margin assistant for 1C exports
 
-[Live demo](https://k2-predel.github.io/one-c-margin-assistant/) · [Margin skill](skills/one-c-financial-analyst/) · [Inventory skill](skills/one-c-stock-analyst/) · [Procurement skill](skills/one-c-procurement-analyst/) · [Receivables skill](skills/one-c-receivables-analyst/) · [Cash flow skill](skills/one-c-cashflow-forecaster/) · [Sample sales](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [Русский](README.md)
+[Live demo](https://k2-predel.github.io/one-c-margin-assistant/) · [Margin skill](skills/one-c-financial-analyst/) · [Inventory skill](skills/one-c-stock-analyst/) · [Procurement skill](skills/one-c-procurement-analyst/) · [Receivables skill](skills/one-c-receivables-analyst/) · [Cash flow skill](skills/one-c-cashflow-forecaster/) · [Customer profitability](skills/one-c-customer-profitability/) · [Sample sales](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [Русский](README.md)
+
+## Codex skill for 1C customer profitability
+
+[one-c-customer-profitability](skills/one-c-customer-profitability/SKILL.md) reconciles discounted sales, returns, cost of goods sold and direct expenses by customer. The workbook shows contribution before shared overhead, contribution margin, and the separate cost reductions needed to break even or reach a target at constant revenue.
+
+In the [December 1–15, 2026 sample](skills/one-c-customer-profitability/sample.csv), the largest buyer has RUB 1,000,000 in net sales. Delivery, service and other direct costs total RUB 225,000 against RUB 200,000 in gross profit. This customer contributes −2.5% of sales. Another buyer contributes 25% on RUB 650,000. Missing costs and returns tied to earlier periods are flagged for review.
+
+```text
+$skill-installer Install https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-customer-profitability
+```
+
+Then try `$one-c-customer-profitability Compare customers in the December 1–15 sample. Trace the loss to documents, evaluate a 10% target and make an Excel report.`
+
+Use Python 3.10+ with a local CSV, TSV or XLSX export in RUB excluding VAT. Use one record per document with Russian column headers. For Excel install [these dependencies](skills/one-c-customer-profitability/scripts/requirements.txt). Run `python skills/one-c-customer-profitability/scripts/test_profitability.py` to verify. Keep anonymized exports outside the repository. Command output can enter the Codex conversation.
 
 ## Codex skill for 1C cash flow forecasting
 

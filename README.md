@@ -1,10 +1,50 @@
 # ИИ-ассистент для анализа выгрузок из 1С
 
-[Открыть демо](https://k2-predel.github.io/one-c-margin-assistant/) · [Маржа](skills/one-c-financial-analyst/) · [Запасы](skills/one-c-stock-analyst/) · [Закупки в Codex](skills/one-c-procurement-analyst/) · [Дебиторка в Codex](skills/one-c-receivables-analyst/) · [Кассовые разрывы](skills/one-c-cashflow-forecaster/) · [Образец продаж](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [English](README.en.md)
+[Открыть демо](https://k2-predel.github.io/one-c-margin-assistant/) · [Маржа](skills/one-c-financial-analyst/) · [Запасы](skills/one-c-stock-analyst/) · [Закупки в Codex](skills/one-c-procurement-analyst/) · [Дебиторка в Codex](skills/one-c-receivables-analyst/) · [Кассовые разрывы](skills/one-c-cashflow-forecaster/) · [Рентабельность клиентов](skills/one-c-customer-profitability/) · [Образец продаж](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [English](README.en.md)
 
 Как маржа могла вырасти, если за месяц заработали меньше? Ассистент отвечает на вопросы о продажах и возвратах по строкам выгрузки. Любое число в сводке можно проверить по исходным документам.
 
 ![Два возврата на одну сумму меняют маржу в разные стороны](margin.svg)
+
+## Рентабельность клиентов в 1С для Codex
+
+Крупнейший покупатель принёс заводу миллион рублей выручки. Почему на его заказах потеряли 25 000 ₽? [Скилл для анализа клиентов](skills/one-c-customer-profitability/SKILL.md) сводит продажи, возвраты и прямые затраты по каждому покупателю. В [учебной выгрузке](skills/one-c-customer-profitability/sample.csv) за 1–15 декабря 2026 года у двух покупателей почти одинаковая валовая прибыль.
+
+| Показатель | Северная сеть | Донские линии |
+|---|---:|---:|
+| Выручка после скидок и возвратов | 1 000 000 ₽ | 650 000 ₽ |
+| Валовая прибыль | 200 000 ₽ | 195 000 ₽ |
+| Доставка, включая обратную | 140 000 ₽ | 19 500 ₽ |
+| Обслуживание | 70 000 ₽ | 8 000 ₽ |
+| Прочие прямые расходы | 15 000 ₽ | 5 000 ₽ |
+| Вклад до общих расходов компании | −25 000 ₽ | 162 500 ₽ |
+| Вклад в процентах от выручки | −2,5% | 25% |
+
+По «Северной сети» стоит начать с трёх документов. Две отгрузки РТ-101 и РТ-104 обошлись в 120 000 ₽ за доставку. Обратная перевозка по ВЗ-019 добавила ещё 20 000 ₽. Даже если полностью убрать стоимость обратной перевозки, останется минус 5 000 ₽. Следующий вопрос — можно ли объединять отгрузки и сколько это сэкономит по тарифам перевозчика.
+
+Отчёт показывает, сколько нужно сократить затрат для выхода в ноль и для достижения выбранной рентабельности при прежней выручке. Суммы считаются отдельно. Если расходы неизвестны, вклад не рассчитывается. Возврат по продаже прошлого периода входит в текущий результат, а покупатель попадает в отдельную проверку.
+
+Установка в Codex
+
+```text
+$skill-installer Установи https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-customer-profitability
+```
+
+Первый запрос
+
+```text
+$one-c-customer-profitability Сравни клиентов из учебной выгрузки за 1–15 декабря 2026 года. Кто даёт выручку, но приносит убыток? Разбери затраты по документам, проверь цель 10% и приложи Excel.
+```
+
+Для своих данных подготовьте выгрузку одной организации в рублях без НДС. Одна строка соответствует документу. Укажите ноль там, где точно нет затрат, и оставьте пустую ячейку, если сумму нужно уточнить. Используйте обезличенные файлы вне репозитория. Вывод команд может попасть в контекст Codex.
+
+Запуск из корня проекта с Python 3.10 или новее. Для CSV и TSV достаточно стандартной библиотеки. Дополнительные зависимости нужны для Excel.
+
+```sh
+python -m pip install -r skills/one-c-customer-profitability/scripts/requirements.txt
+python skills/one-c-customer-profitability/scripts/test_profitability.py
+python skills/one-c-customer-profitability/scripts/profitability.py skills/one-c-customer-profitability/sample.csv --start 2026-12-01 --end 2026-12-15 --target 10 --top 0 --xlsx ../customer-profitability-demo.xlsx
+```
 
 ## Прогноз кассовых разрывов в 1С для Codex
 
