@@ -1,6 +1,18 @@
 # Gross margin assistant for 1C exports
 
-[Live demo](https://k2-predel.github.io/one-c-margin-assistant/) · [Codex skill](skills/one-c-financial-analyst/) · [Sample CSV](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [Русский](README.md)
+[Live demo](https://k2-predel.github.io/one-c-margin-assistant/) · [Margin skill](skills/one-c-financial-analyst/) · [Inventory skill](skills/one-c-stock-analyst/) · [Sample sales](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [Русский](README.md)
+
+## Codex skill for 1C inventory and dead stock
+
+[one-c-stock-analyst](skills/one-c-stock-analyst/SKILL.md) uses an inventory snapshot and sales quantities by warehouse and SKU. It separates reserved stock, exceptions and short histories from potential dead stock, estimates excess inventory at cost and suggests transfers for review. In the [two-warehouse example](skills/one-c-stock-analyst/sample.csv), changing the target from 45 to 60 days reduces the estimated excess from RUB 180,000 to RUB 138,000. The value of stock under review does not predict cash savings.
+
+```text
+$skill-installer Install https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-stock-analyst
+```
+
+Next, try `$one-c-stock-analyst Compare the 45-day and 60-day targets on the sample and prepare an Excel report with transfer options.`
+
+CSV and TSV use the Python 3.10+ standard library. For Excel support, run `python -m pip install -r skills/one-c-stock-analyst/scripts/requirements.txt`. Run `python skills/one-c-stock-analyst/scripts/test_inventory.py` to test. Use anonymized data. Script output can enter the Codex conversation.
 
 ## Codex skill for 1C financial analysis
 

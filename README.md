@@ -1,10 +1,38 @@
 # ИИ-ассистент для анализа выгрузок из 1С
 
-[Открыть демо](https://k2-predel.github.io/one-c-margin-assistant/) · [Скилл для Codex](skills/one-c-financial-analyst/) · [Образец CSV](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [English](README.en.md)
+[Открыть демо](https://k2-predel.github.io/one-c-margin-assistant/) · [Маржа в Codex](skills/one-c-financial-analyst/) · [Запасы в Codex](skills/one-c-stock-analyst/) · [Образец продаж](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [English](README.en.md)
 
 Как маржа могла вырасти, если за месяц заработали меньше? Ассистент отвечает на вопросы о продажах и возвратах по строкам выгрузки. Любое число в сводке можно проверить по исходным документам.
 
 ![Два возврата на одну сумму меняют маржу в разные стороны](margin.svg)
+
+## Складские остатки и неликвиды 1С для Codex
+
+Стоит ли покупать ещё десять редукторов в Ростове, если в Таганроге лежат двадцать свободных? [Скилл для склада](skills/one-c-stock-analyst/SKILL.md) оценивает спрос по каждому складу и подбирает варианты перемещения. Резервы под заказы, отмеченные особые запасы и товары без достаточной истории в излишки не попадают.
+
+В [учебном примере](skills/one-c-stock-analyst/sample.csv) на двух складах лежит товар на 1 055 200 ₽. За последние 90 дней не было продаж по свободным запасам на 280 000 ₽. Ещё 180 000 ₽ составляет избыток ходового товара при целевом запасе на 45 дней. Если изменить цель до 60 дней, избыток снизится до 138 000 ₽. Так можно проверить, насколько решение зависит от нормы закупки. Все суммы даны по себестоимости. Фактическая выгода зависит от спроса, сроков и стоимости перевозки.
+
+Для установки отправьте Codex команду.
+
+```text
+$skill-installer Установи https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-stock-analyst
+```
+
+Следующим сообщением попробуйте запрос.
+
+```text
+$one-c-stock-analyst На учебном примере покажи, что залежалось, какие закупки можно заменить перемещением и как изменятся излишки при норме 60 дней вместо 45. Сделай Excel для директора.
+```
+
+Для CSV и TSV достаточно Python 3.10+. Для Excel установите зависимости. Из корня проекта можно проверить отчёт на вымышленных данных.
+
+```sh
+python -m pip install -r skills/one-c-stock-analyst/scripts/requirements.txt
+python skills/one-c-stock-analyst/scripts/test_inventory.py
+python skills/one-c-stock-analyst/scripts/inventory.py skills/one-c-stock-analyst/sample.csv --xlsx ../stock-demo.xlsx
+```
+
+Скилл читает локальный срез остатков с количеством продаж за известный период. Он не меняет базу 1С. Используйте обезличенные файлы, поскольку вывод команд может попасть в контекст Codex. Не загружайте рабочие данные на GitHub.
 
 ## Финансовый аналитик 1С для Codex
 
