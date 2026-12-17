@@ -1,6 +1,20 @@
 # Gross margin assistant for 1C exports
 
-[Live demo](https://k2-predel.github.io/one-c-margin-assistant/) · [Margin skill](skills/one-c-financial-analyst/) · [Inventory skill](skills/one-c-stock-analyst/) · [Procurement skill](skills/one-c-procurement-analyst/) · [Sample sales](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [Русский](README.md)
+[Live demo](https://k2-predel.github.io/one-c-margin-assistant/) · [Margin skill](skills/one-c-financial-analyst/) · [Inventory skill](skills/one-c-stock-analyst/) · [Procurement skill](skills/one-c-procurement-analyst/) · [Receivables skill](skills/one-c-receivables-analyst/) · [Sample sales](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [Русский](README.md)
+
+## Codex skill for 1C accounts receivable
+
+[one-c-receivables-analyst](skills/one-c-receivables-analyst/SKILL.md) groups open balances by customer, installment and days past due. Credits stay separate until reconciled. Customer promises do not move contractual due dates. The workbook includes a summary, document details, customer totals and a due date calendar.
+
+The [sample snapshot](skills/one-c-receivables-analyst/sample.csv) on December 15, 2026 shows RUB 1,100,000 outstanding. RUB 600,000 is overdue, including RUB 120,000 in dispute. RUB 95,000 falls due today and RUB 205,000 over the next seven days. The calendar describes contractual terms. Actual collections may differ.
+
+```text
+$skill-installer Install https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-receivables-analyst
+```
+
+Then try `$one-c-receivables-analyst Review the December 15, 2026 sample. Show overdue invoices, missed promises and the next seven days of payments. Prepare an Excel report.`
+
+Requires Python 3.10+ and a dated RUB balance export in CSV, TSV or XLSX with Russian headers. For Excel, install [these dependencies](skills/one-c-receivables-analyst/scripts/requirements.txt). Run `python skills/one-c-receivables-analyst/scripts/test_receivables.py` to verify. Use anonymized exports outside the repository. Command output can enter the Codex conversation.
 
 ## Codex skill for 1C procurement analysis
 

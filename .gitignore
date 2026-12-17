@@ -5,6 +5,7 @@
 !skills/one-c-financial-analyst/scripts/requirements.txt
 !skills/one-c-stock-analyst/scripts/requirements.txt
 !skills/one-c-procurement-analyst/scripts/requirements.txt
+!skills/one-c-receivables-analyst/scripts/requirements.txt
 __pycache__/
 *.py[cod]
 *.xls*

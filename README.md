@@ -1,10 +1,42 @@
 # ИИ-ассистент для анализа выгрузок из 1С
 
-[Открыть демо](https://k2-predel.github.io/one-c-margin-assistant/) · [Маржа](skills/one-c-financial-analyst/) · [Запасы](skills/one-c-stock-analyst/) · [Закупки в Codex](skills/one-c-procurement-analyst/) · [Образец продаж](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [English](README.en.md)
+[Открыть демо](https://k2-predel.github.io/one-c-margin-assistant/) · [Маржа](skills/one-c-financial-analyst/) · [Запасы](skills/one-c-stock-analyst/) · [Закупки в Codex](skills/one-c-procurement-analyst/) · [Дебиторка в Codex](skills/one-c-receivables-analyst/) · [Образец продаж](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [English](README.en.md)
 
 Как маржа могла вырасти, если за месяц заработали меньше? Ассистент отвечает на вопросы о продажах и возвратах по строкам выгрузки. Любое число в сводке можно проверить по исходным документам.
 
 ![Два возврата на одну сумму меняют маржу в разные стороны](margin.svg)
+
+## Дебиторская задолженность в 1С для Codex
+
+Клиент должен 365 000 ₽ и уже перечислил 80 000 ₽ по другому договору. Сколько просрочено? [Скилл для анализа дебиторской задолженности](skills/one-c-receivables-analyst/SKILL.md) покажет оба договора отдельно. Пока назначение аванса не сверено, в просрочке останутся все 365 000 ₽.
+
+В [учебном примере на 15 декабря 2026 года](skills/one-c-receivables-analyst/sample.csv) долг пяти покупателей составляет 1 100 000 ₽. С чего начать рабочий день?
+
+| Что видно по документам | Действие |
+|---|---|
+| Просрочено 600 000 ₽. По РТ-101 из 500 000 ₽ уже погасили 200 000 ₽. Остальные 300 000 ₽ обещали перевести 10 декабря. | Сверить выписку по РТ-101. По спорным 120 000 ₽ из общей просрочки отдельно разобрать РТ-116. |
+| Второй этап РТ-124 на 95 000 ₽ нужно оплатить сегодня. Первый этап уже просрочен на 31 день. | Проверить оба этапа. Обещание заплатить 18 декабря за первый этап не меняет его договорный срок. |
+| С 16 по 22 декабря по графику приходится 205 000 ₽. Для 50 000 ₽ срок неизвестен. | Сверить график и уточнить условия по РТ-153. Фактические поступления могут отличаться. |
+
+Установка в Codex
+
+```text
+$skill-installer Установи https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-receivables-analyst
+```
+
+Затем отправьте запрос.
+
+```text
+$one-c-receivables-analyst Разбери учебный срез на 15.12.2026. Покажи крупнейших должников, пропущенные обещания и сроки оплаты на неделю. Подготовь Excel.
+```
+
+Нужен остаток по каждому документу или этапу на одну дату. Скрипт читает локальные CSV, TSV и XLSX. В книге четыре листа со сводкой, документами, покупателями и календарём. Для каждого документа можно найти исходную строку и понять, что проверить. Команды ниже запускаются из корня проекта с Python 3.10 или новее. Зависимости нужны только для Excel. Используйте обезличенные выгрузки, так как вывод команд может попасть в контекст Codex. Храните рабочие данные и отчёты вне репозитория.
+
+```sh
+python -m pip install -r skills/one-c-receivables-analyst/scripts/requirements.txt
+python skills/one-c-receivables-analyst/scripts/test_receivables.py
+python skills/one-c-receivables-analyst/scripts/receivables.py skills/one-c-receivables-analyst/sample.csv --as-of 2026-12-15 --horizon 7 --top 0 --xlsx ../receivables-demo.xlsx
+```
 
 ## Анализ закупок и переплат в 1С для Codex
 
