@@ -61,6 +61,51 @@ class Analysis(unittest.TestCase):
     def test_quantity_not_multiplier(self):
         self.assertEqual(total(read(self.write(A))).profit,4000)
 
+    def test_ruble_aliases_preserve_entire_report(self):
+        baseline = run([str(self.write(A, B, R)), '--trace'])
+        for labels in (('RUB', ' РУБ. ', '₽'), ('руб', 'рубль', 'рубля'), ('рублей', 'российский рубль', '643')):
+            rows = [row + ';' + label for row, label in zip((A, B, R), labels)]
+            with self.subTest(labels=labels):
+                path = self.write(*rows, header=HEADER + ';Валюта')
+                self.assertEqual(run([str(path), '--trace']), baseline)
+
+    def test_foreign_currency_column_aliases(self):
+        for column in ('Валюта', 'Валюта документа', 'Валюта операции', 'Код валюты', 'Currency', 'Currency code'):
+            with self.subTest(column=column), self.assertRaisesRegex(ValueError, 'Строка 2.*USD.*Строка 3.*USD.*рубли'):
+                read(self.write(A + ';USD', B + ';USD', header=HEADER + ';' + column))
+
+    def test_mixed_currency_aborts_before_filter_or_export(self):
+        path = self.write(A + ';RUB', '', B + ';USD', R + ';руб.', header=HEADER + ';Валюта')
+        with self.assertRaisesRegex(ValueError, 'Строка 4.*USD.*Смешивать валюты нельзя'):
+            run([str(path), '--order', '001', '--xlsx', str(self.book)])
+        self.assertFalse(self.book.exists())
+
+    def test_missing_or_unclear_currency(self):
+        with self.assertRaisesRegex(ValueError, 'Строка 2.*не указана.*Строка 3.*RUB/USD'):
+            read(self.write(A + '; ', B + ';RUB/USD', header=HEADER + ';Валюта'))
+        with self.assertRaisesRegex(ValueError, 'Строка 1.*Неоднозначный.*валюта'):
+            read(self.write(A + ';руб.;USD', header=HEADER + ';Валюта;Код валюты'))
+
+    def test_foreign_currency_in_comparison_file(self):
+        prior = self.write(A + ';EUR', header=HEADER + ';Валюта')
+        with self.assertRaisesRegex(ValueError, 'Строка 2.*EUR'):
+            run([str(SAMPLE), '--period', '2026-12', '--compare', '2026-01', '--prior-file', str(prior)])
+
+    @unittest.skipUnless(find_spec('openpyxl'), 'requires openpyxl')
+    def test_excel_currency_check(self):
+        import openpyxl
+        wb = openpyxl.Workbook()
+        ws = wb.active
+        ws.append(HEADER.split(';') + ['Валюта'])
+        ws.append(A.split(';') + [643])
+        wb.save(self.book)
+        self.assertEqual(total(read(self.book)).profit, 4000)
+        ws.append(B.split(';') + ['USD'])
+        wb.save(self.book)
+        wb.close()
+        with self.assertRaisesRegex(ValueError, 'Строка 3.*USD'):
+            read(self.book)
+
     def test_full_and_cross_period_returns(self):
         full=R.replace(';60;40',';120;80')
         self.assertIsNone(total(read(self.write(A,full))).margin)

@@ -25,7 +25,9 @@ HEADERS = {
     'qty': ('количество', 'кол-во'),
     'net': ('выручка без ндс', 'сумма без ндс', 'выручка (без ндс)'),
     'cost': ('себестоимость', 'себестоимость продаж', 'себестоимость без ндс'),
+    'currency': ('валюта', 'валюта документа', 'валюта операции', 'код валюты', 'currency', 'currency code'),
 }
+RUBLES = {'rub', 'руб.', 'руб', '₽', 'рубль', 'рубля', 'рублей', 'российский рубль', '643'}
 SALES = {'продажа', 'реализация', 'реализация товаров и услуг'}
 RETURNS = {'возврат', 'возврат от покупателя', 'возврат товаров от клиента', 'возврат от клиента'}
 DIMS = {'item': 'Товар', 'order': 'Заказ', 'doc': 'Документ', 'month': 'Месяц'}
@@ -124,7 +126,7 @@ def columns(header):
         choices = [j for j, h in enumerate(header) if norm(h) in aliases]
         if len(choices) > 1:
             raise ValueError(f'Неоднозначный столбец «{aliases[0]}».')
-        if not choices and key not in ('order', 'qty'):
+        if not choices and key not in ('order', 'qty', 'currency'):
             raise ValueError(f'Нужен столбец «{aliases[0]}».')
         if choices:
             result[key] = choices[0]
@@ -138,14 +140,23 @@ def read(path, sheet=None):
         if not head:
             raise ValueError('Пустой файл.')
         header = head[1]
-        pos = columns(header)
+        try:
+            pos = columns(header)
+        except ValueError as e:
+            raise ValueError(f'Строка {head[0]}. {e}') from e
         rows, seen, limit = [], {}, 0
-        for i, cells in src:
-            if len(rows) >= MAX_ROWS:
+        invalid_currencies = []
+        for count, (i, cells) in enumerate(src, 1):
+            if count > MAX_ROWS:
                 raise ValueError('В файле больше 25 000 операций.')
             if len(cells) != len(header):
                 raise ValueError(f'Строка {i}. Число полей отличается от заголовка.')
             f = {k: cells[j] for k, j in pos.items()}
+            if 'currency' in f and norm(f['currency']) not in RUBLES:
+                value = f['currency'][:30]
+                reason = f'Валюта «{value}» не поддерживается.' if value else 'Валюта не указана.'
+                invalid_currencies.append(f'Строка {i}. {reason}')
+                continue
             try:
                 doc, item, order = f['doc'], f['item'], f.get('order', '')
                 if not doc or not item or any(len(s) > 200 or re.match(r'^(итого|всего)(\s|$)', norm(s))
@@ -178,6 +189,11 @@ def read(path, sheet=None):
                 rows.append(Row(i, when, doc, order, item, sign == 1, net, cost))
             except ValueError as e:
                 raise ValueError(f'Строка {i}. {e}') from e
+        if invalid_currencies:
+            message = ' '.join(invalid_currencies[:5])
+            if len(invalid_currencies) > 5:
+                message += f' Ещё строк с ошибками — {len(invalid_currencies) - 5}.'
+            raise ValueError(message + ' Допустимы только российские рубли (RUB, руб. или ₽). Смешивать валюты нельзя.')
         if not rows:
             raise ValueError('Под заголовком нет операций.')
         return rows
