@@ -1,10 +1,46 @@
 # ИИ-ассистент для анализа выгрузок из 1С
 
-[Открыть демо](https://k2-predel.github.io/one-c-margin-assistant/) · [Маржа](skills/one-c-financial-analyst/) · [Запасы](skills/one-c-stock-analyst/) · [Закупки в Codex](skills/one-c-procurement-analyst/) · [Дебиторка в Codex](skills/one-c-receivables-analyst/) · [Образец продаж](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [English](README.en.md)
+[Открыть демо](https://k2-predel.github.io/one-c-margin-assistant/) · [Маржа](skills/one-c-financial-analyst/) · [Запасы](skills/one-c-stock-analyst/) · [Закупки в Codex](skills/one-c-procurement-analyst/) · [Дебиторка в Codex](skills/one-c-receivables-analyst/) · [Кассовые разрывы](skills/one-c-cashflow-forecaster/) · [Образец продаж](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [English](README.en.md)
 
 Как маржа могла вырасти, если за месяц заработали меньше? Ассистент отвечает на вопросы о продажах и возвратах по строкам выгрузки. Любое число в сводке можно проверить по исходным документам.
 
 ![Два возврата на одну сумму меняют маржу в разные стороны](margin.svg)
+
+## Прогноз кассовых разрывов в 1С для Codex
+
+К 28 декабря у завода по плану останется 220 000 ₽. Почему уже 16 декабря ему может не хватить денег на аренду? [Скилл для прогноза кассовых разрывов](skills/one-c-cashflow-forecaster/SKILL.md) показывает остаток по дням и связывает каждую выплату с документом.
+
+В [учебном календаре](skills/one-c-cashflow-forecaster/sample.csv) 15 декабря на начало дня доступно 500 000 ₽. Если платёж поставщику на 550 000 ₽ уйдёт раньше поступления 450 000 ₽, внутри дня возникнет нехватка в 50 000 ₽. Вечером останется 400 000 ₽. На следующий день нужно перечислить за аренду 480 000 ₽.
+
+| Сценарий на 15–28 декабря 2026 года | Максимальная нехватка на конец дня | Остаток 28 декабря |
+|---|---:|---:|
+| Все платежи по графику | 80 000 ₽, 16 декабря | 220 000 ₽ |
+| Неподтверждённые поступления задержатся на 7 дней | 400 000 ₽, 22 декабря | 40 000 ₽ |
+| Поступят только подтверждённые суммы | 410 000 ₽, 28 декабря | −410 000 ₽ |
+
+В первую очередь стоит проверить сроки по РТ-115 на 450 000 ₽. Если оплата сдвинется с 18 на 25 декабря, она пройдёт уже после выплат за зарплату и комплектующие. При задержке на неделю и целевом резерве 100 000 ₽ нехватка до резерва достигнет 500 000 ₽. В эту сумму уже входит разрыв в 400 000 ₽.
+
+Установка в Codex
+
+```text
+$skill-installer Установи https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-cashflow-forecaster
+```
+
+Для первого запуска отправьте запрос.
+
+```text
+$one-c-cashflow-forecaster Проверь учебный календарь на 15–28 декабря 2026 года. На начало дня 500 000 ₽, резерв 100 000 ₽. Что будет при задержке на неделю? Покажи даты, суммы и документы. Приложи Excel.
+```
+
+Для своих данных подготовьте платёжный календарь одной организации в рублях и начальный доступный остаток. Отчёт строится на заданных условиях. Сценарии помогают проверить план и не гарантируют фактических поступлений. Скрипт работает с локальными CSV, TSV и XLSX. Используйте обезличенные данные вне репозитория, так как вывод команд может попасть в контекст Codex.
+
+Запуск из корня проекта с Python 3.10 или новее. Дополнительные библиотеки нужны только для Excel.
+
+```sh
+python -m pip install -r skills/one-c-cashflow-forecaster/scripts/requirements.txt
+python skills/one-c-cashflow-forecaster/scripts/test_cashflow.py
+python skills/one-c-cashflow-forecaster/scripts/cashflow.py skills/one-c-cashflow-forecaster/sample.csv --start 2026-12-15 --opening 500000 --horizon 14 --reserve 100000 --delay 7 --top 0 --xlsx ../cashflow-demo.xlsx
+```
 
 ## Дебиторская задолженность в 1С для Codex
 

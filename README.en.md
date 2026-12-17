@@ -1,6 +1,20 @@
 # Gross margin assistant for 1C exports
 
-[Live demo](https://k2-predel.github.io/one-c-margin-assistant/) · [Margin skill](skills/one-c-financial-analyst/) · [Inventory skill](skills/one-c-stock-analyst/) · [Procurement skill](skills/one-c-procurement-analyst/) · [Receivables skill](skills/one-c-receivables-analyst/) · [Sample sales](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [Русский](README.md)
+[Live demo](https://k2-predel.github.io/one-c-margin-assistant/) · [Margin skill](skills/one-c-financial-analyst/) · [Inventory skill](skills/one-c-stock-analyst/) · [Procurement skill](skills/one-c-procurement-analyst/) · [Receivables skill](skills/one-c-receivables-analyst/) · [Cash flow skill](skills/one-c-cashflow-forecaster/) · [Sample sales](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [Русский](README.md)
+
+## Codex skill for 1C cash flow forecasting
+
+[one-c-cashflow-forecaster](skills/one-c-cashflow-forecaster/SKILL.md) uses an opening cash balance and a local payment calendar to find the first shortfall, peak funding gap and recovery dates. It checks the target reserve separately and shows what happens if payments go out before same-day receipts.
+
+The [sample calendar](skills/one-c-cashflow-forecaster/sample.csv) starts with RUB 500,000 on December 15, 2026. By December 28 the plan ends at RUB 220,000, yet on December 16 rent leaves an RUB 80,000 gap. Delaying unconfirmed receipts by seven days raises the peak shortfall to RUB 400,000. Counting only confirmed receipts raises it to RUB 410,000. All scenarios keep the same payments. The workbook includes an overview, daily balances, gap periods and source documents.
+
+```text
+$skill-installer Install https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-cashflow-forecaster
+```
+
+Then try `$one-c-cashflow-forecaster Use the December 15–28 sample, RUB 500,000 opening balance and a RUB 100,000 reserve. Test a seven-day delay. Show the payment drivers and export to Excel.`
+
+Use Python 3.10+ with a CSV, TSV or XLSX payment calendar in RUB with Russian headers. For Excel install [these dependencies](skills/one-c-cashflow-forecaster/scripts/requirements.txt). Run `python skills/one-c-cashflow-forecaster/scripts/test_cashflow.py` to verify. Use anonymized data outside the repository. Command output can enter the Codex conversation.
 
 ## Codex skill for 1C accounts receivable
 
