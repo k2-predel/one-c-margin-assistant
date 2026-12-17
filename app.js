@@ -235,5 +235,5 @@
   window.addEventListener('beforeprint',()=>{if(data){printing=true;listRows();showDocs();}});
   window.addEventListener('afterprint',()=>{if(data){printing=false;listRows();showDocs();}});
   $('print').onclick=()=>window.print();
-  demo('2,0');
+  demo(new URLSearchParams(location.search).get('return')==='reducers'?'0,2':'2,0');
 })();

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g986OChoLW7BNsz8AFPtSXSyg2yLqgwmhioh5wz0zKU=' 'sha256-YMeUmF/La/GxBI8lqSTEwvgtO5esfdEDQ+dQKcH0tg0=' 'sha256-uEzrPTmBEoI/d+7F12WDGYSQZORo58n8loEmhRofCj8='; style-src 'sha256-5BEXdawj7YonrmsGqOoTwTYRKO770VlKhpzVBli6d3Y='; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g986OChoLW7BNsz8AFPtSXSyg2yLqgwmhioh5wz0zKU=' 'sha256-YMeUmF/La/GxBI8lqSTEwvgtO5esfdEDQ+dQKcH0tg0=' 'sha256-7IKi2bNh3l42r61inEZUVVqPP4DgOJHy0aPMJpK6SF8='; style-src 'sha256-/L5LU3ccxHgaaaaLCan38HPli7ShpLCoESTRcaLUL94='; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Маржа по данным 1С · Ассистент Drandidis-AI</title>
 <style>:root{--ink:#112538;--soft:#516475;--paper:#f6f7f5;--line:#d5deda;--hot:#ff8659;--mint:#77dccc}
 *{box-sizing:border-box}
@@ -88,6 +88,10 @@ footer{padding:26px 0 45px;border-top:1px solid var(--line);font-size:14px;color
 }
 @media(max-width:445px){.top-tools{display:contents}#template{order:3;flex:1 0 100%;text-align:right}.bar{gap:4px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.catalog-link{display:inline-flex;align-items:center;gap:8px;margin-right:auto;color:#153851;background:#eff4f9;font-weight:620;font-size:14px;padding:10px 14px;border-radius:11px;text-decoration:none}.catalog-link:hover{background:#deecfb}.catalog-link svg{color:#245ea3}.sr-only-catalog{position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px}
+@media(max-width:920px){.bar{column-gap:12px}.catalog-link{margin:0 0 0 auto}.top-tools{width:100%;justify-content:flex-end}.top-tools .status{display:inline-flex;margin-right:auto}}
+@media(max-width:650px){.catalog-link{font-size:13px;padding:8px 10px}.bar{row-gap:8px}.top-tools{display:flex;justify-content:space-between}.top-tools .status{font-size:11px;margin:0}.top-tools #template{order:0;flex:0 1 auto}.navBtn{padding:9px 10px}}
+@media(max-width:445px){.top-tools .status{display:none}.bar{column-gap:4px}.catalog-link{font-size:12px;gap:5px;padding:8px}}
 @media print{body{background:white}header,.play,.query,.chips,.pages,#settings,#help,#method,.row button,footer,.legend,.visual,.under,#reset{display:none!important}.wrap{width:100%}.result{display:block;background:white;padding:0;box-shadow:none}.result *{color:black!important}.stats{display:flex;justify-content:space-between;border:none;padding:0;margin:20px 0}.scroll{overflow:visible}table,th,td{font-size:9pt;padding:5px;white-space:normal}.result,tr{break-inside:avoid}.intro{margin-top:0}}
 </style>
 
@@ -100,6 +104,7 @@ footer{padding:26px 0 45px;border-top:1px solid var(--line);font-size:14px;color
     <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect width="36" height="36" fill="#122638" rx="10"/><path d="M9 8h9a10 10 0 0 1 0 20H9V15h5v8h4a5 5 0 0 0 0-10H9Z" fill="#ff8458"/></svg>
     Drandidis<span>AI</span>
   </a>
+  <a class="catalog-link" href="https://k2-predel.github.io/one-c-margin-assistant/catalog.html" target="_blank" rel="noopener noreferrer"><svg width="17" height="17" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.45" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M1 1h5.4v5.4H1ZM9.6 1H15v5.4H9.6ZM1 9.6h5.4V15H1ZM9.6 9.6H15V15H9.6Z"/></svg>Все 14 скиллов<span class="sr-only-catalog"> (в новой вкладке)</span></a>
   <div class="top-tools"><span class="status">Локальный анализ</span><button id="template" class="under">Шаблон CSV</button><button id="open" class="navBtn">Открыть выгрузку</button></div>
 </div></header>
 <main class="wrap">
@@ -652,6 +657,6 @@ if(typeof module!=='undefined') module.exports=Analyst;
   window.addEventListener('beforeprint',()=>{if(data){printing=true;listRows();showDocs();}});
   window.addEventListener('afterprint',()=>{if(data){printing=false;listRows();showDocs();}});
   $('print').onclick=()=>window.print();
-  demo('2,0');
+  demo(new URLSearchParams(location.search).get('return')==='reducers'?'0,2':'2,0');
 })();
 </script></body></html>

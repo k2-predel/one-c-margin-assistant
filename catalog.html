@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c1a2b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>14 скиллов Codex для анализа выгрузок из 1С — Drandidis-AI</title>
+<meta name="description" content="Выберите задачу для данных 1С. Сравните продажи, найдите неликвиды, оцените прибыль и кассовые разрывы. Учебные CSV, примеры запросов и установка в Codex.">
+<link rel="canonical" href="https://k2-predel.github.io/one-c-margin-assistant/catalog.html">
+<meta property="og:title" content="14 скиллов Codex для анализа выгрузок из 1С — Drandidis-AI">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://k2-predel.github.io/one-c-margin-assistant/catalog.html">
+<meta property="og:description" content="Выберите задачу для данных 1С. Сравните продажи, найдите неликвиды, оцените прибыль и кассовые разрывы. Учебные CSV, примеры запросов и установка в Codex.">
+<link rel="stylesheet" href="catalog.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"14 скиллов Codex для анализа выгрузок из 1С — Drandidis-AI","numberOfItems":14,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://k2-predel.github.io/one-c-margin-assistant/catalog.html#one-c-financial-analyst","name":"Маржа и валовая прибыль"},{"@type":"ListItem","position":2,"url":"https://k2-predel.github.io/one-c-margin-assistant/catalog.html#one-c-stock-analyst","name":"Остатки и неликвиды"},{"@type":"ListItem","position":3,"url":"https://k2-predel.github.io/one-c-margin-assistant/catalog.html#one-c-procurement-analyst","name":"Закупочные цены и переплаты"},{"@type":"ListItem","position":4,"url":"https://k2-predel.github.io/one-c-margin-assistant/catalog.html#one-c-sales-plan-fact","name":"План и факт продаж"},{"@type":"ListItem","position":5,"url":"https://k2-predel.github.io/one-c-margin-assistant/catalog.html#one-c-sales-decline","name":"Причины падения продаж"},{"@type":"ListItem","position":6,"url":"https://k2-predel.github.io/one-c-margin-assistant/catalog.html#one-c-discount-analyst","name":"Скидки и потерянная прибыль"},{"@type":"ListItem","position":7,"url":"https://k2-predel.github.io/one-c-margin-assistant/catalog.html#one-c-receivables-analyst","name":"Дебиторская задолженность"},{"@type":"ListItem","position":8,"url":"https://k2-predel.github.io/one-c-margin-assistant/catalog.html#one-c-cashflow-forecaster","name":"Прогноз кассовых разрывов"},{"@type":"ListItem","position":9,"url":"https://k2-predel.github.io/one-c-margin-assistant/catalog.html#one-c-customer-profitability","name":"Рентабельность клиентов"},{"@type":"ListItem","position":10,"url":"https://k2-predel.github.io/one-c-margin-assistant/catalog.html#one-c-customer-churn","name":"Отток клиентов и риск потери выручки"},{"@type":"ListItem","position":11,"url":"https://k2-predel.github.io/one-c-margin-assistant/catalog.html#one-c-market-basket","name":"Корзина покупателя и допродажи"},{"@type":"ListItem","position":12,"url":"https://k2-predel.github.io/one-c-margin-assistant/catalog.html#one-c-abc-xyz","name":"ABC/XYZ-анализ ассортимента"},{"@type":"ListItem","position":13,"url":"https://k2-predel.github.io/one-c-margin-assistant/catalog.html#one-c-demand-planner","name":"Прогноз спроса и план закупок"},{"@type":"ListItem","position":14,"url":"https://k2-predel.github.io/one-c-margin-assistant/catalog.html#one-c-supplier-performance","name":"Надёжность поставщиков"}]}</script>
+<script src="catalog.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#skills">К инструментам</a>
+<header><div class="wrap topbar"><a class="brand" href="https://drandidis-ai.ru/" aria-label="Drandidis-AI, главная страница"><svg viewBox="0 0 36 36" width="35" height="35" aria-hidden="true"><rect width="36" height="36" fill="#ff8c63" rx="10"/><path d="M9 8h9a10 10 0 0 1 0 20H9V15h5v8h4a5 5 0 0 0 0-10H9Z" fill="#0b192a"/></svg>Drandidis<span>AI</span></a>
+  <nav aria-label="Навигация"><a href="#skills">Каталог</a><a href="#install">Как установить</a><a href="https://github.com/k2-predel/one-c-margin-assistant"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.95-2.7-.95-.37-.92-.9-1.17-.9-1.17-.72-.5.06-.49.06-.49.8.05 1.22.82 1.22.82.71 1.23 1.88.88 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.75-3.66 3.95.29.25.55.74.55 1.5v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</a></nav>
+  <a class="studio" href="https://drandidis-ai.ru/solution-one-c.html">Внедрение ИИ в 1С</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap cover">
+  <div class="copy">
+    <h1>Анализ выгрузок<br>из 1С в Codex</h1>
+    <p>14 скиллов для работы с продажами, запасами и&nbsp;финансами. Выберите задачу и проверьте расчёт на&nbsp;учебных данных.</p>
+    <div class="ctas"><a href="./" class="button hot"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l12 8-12 8Z"/></svg>Демо расчёта маржи</a><a href="#install" class="learn">Как установить <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></a></div>
+  </div>
+  <svg class="art" viewBox="0 0 595 430" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+<defs>
+ <linearGradient id="cool" x2="0" y2="1"><stop stop-color="#65ceff"/><stop offset="1" stop-color="#2266e2" stop-opacity=".74"/></linearGradient>
+ <linearGradient id="side" x2="0" y2="1"><stop stop-color="#448cf9"/><stop offset="1" stop-color="#0c3292" stop-opacity=".95"/></linearGradient>
+ <linearGradient id="warm" x2="0" y2="1"><stop stop-color="#ffb383"/><stop offset=".46" stop-color="#ff7952"/><stop offset="1" stop-color="#f55944" stop-opacity=".78"/></linearGradient>
+ <linearGradient id="flame" x2="0" y2="1"><stop stop-color="#ff7750"/><stop offset="1" stop-color="#982c39"/></linearGradient>
+ <linearGradient id="rim"><stop stop-color="#16469e"/><stop offset=".54" stop-color="#375eab"/><stop offset=".56" stop-color="#79aff9"/><stop offset=".58" stop-color="#203e7e"/><stop offset="1" stop-color="#295da9"/></linearGradient>
+ <linearGradient id="deck" x2="1" y2="1"><stop stop-color="#568fff" stop-opacity=".7"/><stop offset=".5" stop-color="#0f3879"/><stop offset="1" stop-color="#317ff1" stop-opacity=".85"/></linearGradient>
+ <radialGradient id="aura"><stop stop-color="#2476ff" stop-opacity=".6"/><stop offset="1" stop-color="#1660dd" stop-opacity="0"/></radialGradient>
+ <radialGradient id="mask"><stop offset=".25" stop-color="#fff"/><stop offset="1"/></radialGradient>
+ <mask id="fade"><ellipse cx="300" cy="252" rx="345" ry="213" fill="url(#mask)"/></mask>
+ <filter id="shine" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<ellipse cx="300" cy="242" rx="300" ry="184" fill="url(#aura)" opacity=".78"/>
+<g mask="url(#fade)" stroke="#72a8ff" stroke-width=".85" opacity=".46">
+<path d="M260,-71.72l840 361.2 M332,-71.72l-840 361.2"/>
+<path d="M236,-61.4l840 361.2 M356,-61.4l-840 361.2"/>
+<path d="M212,-51.08l840 361.2 M380,-51.08l-840 361.2"/>
+<path d="M188,-40.76l840 361.2 M404,-40.76l-840 361.2"/>
+<path d="M164,-30.44l840 361.2 M428,-30.44l-840 361.2"/>
+<path d="M140,-20.12l840 361.2 M452,-20.12l-840 361.2"/>
+<path d="M116,-9.8l840 361.2 M476,-9.8l-840 361.2"/>
+<path d="M92,0.52l840 361.2 M500,0.52l-840 361.2"/>
+<path d="M68,10.84l840 361.2 M524,10.84l-840 361.2"/>
+<path d="M44,21.16l840 361.2 M548,21.16l-840 361.2"/>
+<path d="M20,31.48l840 361.2 M572,31.48l-840 361.2"/>
+<path d="M-4,41.8l840 361.2 M596,41.8l-840 361.2"/>
+<path d="M-28,52.12l840 361.2 M620,52.12l-840 361.2"/>
+<path d="M-52,62.44l840 361.2 M644,62.44l-840 361.2"/>
+<path d="M-76,72.76l840 361.2 M668,72.76l-840 361.2"/>
+<path d="M-100,83.08l840 361.2 M692,83.08l-840 361.2"/>
+<path d="M-124,93.4l840 361.2 M716,93.4l-840 361.2"/>
+<path d="M-148,103.72l840 361.2 M740,103.72l-840 361.2"/>
+<path d="M-172,114.04l840 361.2 M764,114.04l-840 361.2"/>
+<path d="M-196,124.36l840 361.2 M788,124.36l-840 361.2"/>
+<path d="M-220,134.68l840 361.2 M812,134.68l-840 361.2"/>
+<path d="M-244,145l840 361.2 M836,145l-840 361.2"/>
+<path d="M-268,155.32l840 361.2 M860,155.32l-840 361.2"/>
+<path d="M-292,165.64l840 361.2 M884,165.64l-840 361.2"/>
+<path d="M-316,175.96l840 361.2 M908,175.96l-840 361.2"/>
+<path d="M-340,186.28l840 361.2 M932,186.28l-840 361.2"/>
+<path d="M-364,196.6l840 361.2 M956,196.6l-840 361.2"/>
+<path d="M-388,206.92l840 361.2 M980,206.92l-840 361.2"/>
+<path d="M-412,217.24l840 361.2 M1004,217.24l-840 361.2"/>
+<path d="M-436,227.56l840 361.2 M1028,227.56l-840 361.2"/>
+<path d="M-460,237.88l840 361.2 M1052,237.88l-840 361.2"/>
+<path d="M-484,248.2l840 361.2 M1076,248.2l-840 361.2"/>
+<path d="M-508,258.52l840 361.2 M1100,258.52l-840 361.2"/>
+</g>
+<g transform="translate(8,-12)">
+<g transform="translate(21,237.45)"><circle r="3.6" fill="#ff9871"/><circle r="8" stroke="#509fff" opacity=".45"/></g><g transform="translate(71,172.95)"><circle r="3.6" fill="#74caff"/><circle r="8" stroke="#509fff" opacity=".45"/></g><g transform="translate(478,195.74)"><circle r="3.6" fill="#74caff"/><circle r="8" stroke="#509fff" opacity=".45"/></g><g transform="translate(590,300.66)"><circle r="3.6" fill="#ff9871"/><circle r="8" stroke="#509fff" opacity=".45"/></g><g transform="translate(535,351.83)"><circle r="3.6" fill="#74caff"/><circle r="8" stroke="#509fff" opacity=".45"/></g><g transform="translate(231,400.85)"><circle r="3.6" fill="#74caff"/><circle r="8" stroke="#509fff" opacity=".45"/></g><g transform="translate(103,351.83)"><circle r="3.6" fill="#ff9871"/><circle r="8" stroke="#509fff" opacity=".45"/></g><g transform="translate(182,165.64)"><circle r="3.6" fill="#74caff"/><circle r="8" stroke="#509fff" opacity=".45"/></g><g transform="translate(532,220.68)"><circle r="3.6" fill="#74caff"/><circle r="8" stroke="#509fff" opacity=".45"/></g>
+<g opacity=".5"><g stroke="#729ee5" stroke-width="1">
+  <path d="M42,287.78 m5.5 0 v7 Q42,294.78 53,299.51 L313,411.31 Q324,416.04 335,411.31 L507,337.35 l5.5 -4.73 v-7" fill="url(#rim)"/>
+  <rect x="-154" y="-94" width="282" height="194" rx="11" transform="matrix(1 .43 -1 .43 296 311)" fill="#0a2d61" stroke="#79b8ff"/>
+  </g></g>
+<g opacity=".78"><g stroke="#729ee5" stroke-width="1">
+  <path d="M42,269.78 m5.5 0 v6 Q42,275.78 53,280.51 L313,392.31 Q324,397.04 335,392.31 L507,318.35 l5.5 -4.73 v-6" fill="url(#rim)"/>
+  <rect x="-154" y="-94" width="282" height="194" rx="11" transform="matrix(1 .43 -1 .43 296 293)" fill="#153c83" stroke="#79b8ff"/>
+  </g></g>
+<g stroke="#729ee5" stroke-width="1">
+  <path d="M42,250.78 m5.5 0 v7 Q42,257.78 53,262.51 L313,374.31 Q324,379.04 335,374.31 L507,300.35 l5.5 -4.73 v-7" fill="url(#rim)"/>
+  <rect x="-154" y="-94" width="282" height="194" rx="11" transform="matrix(1 .43 -1 .43 296 274)" fill="url(#deck)" stroke="#79b8ff"/>
+  </g>
+<g stroke="#8db9fb" stroke-opacity=".44" stroke-width=".75">
+<path d="M237,177.25l-172 73.96"/>
+<path d="M265,189.29l-172 73.96"/>
+<path d="M293,201.33l-172 73.96"/>
+<path d="M321,213.37l-172 73.96"/>
+<path d="M349,225.41l-172 73.96"/>
+<path d="M377,237.45l-172 73.96"/>
+<path d="M405,249.49l-172 73.96"/>
+<path d="M433,261.53l-172 73.96"/>
+<path d="M461,273.57l-172 73.96"/>
+<path d="M489,285.61l-172 73.96"/><path d="M235,177.25l257 110.51"/>
+<path d="M207,189.29l257 110.51"/>
+<path d="M179,201.33l257 110.51"/>
+<path d="M151,213.37l257 110.51"/>
+<path d="M123,225.41l257 110.51"/>
+<path d="M95,237.45l257 110.51"/>
+<path d="M67,249.49l257 110.51"/>
+</g>
+<g stroke-linejoin="round" stroke="#93deff" stroke-width=".95">
+  <path fill="url(#cool)" d="M135,182.27 L170,197.32 v44 L135,226.27 Z"/>
+  <path fill="url(#side)" d="M170,197.32 L205,182.27 v44 L170,241.32 Z"/>
+  <path fill="#a3f3ff" d="M135,182.27 L170,167.22 205,182.27 170,197.32 Z"/>
+  <path d="M135,182.27 l35 15.05 v44" fill="none" stroke="#fff" stroke-opacity=".65"/>
+  <path d="M139,227.99 v-16" opacity=".25"/>
+<path d="M147,231.43 v-16" opacity=".25"/>
+<path d="M155,234.87 v-16" opacity=".25"/>
+<path d="M163,238.31 v-16" opacity=".25"/>
+  </g><g stroke-linejoin="round" stroke="#93deff" stroke-width=".95">
+  <path fill="url(#cool)" d="M188,159.06 L223,174.11 v90 L188,249.06 Z"/>
+  <path fill="url(#side)" d="M223,174.11 L258,159.06 v90 L223,264.11 Z"/>
+  <path fill="#a3f3ff" d="M188,159.06 L223,144.01 258,159.06 223,174.11 Z"/>
+  <path d="M188,159.06 l35 15.05 v90" fill="none" stroke="#fff" stroke-opacity=".65"/>
+  <path d="M192,250.78 v-16" opacity=".25"/>
+<path d="M200,254.22 v-16" opacity=".25"/>
+<path d="M208,257.66 v-16" opacity=".25"/>
+<path d="M216,261.1 v-16" opacity=".25"/>
+  </g><g stroke-linejoin="round" stroke="#93deff" stroke-width=".95">
+  <path fill="url(#cool)" d="M241,203.85 L276,218.9 v68 L241,271.85 Z"/>
+  <path fill="url(#side)" d="M276,218.9 L311,203.85 v68 L276,286.9 Z"/>
+  <path fill="#a3f3ff" d="M241,203.85 L276,188.8 311,203.85 276,218.9 Z"/>
+  <path d="M241,203.85 l35 15.05 v68" fill="none" stroke="#fff" stroke-opacity=".65"/>
+  <path d="M245,273.57 v-16" opacity=".25"/>
+<path d="M253,277.01 v-16" opacity=".25"/>
+<path d="M261,280.45 v-16" opacity=".25"/>
+<path d="M269,283.89 v-16" opacity=".25"/>
+  </g><g stroke-linejoin="round" stroke="#93deff" stroke-width=".95">
+  <path fill="url(#cool)" d="M294,161.64 L329,176.69 v133 L294,294.64 Z"/>
+  <path fill="url(#side)" d="M329,176.69 L364,161.64 v133 L329,309.69 Z"/>
+  <path fill="#a3f3ff" d="M294,161.64 L329,146.59 364,161.64 329,176.69 Z"/>
+  <path d="M294,161.64 l35 15.05 v133" fill="none" stroke="#fff" stroke-opacity=".65"/>
+  <path d="M298,296.36 v-16" opacity=".25"/>
+<path d="M306,299.8 v-16" opacity=".25"/>
+<path d="M314,303.24 v-16" opacity=".25"/>
+<path d="M322,306.68 v-16" opacity=".25"/>
+  </g><g stroke-linejoin="round" stroke="#ffc2a0" stroke-width=".95">
+  <path fill="url(#warm)" d="M347,131.43 L382,146.48 v186 L347,317.43 Z"/>
+  <path fill="url(#flame)" d="M382,146.48 L417,131.43 v186 L382,332.48 Z"/>
+  <path fill="#ffbc92" d="M347,131.43 L382,116.38 417,131.43 382,146.48 Z"/>
+  <path d="M347,131.43 l35 15.05 v186" fill="none" stroke="#fff" stroke-opacity=".65"/>
+  <path d="M351,319.15 v-16" opacity=".25"/>
+<path d="M359,322.59 v-16" opacity=".25"/>
+<path d="M367,326.03 v-16" opacity=".25"/>
+<path d="M375,329.47 v-16" opacity=".25"/>
+  </g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M91,190.87 L141,170.37 L191,148.87 L243,190.23 L297,152.45 L359,116.11" stroke="#3386ff" stroke-width="9" filter="url(#shine)"/>
+<path d="M91,190.87 L141,170.37 L191,148.87 L243,190.23 L297,152.45 L359,116.11" stroke="#d9fcff" stroke-width="3"/>
+<g transform="translate(91,190.87)"><circle r="5.5" fill="#092048" stroke="#e9ffff" stroke-width="2.5"/></g><g transform="translate(141,170.37)"><circle r="5.5" fill="#092048" stroke="#e9ffff" stroke-width="2.5"/></g><g transform="translate(191,148.87)"><circle r="5.5" fill="#092048" stroke="#e9ffff" stroke-width="2.5"/></g><g transform="translate(243,190.23)"><circle r="5.5" fill="#092048" stroke="#e9ffff" stroke-width="2.5"/></g><g transform="translate(297,152.45)"><circle r="5.5" fill="#092048" stroke="#e9ffff" stroke-width="2.5"/></g><g transform="translate(359,116.11)"><circle r="5.5" fill="#092048" stroke="#e9ffff" stroke-width="2.5"/><circle r="15" class="pulse" stroke="#e7ffff" opacity=".7"/><circle r="8" fill="#ff8659" stroke="#fff" stroke-width="3"/></g>
+</g></g></svg>
+</div></section>
+<section class="wrap collection" aria-labelledby="skills">
+  <div class="tools"><h2 id="skills">Каталог скиллов</h2>
+    <label class="search" hidden><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6"/></svg><input type="search" placeholder="Поиск по задаче" aria-label="Поиск по задаче" autocomplete="off" maxlength="100"></label></div>
+  <div class="filters" role="group" aria-label="Направление" hidden><button type="button" data-filter="all" aria-pressed="true">Все <span>14</span></button><button type="button" data-filter="finance" aria-pressed="false">Финансы <span>3</span></button><button type="button" data-filter="stock" aria-pressed="false">Запасы и закупки <span>5</span></button><button type="button" data-filter="sales" aria-pressed="false">Продажи <span>3</span></button><button type="button" data-filter="clients" aria-pressed="false">Клиенты <span>3</span></button></div>
+  <div id="count" class="sr" role="status"></div>
+  <div class="grid">
+<article class="card" id="one-c-financial-analyst" data-group="finance" data-tags="маржинальность возврат рентабельность">
+  <details>
+    <summary>
+      <span class="kind"><span class="symbol"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10h10M18.9 16A9 9 0 1 1 8 4M16 3.5A9 9 0 0 1 21 8"/></svg></span>Финансы<span class="expand"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></span>
+      <span class="name">Маржа и валовая прибыль</span>
+      <span class="question">Почему маржа выросла, а валовая прибыль упала?</span>
+    </summary>
+    <div class="body">
+      <div class="example"><span>Учебный пример<b>Изменение валовой прибыли</b></span><strong>−4 000 ₽</strong></div>
+      <h3>Что покажет отчёт</h3><p>В декабре вернули два редуктора. По сравнению с октябрём маржа выросла с 28% до 30%, а валовая прибыль снизилась с 28 000 до 24 000 ₽. Отчёт связывает разницу с документом возврата.</p>
+      <h3>Какие данные нужны</h3><p>Строки продаж и возвратов с датами, номерами заказов, выручкой без НДС и себестоимостью.</p>
+      <div class="actions"><a class="button dark" href="skills/one-c-financial-analyst/sample.csv" download="sample.csv"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Учебный CSV</a><a class="slim" href="https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-financial-analyst"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.95-2.7-.95-.37-.92-.9-1.17-.9-1.17-.72-.5.06-.49.06-.49.8.05 1.22.82 1.22.82.71 1.23 1.88.88 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.75-3.66 3.95.29.25.55.74.55 1.5v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>Код на GitHub</a><a class="slim" href="./?return=reducers">Открыть пример в демо</a></div>
+      <h3>Установить в Codex</h3>
+      <p>Отправьте команду в Codex. После установки перезапустите Codex и откройте новый чат.</p>
+      <div class="snippet"><code>$skill-installer Установи https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-financial-analyst</code><button type="button" data-copy="install" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h11v13H9ZM4 16V3h11"/></svg>Скопировать команду</button></div>
+      <h3>Попробовать на учебном файле</h3>
+      <p>Прикрепите скачанный CSV и задайте вопрос.</p>
+      <div class="snippet"><code>$one-c-financial-analyst Сравни октябрь и декабрь 2026 года. Объясни рост маржи при падении валовой прибыли и покажи документ, который повлиял на результат.</code><button type="button" data-copy="prompt" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h11v13H9ZM4 16V3h11"/></svg>Скопировать запрос</button></div>
+      <button class="slim" type="button" hidden data-copy="link"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a4.5 4.5 0 0 0 6.6.3l4-4a4.4 4.4 0 0 0-6.3-6.2L12 5M14 11a4.5 4.5 0 0 0-6.6-.3l-4 4a4.4 4.4 0 0 0 6.3 6.2L12 19"/></svg>Ссылка на скилл</button>
+    </div>
+  </details>
+</article>
+<article class="card" id="one-c-stock-analyst" data-group="stock" data-tags="склад залежавшиеся залежалые оборачиваемость">
+  <details>
+    <summary>
+      <span class="kind"><span class="symbol"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5V14"/></svg></span>Запасы и закупки<span class="expand"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></span>
+      <span class="name">Остатки и неликвиды</span>
+      <span class="question">Что лежит без движения и где можно обойтись без новой закупки?</span>
+    </summary>
+    <div class="body">
+      <div class="example"><span>Учебный пример<b>Запасы без продаж за 90 дней</b></span><strong>280 000 ₽</strong></div>
+      <h3>Что покажет отчёт</h3><p>Отчёт разделит запасы без продаж и излишки ходовых товаров. Перед закупкой можно проверить, какие товары есть на соседнем складе.</p>
+      <h3>Какие данные нужны</h3><p>Остатки по складам, резервы, себестоимость, объём продаж за период и дата последней продажи.</p>
+      <div class="actions"><a class="button dark" href="skills/one-c-stock-analyst/sample.csv" download="sample.csv"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Учебный CSV</a><a class="slim" href="https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-stock-analyst"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.95-2.7-.95-.37-.92-.9-1.17-.9-1.17-.72-.5.06-.49.06-.49.8.05 1.22.82 1.22.82.71 1.23 1.88.88 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.75-3.66 3.95.29.25.55.74.55 1.5v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>Код на GitHub</a></div>
+      <h3>Установить в Codex</h3>
+      <p>Отправьте команду в Codex. После установки перезапустите Codex и откройте новый чат.</p>
+      <div class="snippet"><code>$skill-installer Установи https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-stock-analyst</code><button type="button" data-copy="install" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h11v13H9ZM4 16V3h11"/></svg>Скопировать команду</button></div>
+      <h3>Попробовать на учебном файле</h3>
+      <p>Прикрепите скачанный CSV и задайте вопрос.</p>
+      <div class="snippet"><code>$one-c-stock-analyst Найди свободные запасы без продаж за 90 дней. Сравни излишки при запасе на 45 и 60 дней и предложи перемещения между складами.</code><button type="button" data-copy="prompt" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h11v13H9ZM4 16V3h11"/></svg>Скопировать запрос</button></div>
+      <button class="slim" type="button" hidden data-copy="link"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a4.5 4.5 0 0 0 6.6.3l4-4a4.4 4.4 0 0 0-6.3-6.2L12 5M14 11a4.5 4.5 0 0 0-6.6-.3l-4 4a4.4 4.4 0 0 0 6.3 6.2L12 19"/></svg>Ссылка на скилл</button>
+    </div>
+  </details>
+</article>
+<article class="card" id="one-c-procurement-analyst" data-group="stock" data-tags="поставщики поставщик снабжение">
+  <details>
+    <summary>
+      <span class="kind"><span class="symbol"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h4l2.2 10.4a2 2 0 0 0 2 1.6H19l3-10H7.5M12 10.5h5M11 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0M20 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg></span>Запасы и закупки<span class="expand"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></span>
+      <span class="name">Закупочные цены и переплаты</span>
+      <span class="question">По каким поставкам сумма в накладной выше договорной?</span>
+    </summary>
+    <div class="body">
+      <div class="example"><span>Учебный пример<b>Сверх договора за подшипники</b></span><strong>18 000 ₽</strong></div>
+      <h3>Что покажет отчёт</h3><p>Вы увидите расхождения с договором отдельно от сравнения цен других поставщиков. Разница в стоимости сопоставимых партий даёт повод для переговоров.</p>
+      <h3>Какие данные нужны</h3><p>Документы закупки с количеством, ценами, стоимостью доставки и условиями договора на дату поставки.</p>
+      <div class="actions"><a class="button dark" href="skills/one-c-procurement-analyst/sample.csv" download="sample.csv"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Учебный CSV</a><a class="slim" href="https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-procurement-analyst"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.95-2.7-.95-.37-.92-.9-1.17-.9-1.17-.72-.5.06-.49.06-.49.8.05 1.22.82 1.22.82.71 1.23 1.88.88 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.75-3.66 3.95.29.25.55.74.55 1.5v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>Код на GitHub</a></div>
+      <h3>Установить в Codex</h3>
+      <p>Отправьте команду в Codex. После установки перезапустите Codex и откройте новый чат.</p>
+      <div class="snippet"><code>$skill-installer Установи https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-procurement-analyst</code><button type="button" data-copy="install" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h11v13H9ZM4 16V3h11"/></svg>Скопировать команду</button></div>
+      <h3>Попробовать на учебном файле</h3>
+      <p>Прикрепите скачанный CSV и задайте вопрос.</p>
+      <div class="snippet"><code>$one-c-procurement-analyst Проверь закупки за 1–15 декабря 2026 года. Отдельно покажи отклонения от договора и разницу с ценами других поставщиков. Укажи документы.</code><button type="button" data-copy="prompt" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h11v13H9ZM4 16V3h11"/></svg>Скопировать запрос</button></div>
+      <button class="slim" type="button" hidden data-copy="link"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a4.5 4.5 0 0 0 6.6.3l4-4a4.4 4.4 0 0 0-6.3-6.2L12 5M14 11a4.5 4.5 0 0 0-6.6-.3l-4 4a4.4 4.4 0 0 0 6.3 6.2L12 19"/></svg>Ссылка на скилл</button>
+    </div>
+  </details>
+</article>
+<article class="card" id="one-c-sales-plan-fact" data-group="sales" data-tags="план факт план-факт выручка">
+  <details>
+    <summary>
+      <span class="kind"><span class="symbol"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V11h4v10ZM10 21V6h4v15ZM17 21V9h4v12ZM2 3h5m3 0h4m3 0h5"/></svg></span>Продажи<span class="expand"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></span>
+      <span class="name">План и факт продаж</span>
+      <span class="question">Почему перевыполнили план по выручке, но недобрали валовую прибыль?</span>
+    </summary>
+    <div class="body">
+      <div class="example"><span>Учебный пример<b>Валовая прибыль к плану</b></span><strong>−60 000 ₽</strong></div>
+      <h3>Что покажет отчёт</h3><p>Отчёт покажет, как на прибыль повлияли выручка и маржинальность. От показателей отдела можно перейти к конкретным сделкам и документам.</p>
+      <h3>Какие данные нужны</h3><p>Плановые показатели и фактические продажи, возвраты и себестоимость по подразделениям, менеджерам, товарам и клиентам.</p>
+      <div class="actions"><a class="button dark" href="skills/one-c-sales-plan-fact/sample.csv" download="sample.csv"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Учебный CSV</a><a class="slim" href="https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-sales-plan-fact"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.95-2.7-.95-.37-.92-.9-1.17-.9-1.17-.72-.5.06-.49.06-.49.8.05 1.22.82 1.22.82.71 1.23 1.88.88 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.75-3.66 3.95.29.25.55.74.55 1.5v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>Код на GitHub</a></div>
+      <h3>Установить в Codex</h3>
+      <p>Отправьте команду в Codex. После установки перезапустите Codex и откройте новый чат.</p>
+      <div class="snippet"><code>$skill-installer Установи https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-sales-plan-fact</code><button type="button" data-copy="install" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h11v13H9ZM4 16V3h11"/></svg>Скопировать команду</button></div>
+      <h3>Попробовать на учебном файле</h3>
+      <p>Прикрепите скачанный CSV и задайте вопрос.</p>
+      <div class="snippet"><code>$one-c-sales-plan-fact Сравни план и факт за ноябрь 2026 года. Найди сделки, из-за которых валовая прибыль отстала от плана при росте выручки.</code><button type="button" data-copy="prompt" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h11v13H9ZM4 16V3h11"/></svg>Скопировать запрос</button></div>
+      <button class="slim" type="button" hidden data-copy="link"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a4.5 4.5 0 0 0 6.6.3l4-4a4.4 4.4 0 0 0-6.3-6.2L12 5M14 11a4.5 4.5 0 0 0-6.6-.3l-4 4a4.4 4.4 0 0 0 6.3 6.2L12 19"/></svg>Ссылка на скилл</button>
+    </div>
+  </details>
+</article>
+<article class="card" id="one-c-sales-decline" data-group="sales" data-tags="спад продажи снижение">
+  <details>
+    <summary>
+      <span class="kind"><span class="symbol"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5l7 7 4-4 9 10M15 18h7v-7M3 21h18"/></svg></span>Продажи<span class="expand"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></span>
+      <span class="name">Причины падения продаж</span>
+      <span class="question">Что сильнее снизило выручку — отток покупателей, скидки или возвраты?</span>
+    </summary>
+    <div class="body">
+      <div class="example"><span>Учебный пример<b>Изменение выручки за 28 дней</b></span><strong>−250 000 ₽</strong></div>
+      <h3>Что покажет отчёт</h3><p>Изменение выручки разбито по покупателям, товарам, ценам, объёму, скидкам и возвратам. Каждую сумму можно сверить с документами.</p>
+      <h3>Какие данные нужны</h3><p>Продажи и возвраты за два периода с клиентами, товарами, количеством, суммами и скидками.</p>
+      <div class="actions"><a class="button dark" href="skills/one-c-sales-decline/sample.csv" download="sample.csv"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Учебный CSV</a><a class="slim" href="https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-sales-decline"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.95-2.7-.95-.37-.92-.9-1.17-.9-1.17-.72-.5.06-.49.06-.49.8.05 1.22.82 1.22.82.71 1.23 1.88.88 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.75-3.66 3.95.29.25.55.74.55 1.5v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>Код на GitHub</a></div>
+      <h3>Установить в Codex</h3>
+      <p>Отправьте команду в Codex. После установки перезапустите Codex и откройте новый чат.</p>
+      <div class="snippet"><code>$skill-installer Установи https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-sales-decline</code><button type="button" data-copy="install" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h11v13H9ZM4 16V3h11"/></svg>Скопировать команду</button></div>
+      <h3>Попробовать на учебном файле</h3>
+      <p>Прикрепите скачанный CSV и задайте вопрос.</p>
+      <div class="snippet"><code>$one-c-sales-decline Сравни периоды с 5 октября по 1 ноября и со 2 по 29 ноября 2026 года. Разложи падение выручки по факторам и покажи, что его частично компенсировало.</code><button type="button" data-copy="prompt" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h11v13H9ZM4 16V3h11"/></svg>Скопировать запрос</button></div>
+      <button class="slim" type="button" hidden data-copy="link"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a4.5 4.5 0 0 0 6.6.3l4-4a4.4 4.4 0 0 0-6.3-6.2L12 5M14 11a4.5 4.5 0 0 0-6.6-.3l-4 4a4.4 4.4 0 0 0 6.3 6.2L12 19"/></svg>Ссылка на скилл</button>
+    </div>
+  </details>
+</article>
+<article class="card" id="one-c-discount-analyst" data-group="sales" data-tags="скидка цена дисконт">
+  <details>
+    <summary>
+      <span class="kind"><span class="symbol"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h9l10 10-9 9L3 12ZM8 8h.1M11 15l4-4M11 11h.1M15 15h.1"/></svg></span>Продажи<span class="expand"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></span>
+      <span class="name">Скидки и потерянная прибыль</span>
+      <span class="question">Какие скидки превысили лимит и стоит ли поднимать цену?</span>
+    </summary>
+    <div class="body">
+      <div class="example"><span>Учебный пример<b>Скидки сверх лимита</b></span><strong>20 500 ₽</strong></div>
+      <h3>Что покажет отчёт</h3><p>Отчёт выделит скидки сверх лимита и рассчитает, какой объём продаж нужно сохранить при повышении цены, чтобы валовая прибыль не снизилась.</p>
+      <h3>Какие данные нужны</h3><p>Строки продаж и возвратов с прайсом, фактической ценой, себестоимостью, лимитами и согласованными исключениями.</p>
+      <div class="actions"><a class="button dark" href="skills/one-c-discount-analyst/sample.csv" download="sample.csv"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Учебный CSV</a><a class="slim" href="https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-discount-analyst"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.95-2.7-.95-.37-.92-.9-1.17-.9-1.17-.72-.5.06-.49.06-.49.8.05 1.22.82 1.22.82.71 1.23 1.88.88 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.75-3.66 3.95.29.25.55.74.55 1.5v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>Код на GitHub</a></div>
+      <h3>Установить в Codex</h3>
+      <p>Отправьте команду в Codex. После установки перезапустите Codex и откройте новый чат.</p>
+      <div class="snippet"><code>$skill-installer Установи https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-discount-analyst</code><button type="button" data-copy="install" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h11v13H9ZM4 16V3h11"/></svg>Скопировать команду</button></div>
+      <h3>Попробовать на учебном файле</h3>
+      <p>Прикрепите скачанный CSV и задайте вопрос.</p>
+      <div class="snippet"><code>$one-c-discount-analyst Проверь скидки за ноябрь 2026 года. Посчитай, как изменится валовая прибыль при возврате к лимиту и падении объёма на 10 и 15 %.</code><button type="button" data-copy="prompt" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h11v13H9ZM4 16V3h11"/></svg>Скопировать запрос</button></div>
+      <button class="slim" type="button" hidden data-copy="link"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a4.5 4.5 0 0 0 6.6.3l4-4a4.4 4.4 0 0 0-6.3-6.2L12 5M14 11a4.5 4.5 0 0 0-6.6-.3l-4 4a4.4 4.4 0 0 0 6.3 6.2L12 19"/></svg>Ссылка на скилл</button>
+    </div>
+  </details>
+</article>
+<article class="card" id="one-c-receivables-analyst" data-group="finance" data-tags="долги дебиторка долг оплаты">
+  <details>
+    <summary>
+      <span class="kind"><span class="symbol"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11V3H4v18h8M7 7h6M7 11h3M22 17a5 5 0 1 1-10 0 5 5 0 1 1 10 0M17 14.6V17l1.5 1"/></svg></span>Финансы<span class="expand"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></span>
+      <span class="name">Дебиторская задолженность</span>
+      <span class="question">Кто просрочил оплату и с кем связаться в первую очередь?</span>
+    </summary>
+    <div class="body">
+      <div class="example"><span>Учебный пример<b>Просрочено на 15 декабря</b></span><strong>600 000 ₽</strong></div>
+      <h3>Что покажет отчёт</h3><p>В отчёте видны просрочка по каждому договору, спорные суммы и ближайшие платежи. Аванс по другому договору не уменьшит долг автоматически.</p>
+      <h3>Какие данные нужны</h3><p>Остатки долга по документам и этапам оплаты, договорные сроки, погашенные суммы и обещанные даты платежей.</p>
+      <div class="actions"><a class="button dark" href="skills/one-c-receivables-analyst/sample.csv" download="sample.csv"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Учебный CSV</a><a class="slim" href="https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-receivables-analyst"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.95-2.7-.95-.37-.92-.9-1.17-.9-1.17-.72-.5.06-.49.06-.49.8.05 1.22.82 1.22.82.71 1.23 1.88.88 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.75-3.66 3.95.29.25.55.74.55 1.5v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>Код на GitHub</a></div>
+      <h3>Установить в Codex</h3>
+      <p>Отправьте команду в Codex. После установки перезапустите Codex и откройте новый чат.</p>
+      <div class="snippet"><code>$skill-installer Установи https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-receivables-analyst</code><button type="button" data-copy="install" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h11v13H9ZM4 16V3h11"/></svg>Скопировать команду</button></div>
+      <h3>Попробовать на учебном файле</h3>
+      <p>Прикрепите скачанный CSV и задайте вопрос.</p>
+      <div class="snippet"><code>$one-c-receivables-analyst На 15 декабря 2026 года выдели просроченные платежи, нарушенные обещания и суммы к оплате в ближайшие семь дней. Укажи документы.</code><button type="button" data-copy="prompt" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h11v13H9ZM4 16V3h11"/></svg>Скопировать запрос</button></div>
+      <button class="slim" type="button" hidden data-copy="link"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a4.5 4.5 0 0 0 6.6.3l4-4a4.4 4.4 0 0 0-6.3-6.2L12 5M14 11a4.5 4.5 0 0 0-6.6-.3l-4 4a4.4 4.4 0 0 0 6.3 6.2L12 19"/></svg>Ссылка на скилл</button>
+    </div>
+  </details>
+</article>
+<article class="card" id="one-c-cashflow-forecaster" data-group="finance" data-tags="деньги ддс платежи платежный календарь">
+  <details>
+    <summary>
+      <span class="kind"><span class="symbol"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v16h18M5 10l4-3 5 8 7-10M6 13h.1M19 13h1"/></svg></span>Финансы<span class="expand"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></span>
+      <span class="name">Прогноз кассовых разрывов</span>
+      <span class="question">В какой день не хватит денег, если клиент задержит оплату?</span>
+    </summary>
+    <div class="body">
+      <div class="example"><span>Учебный пример<b>Нехватка при задержке на неделю</b></span><strong>400 000 ₽</strong></div>
+      <h3>Что покажет отчёт</h3><p>Сравните остатки по дням при оплате по графику и при задержке поступлений. Отчёт покажет дату и глубину разрыва, а также связанные платежи.</p>
+      <h3>Какие данные нужны</h3><p>Начальный остаток денег и календарь поступлений и выплат с датами, суммами и отметками о подтверждении.</p>
+      <div class="actions"><a class="button dark" href="skills/one-c-cashflow-forecaster/sample.csv" download="sample.csv"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Учебный CSV</a><a class="slim" href="https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-cashflow-forecaster"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.95-2.7-.95-.37-.92-.9-1.17-.9-1.17-.72-.5.06-.49.06-.49.8.05 1.22.82 1.22.82.71 1.23 1.88.88 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.75-3.66 3.95.29.25.55.74.55 1.5v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>Код на GitHub</a></div>
+      <h3>Установить в Codex</h3>
+      <p>Отправьте команду в Codex. После установки перезапустите Codex и откройте новый чат.</p>
+      <div class="snippet"><code>$skill-installer Установи https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-cashflow-forecaster</code><button type="button" data-copy="install" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h11v13H9ZM4 16V3h11"/></svg>Скопировать команду</button></div>
+      <h3>Попробовать на учебном файле</h3>
+      <p>Прикрепите скачанный CSV и задайте вопрос.</p>
+      <div class="snippet"><code>$one-c-cashflow-forecaster Проверь 15–28 декабря 2026 года. На старте 500 000 ₽, резерв 100 000 ₽. Что изменится, если неподтверждённые поступления задержатся на неделю?</code><button type="button" data-copy="prompt" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h11v13H9ZM4 16V3h11"/></svg>Скопировать запрос</button></div>
+      <button class="slim" type="button" hidden data-copy="link"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a4.5 4.5 0 0 0 6.6.3l4-4a4.4 4.4 0 0 0-6.3-6.2L12 5M14 11a4.5 4.5 0 0 0-6.6-.3l-4 4a4.4 4.4 0 0 0 6.3 6.2L12 19"/></svg>Ссылка на скилл</button>
+    </div>
+  </details>
+</article>
+<article class="card" id="one-c-customer-profitability" data-group="clients" data-tags="убытки клиентская база">
+  <details>
+    <summary>
+      <span class="kind"><span class="symbol"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0M2 21a8.5 8.5 0 0 1 12-7M15 18l2.5 2.5L22 15"/></svg></span>Клиенты<span class="expand"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></span>
+      <span class="name">Рентабельность клиентов</span>
+      <span class="question">Какие клиенты приносят убыток после доставки и обслуживания?</span>
+    </summary>
+    <div class="body">
+      <div class="example"><span>Учебный пример<b>Вклад «Северной сети»</b></span><strong>−25 000 ₽</strong></div>
+      <h3>Что покажет отчёт</h3><p>Для каждого клиента видна сумма, которая остаётся после прямых затрат. Отчёт покажет самые дорогие отгрузки и возвраты до распределения общих расходов компании.</p>
+      <h3>Какие данные нужны</h3><p>Продажи и возвраты по клиентам, скидки, себестоимость, доставка, обслуживание и другие прямые расходы.</p>
+      <div class="actions"><a class="button dark" href="skills/one-c-customer-profitability/sample.csv" download="sample.csv"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Учебный CSV</a><a class="slim" href="https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-customer-profitability"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.95-2.7-.95-.37-.92-.9-1.17-.9-1.17-.72-.5.06-.49.06-.49.8.05 1.22.82 1.22.82.71 1.23 1.88.88 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.75-3.66 3.95.29.25.55.74.55 1.5v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>Код на GitHub</a></div>
+      <h3>Установить в Codex</h3>
+      <p>Отправьте команду в Codex. После установки перезапустите Codex и откройте новый чат.</p>
+      <div class="snippet"><code>$skill-installer Установи https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-customer-profitability</code><button type="button" data-copy="install" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h11v13H9ZM4 16V3h11"/></svg>Скопировать команду</button></div>
+      <h3>Попробовать на учебном файле</h3>
+      <p>Прикрепите скачанный CSV и задайте вопрос.</p>
+      <div class="snippet"><code>$one-c-customer-profitability Сравни клиентов за 1–15 декабря 2026 года. Покажи, на каких заказах доставка и обслуживание съели валовую прибыль. Приложи Excel.</code><button type="button" data-copy="prompt" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h11v13H9ZM4 16V3h11"/></svg>Скопировать запрос</button></div>
+      <button class="slim" type="button" hidden data-copy="link"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a4.5 4.5 0 0 0 6.6.3l4-4a4.4 4.4 0 0 0-6.3-6.2L12 5M14 11a4.5 4.5 0 0 0-6.6-.3l-4 4a4.4 4.4 0 0 0 6.3 6.2L12 19"/></svg>Ссылка на скилл</button>
+    </div>
+  </details>
+</article>
+<article class="card" id="one-c-customer-churn" data-group="clients" data-tags="отток потеря заказчики">
+  <details>
+    <summary>
+      <span class="kind"><span class="symbol"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2 20v-1a6 6 0 0 1 10-4M14 10h8m-4-4 4 4-4 4"/></svg></span>Клиенты<span class="expand"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></span>
+      <span class="name">Отток клиентов и риск потери выручки</span>
+      <span class="question">Кто пропустил привычный срок заказа и сколько выручки под риском?</span>
+    </summary>
+    <div class="body">
+      <div class="example"><span>Учебный пример<b>Оборот под риском за 30 дней</b></span><strong>354 000 ₽</strong></div>
+      <h3>Что покажет отчёт</h3><p>Для каждого покупателя видно, насколько затянулась пауза между заказами. Отчёт разделяет привычный оборот клиентов под риском и оценку возможного недобора.</p>
+      <h3>Какие данные нужны</h3><p>История продаж и возвратов с кодами клиентов, датами, суммами и привязкой возвратов к продажам.</p>
+      <div class="actions"><a class="button dark" href="skills/one-c-customer-churn/sample.csv" download="sample.csv"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Учебный CSV</a><a class="slim" href="https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-customer-churn"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.95-2.7-.95-.37-.92-.9-1.17-.9-1.17-.72-.5.06-.49.06-.49.8.05 1.22.82 1.22.82.71 1.23 1.88.88 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.75-3.66 3.95.29.25.55.74.55 1.5v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>Код на GitHub</a></div>
+      <h3>Установить в Codex</h3>
+      <p>Отправьте команду в Codex. После установки перезапустите Codex и откройте новый чат.</p>
+      <div class="snippet"><code>$skill-installer Установи https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-customer-churn</code><button type="button" data-copy="install" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h11v13H9ZM4 16V3h11"/></svg>Скопировать команду</button></div>
+      <h3>Попробовать на учебном файле</h3>
+      <p>Прикрепите скачанный CSV и задайте вопрос.</p>
+      <div class="snippet"><code>$one-c-customer-churn На 15 декабря 2026 года найди клиентов, задержавших заказ. Оцени недобор на 30 дней и сверь предыдущий прогноз с фактическими продажами.</code><button type="button" data-copy="prompt" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h11v13H9ZM4 16V3h11"/></svg>Скопировать запрос</button></div>
+      <button class="slim" type="button" hidden data-copy="link"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a4.5 4.5 0 0 0 6.6.3l4-4a4.4 4.4 0 0 0-6.3-6.2L12 5M14 11a4.5 4.5 0 0 0-6.6-.3l-4 4a4.4 4.4 0 0 0 6.3 6.2L12 19"/></svg>Ссылка на скилл</button>
+    </div>
+  </details>
+</article>
+<article class="card" id="one-c-market-basket" data-group="clients" data-tags="допродажа пары кросс продажи чек">
+  <details>
+    <summary>
+      <span class="kind"><span class="symbol"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h20l-3 11H5ZM6 9l4-6M18 9l-4-6M10 13v3M14 13v3"/></svg></span>Клиенты<span class="expand"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></span>
+      <span class="name">Корзина покупателя и допродажи</span>
+      <span class="question">Какие товары покупают вместе и что предложить клиенту к заказу?</span>
+    </summary>
+    <div class="body">
+      <div class="example"><span>Учебный пример<b>Заказы с дрелью и свёрлами</b></span><strong>5 из 10</strong></div>
+      <h3>Что покажет отчёт</h3><p>Отчёт сравнит частоту совместных покупок с общей популярностью товара и предложит дополнения с учётом истории клиента. Эффект допродаж стоит проверить на отдельной группе.</p>
+      <h3>Какие данные нужны</h3><p>Товары в каждом заказе, коды покупателей, даты, суммы продаж и связанные с ними возвраты.</p>
+      <div class="actions"><a class="button dark" href="skills/one-c-market-basket/sample.csv" download="sample.csv"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Учебный CSV</a><a class="slim" href="https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-market-basket"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.95-2.7-.95-.37-.92-.9-1.17-.9-1.17-.72-.5.06-.49.06-.49.8.05 1.22.82 1.22.82.71 1.23 1.88.88 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.75-3.66 3.95.29.25.55.74.55 1.5v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>Код на GitHub</a></div>
+      <h3>Установить в Codex</h3>
+      <p>Отправьте команду в Codex. После установки перезапустите Codex и откройте новый чат.</p>
+      <div class="snippet"><code>$skill-installer Установи https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-market-basket</code><button type="button" data-copy="install" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h11v13H9ZM4 16V3h11"/></svg>Скопировать команду</button></div>
+      <h3>Попробовать на учебном файле</h3>
+      <p>Прикрепите скачанный CSV и задайте вопрос.</p>
+      <div class="snippet"><code>$one-c-market-basket По заказам на 15 декабря 2026 года найди устойчивые пары товаров. Для каждого клиента предложи одно дополнение и обоснуй выбор.</code><button type="button" data-copy="prompt" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h11v13H9ZM4 16V3h11"/></svg>Скопировать запрос</button></div>
+      <button class="slim" type="button" hidden data-copy="link"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a4.5 4.5 0 0 0 6.6.3l4-4a4.4 4.4 0 0 0-6.3-6.2L12 5M14 11a4.5 4.5 0 0 0-6.6-.3l-4 4a4.4 4.4 0 0 0 6.3 6.2L12 19"/></svg>Ссылка на скилл</button>
+    </div>
+  </details>
+</article>
+<article class="card" id="one-c-abc-xyz" data-group="stock" data-tags="авс авс xyz ассортимент">
+  <details>
+    <summary>
+      <span class="kind"><span class="symbol"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 17h7M17.5 14v7"/></svg></span>Запасы и закупки<span class="expand"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></span>
+      <span class="name">ABC/XYZ-анализ ассортимента</span>
+      <span class="question">Какие товары дают оборот, но почти не приносят прибыли?</span>
+    </summary>
+    <div class="body">
+      <div class="example"><span>Учебный пример<b>Валовая прибыль по насосам</b></span><strong>6 000 ₽</strong></div>
+      <h3>Что покажет отчёт</h3><p>Две матрицы покажут, насколько стабилен спрос и как меняется роль каждого товара при переходе от выручки к валовой прибыли.</p>
+      <h3>Какие данные нужны</h3><p>Продажи по товарам за каждый месяц, количество, выручка, себестоимость и отметки о дефиците и сезонности.</p>
+      <div class="actions"><a class="button dark" href="skills/one-c-abc-xyz/sample.csv" download="sample.csv"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Учебный CSV</a><a class="slim" href="https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-abc-xyz"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.95-2.7-.95-.37-.92-.9-1.17-.9-1.17-.72-.5.06-.49.06-.49.8.05 1.22.82 1.22.82.71 1.23 1.88.88 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.75-3.66 3.95.29.25.55.74.55 1.5v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>Код на GitHub</a></div>
+      <h3>Установить в Codex</h3>
+      <p>Отправьте команду в Codex. После установки перезапустите Codex и откройте новый чат.</p>
+      <div class="snippet"><code>$skill-installer Установи https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-abc-xyz</code><button type="button" data-copy="install" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h11v13H9ZM4 16V3h11"/></svg>Скопировать команду</button></div>
+      <h3>Попробовать на учебном файле</h3>
+      <p>Прикрепите скачанный CSV и задайте вопрос.</p>
+      <div class="snippet"><code>$one-c-abc-xyz Сравни товары за июнь–ноябрь 2026 года по выручке, валовой прибыли и стабильности спроса. Покажи позиции, где группы ABC расходятся.</code><button type="button" data-copy="prompt" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h11v13H9ZM4 16V3h11"/></svg>Скопировать запрос</button></div>
+      <button class="slim" type="button" hidden data-copy="link"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a4.5 4.5 0 0 0 6.6.3l4-4a4.4 4.4 0 0 0-6.3-6.2L12 5M14 11a4.5 4.5 0 0 0-6.6-.3l-4 4a4.4 4.4 0 0 0 6.3 6.2L12 19"/></svg>Ссылка на скилл</button>
+    </div>
+  </details>
+</article>
+<article class="card" id="one-c-demand-planner" data-group="stock" data-tags="склад заказы прогнозирование">
+  <details>
+    <summary>
+      <span class="kind"><span class="symbol"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 16v-3M10 16v-5M15 16V8M20 16V5M3 8l6-4 3 1 5-3"/></svg></span>Запасы и закупки<span class="expand"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></span>
+      <span class="name">Прогноз спроса и план закупок</span>
+      <span class="question">Что заказать сейчас и какие поставки нужно ускорить?</span>
+    </summary>
+    <div class="body">
+      <div class="example"><span>Учебный пример<b>Бюджет новых заказов</b></span><strong>474 498 ₽</strong></div>
+      <h3>Что покажет отчёт</h3><p>Получите прогноз спроса, объём и стоимость заказа с учётом упаковки и минимальной партии. Отдельно видны позиции, по которым мало истории.</p>
+      <h3>Какие данные нужны</h3><p>История продаж, остатки и резервы, ожидаемые поставки, закупочные цены, сроки и ограничения на размер партии.</p>
+      <div class="actions"><a class="button dark" href="skills/one-c-demand-planner/sample.csv" download="sample.csv"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Учебный CSV</a><a class="slim" href="https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-demand-planner"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.95-2.7-.95-.37-.92-.9-1.17-.9-1.17-.72-.5.06-.49.06-.49.8.05 1.22.82 1.22.82.71 1.23 1.88.88 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.75-3.66 3.95.29.25.55.74.55 1.5v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>Код на GitHub</a></div>
+      <h3>Установить в Codex</h3>
+      <p>Отправьте команду в Codex. После установки перезапустите Codex и откройте новый чат.</p>
+      <div class="snippet"><code>$skill-installer Установи https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-demand-planner</code><button type="button" data-copy="install" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h11v13H9ZM4 16V3h11"/></svg>Скопировать команду</button></div>
+      <h3>Попробовать на учебном файле</h3>
+      <p>Прикрепите скачанный CSV и задайте вопрос.</p>
+      <div class="snippet"><code>$one-c-demand-planner Составь план закупок на 14 декабря 2026 года при пересмотре раз в неделю. Покажи стоимость новых заказов и риск дефицита до поставки.</code><button type="button" data-copy="prompt" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h11v13H9ZM4 16V3h11"/></svg>Скопировать запрос</button></div>
+      <button class="slim" type="button" hidden data-copy="link"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a4.5 4.5 0 0 0 6.6.3l4-4a4.4 4.4 0 0 0-6.3-6.2L12 5M14 11a4.5 4.5 0 0 0-6.6-.3l-4 4a4.4 4.4 0 0 0 6.3 6.2L12 19"/></svg>Ссылка на скилл</button>
+    </div>
+  </details>
+</article>
+<article class="card" id="one-c-supplier-performance" data-group="stock" data-tags="сроки задержка недопоставка otif поставщик">
+  <details>
+    <summary>
+      <span class="kind"><span class="symbol"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h11v12H8M14 8h4l4 5v4h-2M14 17h2M2 17h2M2 9h6M3 13h3M8 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0M20 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg></span>Запасы и закупки<span class="expand"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></span>
+      <span class="name">Надёжность поставщиков</span>
+      <span class="question">Кто привозит заказ целиком и в срок, а кто задерживает довоз?</span>
+    </summary>
+    <div class="body">
+      <div class="example"><span>Учебный пример<b>В срок и в полном объёме</b></span><strong>75 %</strong></div>
+      <h3>Что покажет отчёт</h3><p>В рейтинге видна доля заказов, выполненных вовремя и полностью. По документам можно уточнить объём недопоставок, задержки и потребность в замене.</p>
+      <h3>Какие данные нужны</h3><p>Заказы поставщикам со сроками и ценами, фактические поступления и возвраты по каждой позиции.</p>
+      <div class="actions"><a class="button dark" href="skills/one-c-supplier-performance/sample.csv" download="sample.csv"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Учебный CSV</a><a class="slim" href="https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-supplier-performance"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.95-2.7-.95-.37-.92-.9-1.17-.9-1.17-.72-.5.06-.49.06-.49.8.05 1.22.82 1.22.82.71 1.23 1.88.88 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.75-3.66 3.95.29.25.55.74.55 1.5v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>Код на GitHub</a></div>
+      <h3>Установить в Codex</h3>
+      <p>Отправьте команду в Codex. После установки перезапустите Codex и откройте новый чат.</p>
+      <div class="snippet"><code>$skill-installer Установи https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-supplier-performance</code><button type="button" data-copy="install" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h11v13H9ZM4 16V3h11"/></svg>Скопировать команду</button></div>
+      <h3>Попробовать на учебном файле</h3>
+      <p>Прикрепите скачанный CSV и задайте вопрос.</p>
+      <div class="snippet"><code>$one-c-supplier-performance Сравни поставщиков на 16 декабря 2026 года. Рассчитай долю полных поставок в срок, перечисли задержки и укажи, что осталось довезти.</code><button type="button" data-copy="prompt" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h11v13H9ZM4 16V3h11"/></svg>Скопировать запрос</button></div>
+      <button class="slim" type="button" hidden data-copy="link"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a4.5 4.5 0 0 0 6.6.3l4-4a4.4 4.4 0 0 0-6.3-6.2L12 5M14 11a4.5 4.5 0 0 0-6.6-.3l-4 4a4.4 4.4 0 0 0 6.3 6.2L12 19"/></svg>Ссылка на скилл</button>
+    </div>
+  </details>
+</article>
+  </div>
+  <div class="empty" hidden><p>Ничего не нашли. Попробуйте другое слово или выберите все направления.</p><button class="button dark" id="reset">Сбросить фильтры</button></div>
+</section>
+<section id="install" class="wrap guide">
+  <div><h2>Как установить скилл</h2><p>Скилл добавляет в Codex инструкцию и программу расчёта для одной задачи. Прямое подключение к базе 1С не требуется.</p></div>
+  <ol><li>Откройте карточку и скопируйте команду установки.</li><li>Отправьте её в Codex. После установки перезапустите Codex и создайте новый чат.</li><li>Скачайте учебный CSV из карточки, прикрепите его к чату и отправьте пример запроса.</li></ol>
+  <p class="note">Для первой проверки используйте учебные файлы. Перед работой с выгрузками компании уберите персональные данные и проверьте правила доступа к документам.</p>
+</section>
+</main>
+<footer><div class="wrap"><a href="https://drandidis-ai.ru/solution-one-c.html">Подключить помощника к 1С</a><a href="./">Демо расчёта маржи</a><a href="https://github.com/k2-predel/one-c-margin-assistant">GitHub</a><a href="#top">Наверх <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg></a></div></footer>
+<dialog aria-labelledby="selected"><div class="dialog-bar"><span></span><button type="button" aria-label="Закрыть"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div><div class="content"></div><div class="feedback" role="status"></div></dialog>
+</body></html>
