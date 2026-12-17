@@ -15,6 +15,7 @@
 !skills/one-c-sales-plan-fact/scripts/requirements.txt
 !skills/one-c-discount-analyst/scripts/requirements.txt
 !skills/one-c-customer-churn/scripts/requirements.txt
+!skills/one-c-market-basket/scripts/requirements.txt
 __pycache__/
 *.py[cod]
 *.xls*

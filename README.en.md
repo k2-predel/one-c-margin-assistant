@@ -1,6 +1,32 @@
 # Gross margin assistant for 1C exports
 
-[Live demo](https://k2-predel.github.io/one-c-margin-assistant/) · [Margin skill](skills/one-c-financial-analyst/) · [Inventory skill](skills/one-c-stock-analyst/) · [Procurement skill](skills/one-c-procurement-analyst/) · [Receivables skill](skills/one-c-receivables-analyst/) · [Cash flow skill](skills/one-c-cashflow-forecaster/) · [Customer profitability](skills/one-c-customer-profitability/) · [ABC/XYZ](skills/one-c-abc-xyz/) · [Sales decline](skills/one-c-sales-decline/) · [Demand planning](skills/one-c-demand-planner/) · [Supplier performance](skills/one-c-supplier-performance/) · [Sales and profit vs plan](skills/one-c-sales-plan-fact/) · [Discount analysis](skills/one-c-discount-analyst/) · [Customer churn](skills/one-c-customer-churn/) · [Sample sales](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [Русский](README.md)
+[Live demo](https://k2-predel.github.io/one-c-margin-assistant/) · [Margin skill](skills/one-c-financial-analyst/) · [Inventory skill](skills/one-c-stock-analyst/) · [Procurement skill](skills/one-c-procurement-analyst/) · [Receivables skill](skills/one-c-receivables-analyst/) · [Cash flow skill](skills/one-c-cashflow-forecaster/) · [Customer profitability](skills/one-c-customer-profitability/) · [ABC/XYZ](skills/one-c-abc-xyz/) · [Sales decline](skills/one-c-sales-decline/) · [Demand planning](skills/one-c-demand-planner/) · [Supplier performance](skills/one-c-supplier-performance/) · [Sales and profit vs plan](skills/one-c-sales-plan-fact/) · [Discount analysis](skills/one-c-discount-analyst/) · [Customer churn](skills/one-c-customer-churn/) · [Market basket](skills/one-c-market-basket/) · [Sample sales](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [Русский](README.md)
+
+## Market basket analysis and cross-selling in 1C
+
+What would you offer a drill buyer? Packing tape is the most common item in the [fictional orders](skills/one-c-market-basket/sample.csv). Drill bits appear in just 7 of 53 baskets overall, yet 5 of the 10 orders with a drill include bits. [one-c-market-basket](skills/one-c-market-basket/SKILL.md) compares both rates and suggests previously unpurchased items for each customer's latest shopping day. A returned item stays excluded from that customer's suggestions.
+
+**Historical check.** Freeze recommendations on November 15, 2026 and look at purchases through December 15. Five of nine suggestions based on basket patterns matched a later purchase. Just one of nine popular unseen products matched for the same buyers. The sample is small. No offers were sent. Measuring incremental revenue requires a controlled test.
+
+The local workbook covers suggestions by account and manager, directional pairs, supporting orders and buyers, a check against popularity and calculation notes. Check compatibility, stock and price before making an offer.
+
+```text
+$skill-installer Install https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-market-basket
+```
+
+```text
+$one-c-market-basket Analyze the sample as of 2026-12-15. Suggest one add-on per eligible customer, explain the evidence and compare the last 30 days with popular products. Prepare Excel.
+```
+
+Run from the repository root with Python 3.10+. Only Excel support needs third-party packages.
+
+```sh
+python -m pip install -r skills/one-c-market-basket/scripts/requirements.txt
+python skills/one-c-market-basket/scripts/test_basket.py
+python skills/one-c-market-basket/scripts/basket.py skills/one-c-market-basket/sample.csv --as-of 2026-12-15 --horizon 30 --limit 1 --top 0 --xlsx basket.xlsx
+```
+
+[Russian input headers, thresholds and methodology](skills/one-c-market-basket/SKILL.md). Keep real exports and reports outside this public repository.
 
 ## Customer churn and revenue at risk in 1C
 

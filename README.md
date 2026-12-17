@@ -1,10 +1,46 @@
 # ИИ-ассистент для анализа выгрузок из 1С
 
-[Открыть демо](https://k2-predel.github.io/one-c-margin-assistant/) · [Маржа](skills/one-c-financial-analyst/) · [Запасы](skills/one-c-stock-analyst/) · [Закупки в Codex](skills/one-c-procurement-analyst/) · [Дебиторка в Codex](skills/one-c-receivables-analyst/) · [Кассовые разрывы](skills/one-c-cashflow-forecaster/) · [Рентабельность клиентов](skills/one-c-customer-profitability/) · [ABC/XYZ ассортимента](skills/one-c-abc-xyz/) · [Падение продаж](skills/one-c-sales-decline/) · [Прогноз спроса](skills/one-c-demand-planner/) · [Эффективность поставщиков](skills/one-c-supplier-performance/) · [План-факт продаж и прибыли](skills/one-c-sales-plan-fact/) · [Скидки и валовая прибыль](skills/one-c-discount-analyst/) · [Отток клиентов](skills/one-c-customer-churn/) · [Образец продаж](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [English](README.en.md)
+[Открыть демо](https://k2-predel.github.io/one-c-margin-assistant/) · [Маржа](skills/one-c-financial-analyst/) · [Запасы](skills/one-c-stock-analyst/) · [Закупки в Codex](skills/one-c-procurement-analyst/) · [Дебиторка в Codex](skills/one-c-receivables-analyst/) · [Кассовые разрывы](skills/one-c-cashflow-forecaster/) · [Рентабельность клиентов](skills/one-c-customer-profitability/) · [ABC/XYZ ассортимента](skills/one-c-abc-xyz/) · [Падение продаж](skills/one-c-sales-decline/) · [Прогноз спроса](skills/one-c-demand-planner/) · [Эффективность поставщиков](skills/one-c-supplier-performance/) · [План-факт продаж и прибыли](skills/one-c-sales-plan-fact/) · [Скидки и валовая прибыль](skills/one-c-discount-analyst/) · [Отток клиентов](skills/one-c-customer-churn/) · [Корзина и допродажи](skills/one-c-market-basket/) · [Образец продаж](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [English](README.en.md)
 
 Как маржа могла вырасти, если за месяц заработали меньше? Ассистент отвечает на вопросы о продажах и возвратах по строкам выгрузки. Любое число в сводке можно проверить по исходным документам.
 
 ![Два возврата на одну сумму меняют маржу в разные стороны](margin.svg)
+
+## Анализ корзины и поиск допродаж в 1С
+
+Что предложить покупателю дрели? В [учебной выгрузке](skills/one-c-market-basket/sample.csv) чаще всего встречается упаковочная лента. Но в половине заказов с дрелью есть набор свёрл Д12. Во всей выборке свёрла встречаются лишь в 7 из 53 заказов. [Скилл для Codex](skills/one-c-market-basket/SKILL.md) сравнивает эти частоты, учитывает возвраты и подбирает дополнение, которого клиент ещё не покупал.
+
+| Покупка → дополнение | Заказов с обоими товарами | Доля дополнения с первым товаром | Во всех корзинах |
+|---|---:|---:|---:|
+| Дрель Д12 → набор свёрл Д12 | 5 из 10 | 50,00 % | 13,21 % |
+| Термопринтер Т58 → этикетки 58 × 40 | 5 из 10 | 50,00 % | 13,21 % |
+| Насос Н40 → уплотнение Н40 | 5 из 11 | 45,45 % | 11,32 % |
+
+**Заказ З-1072.** «Станкомир» купил насос и дрель. Из двух возможных дополнений первым идёт набор свёрл. Доля свёрл в заказах с дрелью выше обычной на 36,79 процентного пункта, а у уплотнения с насосом разница составляет 34,13 пункта. Перед предложением уточните материал заготовки и подходящие диаметры. При `--limit 2` менеджер увидит оба варианта.
+
+**Проверка на более поздних покупках.** Восстановили девять рекомендаций на 15 ноября 2026 года и сверили с продажами до 15 декабря. Покупатели выбрали пять из девяти товаров по связкам. При подборе по популярности совпал один из девяти. Ни одно предложение в действительности не отправлялось. Для оценки дополнительных продаж потребуется контрольная группа.
+
+Установка в Codex
+
+```text
+$skill-installer Установи https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-market-basket
+```
+
+Первый запрос
+
+```text
+$one-c-market-basket Разбери учебные заказы на 15 декабря 2026 года. Какие товары чаще берут вместе? Подбери по одному дополнению, покажи основание и сравни с популярными товарами на истории за 30 дней. Собери Excel для менеджеров.
+```
+
+Команды из корня проекта для Python 3.10+. Текстовая сводка CSV и TSV работает без дополнительных библиотек. Для Excel установите зависимости.
+
+```sh
+python -m pip install -r skills/one-c-market-basket/scripts/requirements.txt
+python skills/one-c-market-basket/scripts/test_basket.py
+python skills/one-c-market-basket/scripts/basket.py skills/one-c-market-basket/sample.csv --as-of 2026-12-15 --horizon 30 --limit 1 --top 0 --xlsx basket.xlsx
+```
+
+[Формат выгрузки, пороги и расчёт](skills/one-c-market-basket/SKILL.md). Анализ выполняется локально. Храните настоящие выгрузки и отчёты вне публичного репозитория.
 
 ## Отток клиентов и прогноз потери выручки в 1С
 
