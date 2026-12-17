@@ -1,10 +1,50 @@
 # ИИ-ассистент для анализа выгрузок из 1С
 
-[Открыть демо](https://k2-predel.github.io/one-c-margin-assistant/) · [Маржа](skills/one-c-financial-analyst/) · [Запасы](skills/one-c-stock-analyst/) · [Закупки в Codex](skills/one-c-procurement-analyst/) · [Дебиторка в Codex](skills/one-c-receivables-analyst/) · [Кассовые разрывы](skills/one-c-cashflow-forecaster/) · [Рентабельность клиентов](skills/one-c-customer-profitability/) · [ABC/XYZ ассортимента](skills/one-c-abc-xyz/) · [Падение продаж](skills/one-c-sales-decline/) · [Образец продаж](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [English](README.en.md)
+[Открыть демо](https://k2-predel.github.io/one-c-margin-assistant/) · [Маржа](skills/one-c-financial-analyst/) · [Запасы](skills/one-c-stock-analyst/) · [Закупки в Codex](skills/one-c-procurement-analyst/) · [Дебиторка в Codex](skills/one-c-receivables-analyst/) · [Кассовые разрывы](skills/one-c-cashflow-forecaster/) · [Рентабельность клиентов](skills/one-c-customer-profitability/) · [ABC/XYZ ассортимента](skills/one-c-abc-xyz/) · [Падение продаж](skills/one-c-sales-decline/) · [Прогноз спроса](skills/one-c-demand-planner/) · [Образец продаж](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [English](README.en.md)
 
 Как маржа могла вырасти, если за месяц заработали меньше? Ассистент отвечает на вопросы о продажах и возвратах по строкам выгрузки. Любое число в сводке можно проверить по исходным документам.
 
 ![Два возврата на одну сумму меняют маржу в разные стороны](margin.svg)
+
+## Прогноз спроса и план закупок в 1С для Codex
+
+[Скилл для закупщика](skills/one-c-demand-planner/SKILL.md) рассчитывает, что заказать сегодня, когда поставка нужна на складе и где товар закончится раньше. В Excel можно проверить прогноз, срок, резерв, поступления по дням, страховой запас, упаковку и стоимость каждой новой партии.
+
+В [учебной выгрузке на 14 декабря 2026 года](skills/one-c-demand-planner/sample.csv) закупщик пересматривает план раз в семь дней. Из восьми товаров по шести хватает истории продаж. Две позиции требуют проверки. По четырём нужны новые заказы.
+
+| Товар | Прогноз на неделю | Потребность | Заказ | Сумма |
+|---|---:|---:|---:|---:|
+| Насос | 70 шт. | 105 шт. | 108 шт. | 432 000 ₽ |
+| Фильтр | 70 шт. | 35 шт. | 50 шт. | 37 500 ₽ |
+| Клапан | 35 шт. | 10 шт. | 10 шт. | 3 000 ₽ |
+| Шланг | 17,5 м | 17,5 м | 20 м | 1 998 ₽ |
+| **Новые заказы** | | | | **474 498 ₽** |
+
+Насосов на складе 35, из них 5 в резерве. При продажах по 10 штук в день свободный запас закончится вечером 16 декабря. Партия из 20 штук по документу ЗК-105 ожидается 18 декабря. Обычный заказ от 14 декабря поступит только 21 декабря.
+
+За 14 дней ожидается спрос на 140 насосов. С учётом страхового запаса 15 штук требуется 140 + 15 − 30 − 20 = 105 штук. Поставщик отгружает по 12, поэтому в плане 108. Пиковая нехватка до 21 декабря составит 20 штук. Закупщику стоит обсудить досрочную поставку части партии и пересчитать график. Повторно прибавлять эти 20 штук к заказу нельзя.
+
+Установка в Codex
+
+```text
+$skill-installer Установи https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-demand-planner
+```
+
+Первый запрос
+
+```text
+$one-c-demand-planner Составь план закупок по учебной выгрузке на 14 декабря 2026 года. Какие поставки нужно ускорить, что заказать и сколько это будет стоить? Покажи ошибки прогноза и сделай Excel.
+```
+
+Локальный запуск из корня репозитория с Python 3.10 или новее. Для сводки CSV достаточно стандартной библиотеки. Зависимости ниже нужны для Excel.
+
+```sh
+python -m pip install -r skills/one-c-demand-planner/scripts/requirements.txt
+python skills/one-c-demand-planner/scripts/test_demand.py
+python skills/one-c-demand-planner/scripts/demand.py skills/one-c-demand-planner/sample.csv --as-of 2026-12-14 --review 7 --top 0 --xlsx purchase-plan.xlsx
+```
+
+При 12 полных неделях без дефицита скилл сравнивает два скользящих средних на последних четырёх неделях. Если есть только 4–11 недель, берёт среднее за четыре без проверки точности. Сезонность, акции и крупные разовые заявки требуют отдельной оценки. [Поля выгрузки, формулы и ограничения](skills/one-c-demand-planner/SKILL.md).
 
 ## Анализ причин падения продаж в 1С для Codex
 

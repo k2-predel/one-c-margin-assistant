@@ -1,6 +1,27 @@
 # Gross margin assistant for 1C exports
 
-[Live demo](https://k2-predel.github.io/one-c-margin-assistant/) · [Margin skill](skills/one-c-financial-analyst/) · [Inventory skill](skills/one-c-stock-analyst/) · [Procurement skill](skills/one-c-procurement-analyst/) · [Receivables skill](skills/one-c-receivables-analyst/) · [Cash flow skill](skills/one-c-cashflow-forecaster/) · [Customer profitability](skills/one-c-customer-profitability/) · [ABC/XYZ](skills/one-c-abc-xyz/) · [Sales decline](skills/one-c-sales-decline/) · [Sample sales](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [Русский](README.md)
+[Live demo](https://k2-predel.github.io/one-c-margin-assistant/) · [Margin skill](skills/one-c-financial-analyst/) · [Inventory skill](skills/one-c-stock-analyst/) · [Procurement skill](skills/one-c-procurement-analyst/) · [Receivables skill](skills/one-c-receivables-analyst/) · [Cash flow skill](skills/one-c-cashflow-forecaster/) · [Customer profitability](skills/one-c-customer-profitability/) · [ABC/XYZ](skills/one-c-abc-xyz/) · [Sales decline](skills/one-c-sales-decline/) · [Demand planning](skills/one-c-demand-planner/) · [Sample sales](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [Русский](README.md)
+
+## Codex skill for 1C demand forecasting and purchase planning
+
+[one-c-demand-planner](skills/one-c-demand-planner/SKILL.md) estimates weekly unit sales and projects stock for each day through the next replenishment cycle. It considers reservations, scheduled receipts, lead time, safety stock, minimum orders and pack multiples. A separate alert shows when a regular order would arrive too late.
+
+In the [December 14, 2026 sample](skills/one-c-demand-planner/sample.csv), six of eight SKUs have enough usable history. Four new orders cost RUB 474,498. Pumps have 30 free units and 20 incoming against 140 expected sales and a safety target of 15. The gap of 105 rounds up to 108 pumps in packs of 12. The first shortage is projected for December 17, four days before the regular order arrives. Bring part of the supply forward and recalculate before purchasing.
+
+```text
+$skill-installer Install https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-demand-planner
+$one-c-demand-planner Build a purchase plan from the sample for December 14, 2026. Explain stockout risk, quantities, budget and forecast errors. Export to Excel.
+```
+
+Run from the project root with Python 3.10+. Use the Russian headers in the sample. Excel requires the packages below. CSV/TSV summaries use only the standard library.
+
+```sh
+python -m pip install -r skills/one-c-demand-planner/scripts/requirements.txt
+python skills/one-c-demand-planner/scripts/test_demand.py
+python skills/one-c-demand-planner/scripts/demand.py skills/one-c-demand-planner/sample.csv --as-of 2026-12-14 --review 7 --top 0 --xlsx purchase-plan.xlsx
+```
+
+With 12 uninterrupted weeks of sales without shortages, the planner compares four- and eight-week moving averages using four rolling one-step forecasts. Shorter histories require at least four consecutive weeks. Check seasonal demand and promotions separately. The budget covers new orders only. Review items without forecasts or prices before committing funds.
 
 ## Codex skill for investigating a decline in 1C sales
 
