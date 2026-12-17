@@ -1,6 +1,34 @@
 # Gross margin assistant for 1C exports
 
-[Live demo](https://k2-predel.github.io/one-c-margin-assistant/) · [Margin skill](skills/one-c-financial-analyst/) · [Inventory skill](skills/one-c-stock-analyst/) · [Procurement skill](skills/one-c-procurement-analyst/) · [Receivables skill](skills/one-c-receivables-analyst/) · [Cash flow skill](skills/one-c-cashflow-forecaster/) · [Customer profitability](skills/one-c-customer-profitability/) · [ABC/XYZ](skills/one-c-abc-xyz/) · [Sales decline](skills/one-c-sales-decline/) · [Demand planning](skills/one-c-demand-planner/) · [Supplier performance](skills/one-c-supplier-performance/) · [Sales and profit vs plan](skills/one-c-sales-plan-fact/) · [Discount analysis](skills/one-c-discount-analyst/) · [Sample sales](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [Русский](README.md)
+[Live demo](https://k2-predel.github.io/one-c-margin-assistant/) · [Margin skill](skills/one-c-financial-analyst/) · [Inventory skill](skills/one-c-stock-analyst/) · [Procurement skill](skills/one-c-procurement-analyst/) · [Receivables skill](skills/one-c-receivables-analyst/) · [Cash flow skill](skills/one-c-cashflow-forecaster/) · [Customer profitability](skills/one-c-customer-profitability/) · [ABC/XYZ](skills/one-c-abc-xyz/) · [Sales decline](skills/one-c-sales-decline/) · [Demand planning](skills/one-c-demand-planner/) · [Supplier performance](skills/one-c-supplier-performance/) · [Sales and profit vs plan](skills/one-c-sales-plan-fact/) · [Discount analysis](skills/one-c-discount-analyst/) · [Customer churn](skills/one-c-customer-churn/) · [Sample sales](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [Русский](README.md)
+
+## Customer churn and revenue at risk in 1C
+
+A factory usually buys RUB 120,000 in components every 20 days. Its last order was 44 days ago. [one-c-customer-churn](skills/one-c-customer-churn/SKILL.md) estimates a normal 30-day run rate of RUB 180,000 for that account. Check outstanding orders and the procurement schedule before assuming the customer has left.
+
+As of December 15, 2026, three of the twelve [fictional customers](skills/one-c-customer-churn/sample.csv) are overdue. Together they usually bring in RUB 354,000 per 30 days. Six historical windows contain 12 observations across seven customers. Their aggregate shortfall rate of 57.80% gives an estimated RUB 204,605.51 shortfall for the next 30 days. The calculation uses the unrounded rate. Large orders from other customers do not offset the shortfall.
+
+**Sensitivity.** A single customer contributed 47.62% of the historical shortfall. Leaving that customer's history out of calibration while keeping today's portfolio fixed lowers the estimate to RUB 147,873.42.
+
+**Holdout check.** Using only the five prior windows, the forecast for the last completed window was RUB 122,533.01 against an observed shortfall of RUB 104,000. This overestimate of RUB 18,533.01 illustrates the uncertainty on a small sample. The group rate cannot establish that an individual account has churned. With too little history, the forecast for exposed accounts stays blank.
+
+```text
+$skill-installer Install https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-customer-churn
+```
+
+```text
+$one-c-customer-churn Analyze the sample as of 2026-12-15. Prioritize overdue reorders, forecast the next 30 days’ revenue shortfall, check the last completed window and prepare an Excel report.
+```
+
+Run from the repository root with Python 3.10+. Only Excel support needs third-party packages.
+
+```sh
+python -m pip install -r skills/one-c-customer-churn/scripts/requirements.txt
+python skills/one-c-customer-churn/scripts/test_churn.py
+python skills/one-c-customer-churn/scripts/churn.py skills/one-c-customer-churn/sample.csv --as-of 2026-12-15 --horizon 30 --top 0 --xlsx churn.xlsx
+```
+
+[Russian input headers and methodology](skills/one-c-customer-churn/SKILL.md). Keep real exports and reports outside this public repository.
 
 ## Sales discounts and gross profit at risk in 1C
 

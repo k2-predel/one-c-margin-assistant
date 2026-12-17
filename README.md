@@ -1,10 +1,51 @@
 # ИИ-ассистент для анализа выгрузок из 1С
 
-[Открыть демо](https://k2-predel.github.io/one-c-margin-assistant/) · [Маржа](skills/one-c-financial-analyst/) · [Запасы](skills/one-c-stock-analyst/) · [Закупки в Codex](skills/one-c-procurement-analyst/) · [Дебиторка в Codex](skills/one-c-receivables-analyst/) · [Кассовые разрывы](skills/one-c-cashflow-forecaster/) · [Рентабельность клиентов](skills/one-c-customer-profitability/) · [ABC/XYZ ассортимента](skills/one-c-abc-xyz/) · [Падение продаж](skills/one-c-sales-decline/) · [Прогноз спроса](skills/one-c-demand-planner/) · [Эффективность поставщиков](skills/one-c-supplier-performance/) · [План-факт продаж и прибыли](skills/one-c-sales-plan-fact/) · [Скидки и валовая прибыль](skills/one-c-discount-analyst/) · [Образец продаж](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [English](README.en.md)
+[Открыть демо](https://k2-predel.github.io/one-c-margin-assistant/) · [Маржа](skills/one-c-financial-analyst/) · [Запасы](skills/one-c-stock-analyst/) · [Закупки в Codex](skills/one-c-procurement-analyst/) · [Дебиторка в Codex](skills/one-c-receivables-analyst/) · [Кассовые разрывы](skills/one-c-cashflow-forecaster/) · [Рентабельность клиентов](skills/one-c-customer-profitability/) · [ABC/XYZ ассортимента](skills/one-c-abc-xyz/) · [Падение продаж](skills/one-c-sales-decline/) · [Прогноз спроса](skills/one-c-demand-planner/) · [Эффективность поставщиков](skills/one-c-supplier-performance/) · [План-факт продаж и прибыли](skills/one-c-sales-plan-fact/) · [Скидки и валовая прибыль](skills/one-c-discount-analyst/) · [Отток клиентов](skills/one-c-customer-churn/) · [Образец продаж](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [English](README.en.md)
 
 Как маржа могла вырасти, если за месяц заработали меньше? Ассистент отвечает на вопросы о продажах и возвратах по строкам выгрузки. Любое число в сводке можно проверить по исходным документам.
 
 ![Два возврата на одну сумму меняют маржу в разные стороны](margin.svg)
+
+## Отток клиентов и прогноз потери выручки в 1С
+
+Завод обычно заказывает комплектующие на 120 000 ₽ каждые 20 дней. Прошло 44 дня. Сколько выручки под риском на ближайший месяц? [Скилл для Codex](skills/one-c-customer-churn/SKILL.md) сравнивает паузу с ритмом самого покупателя. Для завода обычный оборот на 30 дней равен 180 000 ₽. Менеджеру стоит проверить, есть ли открытый заказ и когда запланирована следующая закупка.
+
+В [учебной выгрузке](skills/one-c-customer-churn/sample.csv) на 15 декабря 2026 года из 12 клиентов задержали заказ трое. В декабре «Портовый узел» вернул покупку целиком. Последней покупкой осталась отгрузка 31 октября.
+
+| Клиент | Обычный интервал | Дней без покупки | Под риском на 30 дней | Оценка недобора |
+|---|---:|---:|---:|---:|
+| Завод Каскад | 20 | 44 | 180 000 ₽ | 104 036,70 ₽ |
+| Портовый узел | 30 | 45 | 90 000 ₽ | 52 018,35 ₽ |
+| Ротор | 10 | 88 | 84 000 ₽ | 48 550,46 ₽ |
+| **Итого** | | | **354 000 ₽** | **204 605,51 ₽** |
+
+За шесть прошлых периодов скилл нашёл 12 наблюдений по семи клиентам. Доля недобора составила 57,80 %. Это общая оценка для группы. Покупки сверх обычного объёма у одного клиента не скрывают недобор у другого.
+
+**Насколько влияет один клиент?** На «Сервис Восток» пришлось 47,62 % исторического недобора. Если исключить его из истории и сохранить тот же список на сегодня, оценка снизится до 147 873,42 ₽. Перед тем как закладывать сумму в план, проверьте, похожи ли сегодняшние задержки на этот случай.
+
+**Как проверить прогноз.** За 16 ноября — 15 декабря прогноз по пяти предшествующим периодам составил 122 533,01 ₽. Фактический недобор относительно привычного объёма составил 104 000 ₽. Оценка завышена на 18 533,01 ₽. Один период и семь клиентов дают лишь ориентир. При нехватке истории скилл оставит прогноз открытым.
+
+Установка в Codex
+
+```text
+$skill-installer Установи https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-customer-churn
+```
+
+Первый запрос
+
+```text
+$one-c-customer-churn Разбери учебные продажи на 15 декабря 2026 года. Кто задержал заказ? Оцени недобор выручки на 30 дней, проверь прогноз на предыдущем периоде и подготовь Excel для менеджеров.
+```
+
+Из корня проекта, Python 3.10+. CSV и TSV можно разобрать без дополнительных библиотек. Для Excel установите зависимости.
+
+```sh
+python -m pip install -r skills/one-c-customer-churn/scripts/requirements.txt
+python skills/one-c-customer-churn/scripts/test_churn.py
+python skills/one-c-customer-churn/scripts/churn.py skills/one-c-customer-churn/sample.csv --as-of 2026-12-15 --horizon 30 --top 0 --xlsx churn.xlsx
+```
+
+[Формат данных, статусы и методика](skills/one-c-customer-churn/SKILL.md). Расчёт локальный. Храните рабочие выгрузки и отчёты за пределами публичного репозитория.
 
 ## Анализ скидок и потерянной валовой прибыли в 1С для Codex
 
