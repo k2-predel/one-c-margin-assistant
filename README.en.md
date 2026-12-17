@@ -1,6 +1,20 @@
 # Gross margin assistant for 1C exports
 
-[Live demo](https://k2-predel.github.io/one-c-margin-assistant/) · [Margin skill](skills/one-c-financial-analyst/) · [Inventory skill](skills/one-c-stock-analyst/) · [Sample sales](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [Русский](README.md)
+[Live demo](https://k2-predel.github.io/one-c-margin-assistant/) · [Margin skill](skills/one-c-financial-analyst/) · [Inventory skill](skills/one-c-stock-analyst/) · [Procurement skill](skills/one-c-procurement-analyst/) · [Sample sales](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [Русский](README.md)
+
+## Codex skill for 1C procurement analysis
+
+[one-c-procurement-analyst](skills/one-c-procurement-analyst/SKILL.md) checks purchase amounts against applicable contract prices. Where no contract is supplied, it compares equivalent orders including freight against the median of the latest eligible purchases from other suppliers. Defaults are a 90-day lookback, at least two other suppliers and a 5% threshold for peer comparisons.
+
+The [sample](skills/one-c-procurement-analyst/sample.csv) for 1–15 December 2026 shows a RUB 18,000 contract discrepancy on bearings and a separate RUB 14,000 price difference on sheet metal. Review the first against the signed terms and use the second to ask for fresh quotes. Neither figure establishes a payment or a refund.
+
+```text
+$skill-installer Install https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-procurement-analyst
+```
+
+Then try `$one-c-procurement-analyst Audit the sample for December 1–15, 2026. Show the source documents for each finding and make an Excel report.`
+
+Python 3.10+ reads CSV and TSV locally. For Excel install [these dependencies](skills/one-c-procurement-analyst/scripts/requirements.txt). Run `python skills/one-c-procurement-analyst/scripts/test_procurement.py` to verify. Use anonymized exports. Command output can enter the Codex conversation.
 
 ## Codex skill for 1C inventory and dead stock
 
