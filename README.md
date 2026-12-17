@@ -1,10 +1,49 @@
 # ИИ-ассистент для анализа выгрузок из 1С
 
-[Открыть демо](https://k2-predel.github.io/one-c-margin-assistant/) · [Маржа](skills/one-c-financial-analyst/) · [Запасы](skills/one-c-stock-analyst/) · [Закупки в Codex](skills/one-c-procurement-analyst/) · [Дебиторка в Codex](skills/one-c-receivables-analyst/) · [Кассовые разрывы](skills/one-c-cashflow-forecaster/) · [Рентабельность клиентов](skills/one-c-customer-profitability/) · [ABC/XYZ ассортимента](skills/one-c-abc-xyz/) · [Падение продаж](skills/one-c-sales-decline/) · [Прогноз спроса](skills/one-c-demand-planner/) · [Эффективность поставщиков](skills/one-c-supplier-performance/) · [Образец продаж](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [English](README.en.md)
+[Открыть демо](https://k2-predel.github.io/one-c-margin-assistant/) · [Маржа](skills/one-c-financial-analyst/) · [Запасы](skills/one-c-stock-analyst/) · [Закупки в Codex](skills/one-c-procurement-analyst/) · [Дебиторка в Codex](skills/one-c-receivables-analyst/) · [Кассовые разрывы](skills/one-c-cashflow-forecaster/) · [Рентабельность клиентов](skills/one-c-customer-profitability/) · [ABC/XYZ ассортимента](skills/one-c-abc-xyz/) · [Падение продаж](skills/one-c-sales-decline/) · [Прогноз спроса](skills/one-c-demand-planner/) · [Эффективность поставщиков](skills/one-c-supplier-performance/) · [План-факт продаж и прибыли](skills/one-c-sales-plan-fact/) · [Образец продаж](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [English](README.en.md)
 
 Как маржа могла вырасти, если за месяц заработали меньше? Ассистент отвечает на вопросы о продажах и возвратах по строкам выгрузки. Любое число в сводке можно проверить по исходным документам.
 
 ![Два возврата на одну сумму меняют маржу в разные стороны](margin.svg)
+
+## План-факт продаж и валовой прибыли в 1С для Codex
+
+Выручка превысила план на 10 %, а валовая прибыль отстала на 20 %. Какие сделки проверить первыми? [Скилл для сравнения плана с фактом](skills/one-c-sales-plan-fact/SKILL.md) связывает показатели компании с подразделениями, менеджерами, товарами, клиентами и строками документов.
+
+В [учебной выгрузке](skills/one-c-sales-plan-fact/sample.csv) есть два месяца. Вот результаты за ноябрь 2026 года после возвратов.
+
+| Показатель | План | Факт | Отклонение |
+|---|---:|---:|---:|
+| Выручка | 1 000 000 ₽ | 1 100 000 ₽ | +100 000 ₽ |
+| Себестоимость продаж | 700 000 ₽ | 860 000 ₽ | +160 000 ₽ |
+| Валовая прибыль | 300 000 ₽ | 240 000 ₽ | −60 000 ₽ |
+| Маржинальность | 30,00 % | 21,82 % | −8,18 п. п. |
+
+При плановой маржинальности дополнительная выручка дала бы 30 000 ₽ прибыли. Снижение маржинальности уменьшило результат на 90 000 ₽. Вместе это объясняет отставание на 60 000 ₽.
+
+Начните с двух отгрузок насоса Н-40 клиенту «АгроПарк». В документе Р-111 из 200 000 ₽ выручки осталось 70 000 ₽ валовой прибыли. В Р-114 из 320 000 ₽ осталось всего 17 000 ₽. Сверьте условия скидки, состав партии и себестоимость. Возврат В-115 уменьшил прибыль ещё на 7 000 ₽ и уже учтён в итоге.
+
+Установка в Codex
+
+```text
+$skill-installer Установи https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-sales-plan-fact
+```
+
+Первый запрос
+
+```text
+$one-c-sales-plan-fact Сравни продажи и валовую прибыль с планом за ноябрь 2026 года на учебной выгрузке. Где выросла выручка и упала прибыль? Покажи документы, продажи вне плана и цели без отгрузок. Собери Excel.
+```
+
+Локальный запуск из корня проекта с Python 3.10 или новее. Для сводки по CSV достаточно стандартной библиотеки. Библиотеки из requirements.txt нужны для Excel.
+
+```sh
+python -m pip install -r skills/one-c-sales-plan-fact/scripts/requirements.txt
+python skills/one-c-sales-plan-fact/scripts/test_plan_fact.py
+python skills/one-c-sales-plan-fact/scripts/plan_fact.py skills/one-c-sales-plan-fact/sample.csv --as-of 2026-11-30 --top 0 --xlsx plan-fact.xlsx
+```
+
+Для сравнения октября и ноября добавьте `--from-month 2026-10` и задайте новое имя файла. В обзоре будут итоги обоих месяцев, на листе «Периоды» — результаты каждого. Для незавершённого месяца факт сопоставляется с полным планом. Уровень детализации задаёт план. [Формат исходных данных и методика](skills/one-c-sales-plan-fact/SKILL.md).
 
 ## Анализ эффективности поставщиков в 1С для Codex
 

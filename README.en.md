@@ -1,6 +1,25 @@
 # Gross margin assistant for 1C exports
 
-[Live demo](https://k2-predel.github.io/one-c-margin-assistant/) · [Margin skill](skills/one-c-financial-analyst/) · [Inventory skill](skills/one-c-stock-analyst/) · [Procurement skill](skills/one-c-procurement-analyst/) · [Receivables skill](skills/one-c-receivables-analyst/) · [Cash flow skill](skills/one-c-cashflow-forecaster/) · [Customer profitability](skills/one-c-customer-profitability/) · [ABC/XYZ](skills/one-c-abc-xyz/) · [Sales decline](skills/one-c-sales-decline/) · [Demand planning](skills/one-c-demand-planner/) · [Supplier performance](skills/one-c-supplier-performance/) · [Sample sales](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [Русский](README.md)
+[Live demo](https://k2-predel.github.io/one-c-margin-assistant/) · [Margin skill](skills/one-c-financial-analyst/) · [Inventory skill](skills/one-c-stock-analyst/) · [Procurement skill](skills/one-c-procurement-analyst/) · [Receivables skill](skills/one-c-receivables-analyst/) · [Cash flow skill](skills/one-c-cashflow-forecaster/) · [Customer profitability](skills/one-c-customer-profitability/) · [ABC/XYZ](skills/one-c-abc-xyz/) · [Sales decline](skills/one-c-sales-decline/) · [Demand planning](skills/one-c-demand-planner/) · [Supplier performance](skills/one-c-supplier-performance/) · [Sales and profit vs plan](skills/one-c-sales-plan-fact/) · [Sample sales](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [Русский](README.md)
+
+## Sales and gross profit against plan in 1C
+
+[one-c-sales-plan-fact](skills/one-c-sales-plan-fact/SKILL.md) reconciles monthly targets with sales and returns. Compare revenue, cost of sales, gross profit and gross margin by department, manager, product and customer where the plan supports that detail.
+
+In the [November 2026 example](skills/one-c-sales-plan-fact/sample.csv), revenue reached RUB 1.1 million against a target of RUB 1 million. Gross profit fell short by RUB 60,000. At the planned margin of 30%, higher revenue would have added RUB 30,000. A lower gross margin of 21.82% reduced profit by RUB 90,000. Check shipment Р-114 first. Its RUB 320,000 in sales earned just RUB 17,000 in gross profit before returns.
+
+```text
+$skill-installer Install https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-sales-plan-fact
+$one-c-sales-plan-fact Compare November 2026 sales and gross profit against plan in the sample. Identify unplanned sales and missed targets. Trace the largest variances to documents and export to Excel.
+```
+
+```sh
+python -m pip install -r skills/one-c-sales-plan-fact/scripts/requirements.txt
+python skills/one-c-sales-plan-fact/scripts/test_plan_fact.py
+python skills/one-c-sales-plan-fact/scripts/plan_fact.py skills/one-c-sales-plan-fact/sample.csv --as-of 2026-11-30 --top 0 --xlsx plan-fact.xlsx
+```
+
+Python 3.10+ runs the CSV summary without extra packages. Use `--from-month 2026-10` to include October. For partial months, sales through the cutoff are compared with the entire monthly target. The six-sheet workbook includes a summary, monthly totals, breakdowns, detailed variances, source rows and data checks.
 
 ## Codex skill for supplier performance in 1C
 

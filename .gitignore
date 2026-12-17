@@ -12,6 +12,7 @@
 !skills/one-c-sales-decline/scripts/requirements.txt
 !skills/one-c-demand-planner/scripts/requirements.txt
 !skills/one-c-supplier-performance/scripts/requirements.txt
+!skills/one-c-sales-plan-fact/scripts/requirements.txt
 __pycache__/
 *.py[cod]
 *.xls*
