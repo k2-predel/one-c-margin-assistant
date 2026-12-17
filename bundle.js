@@ -7,7 +7,8 @@ const read=name=>fs.readFileSync(path.join(__dirname,name),'utf8').replace(/\r\n
 const digest=text=>"'sha256-"+crypto.createHash('sha256').update(text).digest('base64')+"'";
 function build(){
   const css=read('style.css');
-  let html=read('index.html').replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+css+'</style>').replace("style-src 'self'","style-src "+digest(css));
+  let html=read('index.html').replace(/<link rel="canonical" href="[^"]+">\n/,'')
+    .replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+css+'</style>').replace("style-src 'self'","style-src "+digest(css));
   const sources=['ledger.js','assistant.js','app.js'];
   const hashes=[];
   let scripts='';

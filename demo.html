@@ -4,8 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g986OChoLW7BNsz8AFPtSXSyg2yLqgwmhioh5wz0zKU=' 'sha256-YMeUmF/La/GxBI8lqSTEwvgtO5esfdEDQ+dQKcH0tg0=' 'sha256-7IKi2bNh3l42r61inEZUVVqPP4DgOJHy0aPMJpK6SF8='; style-src 'sha256-/L5LU3ccxHgaaaaLCan38HPli7ShpLCoESTRcaLUL94='; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7E4gmlV8YFNfehc87hXWvLYeq6wCgs2puxcYF0nUCEI=' 'sha256-YMeUmF/La/GxBI8lqSTEwvgtO5esfdEDQ+dQKcH0tg0=' 'sha256-ofrTfdbMZUazaTzYrXpxiky20lf6q+L6ObCtq+xjXCg='; style-src 'sha256-ABu5YH0/p1a0jVzyPj6FAKU2vfay06E7sA+nQLWJHFk='; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Маржа по данным 1С · Ассистент Drandidis-AI</title>
+<meta name="description" content="Проверьте маржу и валовую прибыль по выгрузке из 1С. Разберите возврат двух редукторов на учебных данных или откройте свой CSV в браузере.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Drandidis-AI">
+<meta property="og:url" content="https://k2-predel.github.io/one-c-margin-assistant/">
+<meta property="og:title" content="Маржа по данным 1С · Ассистент Drandidis-AI">
+<meta property="og:description" content="Почему маржа выросла с 28% до 30%, а валовая прибыль снизилась на 4 000 ₽? Проверьте расчёт по документам в демо.">
+<meta property="og:image" content="https://k2-predel.github.io/one-c-margin-assistant/margin-preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="После возврата ВЗ-018 маржа выросла с 28% до 30%, а валовая прибыль снизилась с 28 до 24 тыс. ₽.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Маржа по данным 1С · Ассистент Drandidis-AI">
+<meta name="twitter:description" content="Почему маржа выросла с 28% до 30%, а валовая прибыль снизилась на 4 000 ₽? Проверьте расчёт по документам в демо.">
+<meta name="twitter:image" content="https://k2-predel.github.io/one-c-margin-assistant/margin-preview.png">
+<meta name="twitter:image:alt" content="После возврата ВЗ-018 маржа выросла с 28% до 30%, а валовая прибыль снизилась с 28 до 24 тыс. ₽.">
 <style>:root{--ink:#112538;--soft:#516475;--paper:#f6f7f5;--line:#d5deda;--hot:#ff8659;--mint:#77dccc}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -21,13 +38,15 @@ header{background:#fff;border-bottom:1px solid var(--line)}
 .status{color:#256252;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:8px;margin-right:12px}
 .status:before{content:'';width:7px;height:7px;border-radius:50%;background:#12866b;box-shadow:0 0 0 4px #dff3ea}
 .under,footer a{text-decoration:underline;text-decoration-color:#9cacae;text-underline-offset:4px;font-weight:600;font-size:14px}
+.file-option{display:grid;justify-items:start;gap:4px}.file-option span{color:var(--soft);font-size:12px}
+.play .file-option{margin-left:auto}
 .navBtn,.action,.pages button{font-weight:620;font-size:15px;padding:11px 20px;border-radius:12px}
 .navBtn,.pages button{background:var(--ink);color:white}.navBtn:hover,.pages button:hover{background:#294461;color:white}
 .intro{align-items:flex-end;margin:38px 0 23px}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.105em;text-transform:uppercase;color:var(--soft);margin:0 0 10px}
 h1,h2,p{margin:0}h1{font-size:clamp(35px,4.35vw,62px);font-weight:650;letter-spacing:-.055em;line-height:1.04}
 .source{display:grid;font-size:14px;color:var(--soft);text-align:right;gap:3px;overflow-wrap:anywhere;max-width:100%}.source span:first-child{color:var(--ink);font-weight:650}
 .play{justify-content:flex-start;gap:12px;margin:18px 0 21px;font-size:14px}.play>span{font-weight:680}
-#options{display:flex;gap:3px;flex-wrap:wrap;border:1px solid #dfe4e2;background:#e8ece9;border-radius:14px;padding:4px}
+#options{display:flex;gap:3px;flex-wrap:wrap;border:1px solid #dfe4e2;background:#e8ece9;border-radius:14px;padding:4px;max-width:100%}
 #options button{border-radius:10px;padding:8px 13px;font-size:14px;font-weight:560}
 #options button:hover{background:#ffffff80}#options [aria-pressed=true]{color:var(--ink);box-shadow:0 2px 6px #10253016;background:#fff}
 #ask label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -71,8 +90,16 @@ td button{font-weight:600;text-align:left;text-decoration:underline;text-decorat
 tbody tr:hover{background:#f5faf9}tfoot{font-weight:700;background:#e7eeec}
 .pages{margin:10px 0;justify-content:flex-end;color:var(--soft);font-size:13px}.pages button{font-size:13px;padding:7px 12px}
 #alert,#warn,#notice{padding:16px 18px;border-radius:13px;font-size:15px;background:#ffecdd;border:1px solid #efbc9a;color:#773117;margin:10px 0}
+#comparison{font-size:15px;margin:20px 0 0;padding-left:16px;border-left:3px solid #3b9588;color:var(--soft);max-width:96ch}
+#comparison strong{color:var(--ink);display:block;margin-bottom:4px}
+summary,#alert,#warn,#notice{overflow-wrap:anywhere}
 .drag{outline:4px dashed #d25429;outline-offset:-10px}
 footer{padding:26px 0 45px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+@media(max-width:1140px){
+.play .file-option{margin-left:0;display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
+#options{order:1;width:100%}#options button{flex:1 0 auto}
+.play{justify-content:space-between}
+}
 @media(max-width:900px){
 .result{grid-template-columns:1.4fr 1fr}.legend{grid-row:2}.stats{grid-column:1/3;grid-row:3;grid-template-columns:repeat(3,1fr);margin-top:24px;padding:18px 0 0;border:0;border-top:1px solid #405669}
 .source{text-align:left}.intro{margin-top:28px}.status{display:none}.chips{gap:9px 14px}
@@ -80,13 +107,12 @@ footer{padding:26px 0 45px;border-top:1px solid var(--line);font-size:14px;color
 @media(max-width:650px){
 .wrap{width:92%}.bar{min-height:62px;gap:8px}.brand{font-size:18px}.brand svg{width:29px;height:29px;margin-right:5px}.top-tools{gap:9px}.top-tools button{font-size:12px}.navBtn{padding:10px}
 .intro{margin:24px 0 16px}.source{font-size:13px}.eyebrow{letter-spacing:.07em;font-size:11px}
-#options button{padding:8px 10px;font-size:13px}.play{margin:15px 0;gap:7px}.query{padding:6px;gap:4px}.query svg{display:none}.action{padding:12px 13px;font-size:14px}.query input{font-size:16px}
+#options button{padding:8px 10px;font-size:13px}.play{margin:15px 0;gap:7px}.play .file-option{order:2;font-size:13px}.file-option span{font-size:11px}.play .under{font-size:13px}.query{padding:6px;gap:4px}.query svg{display:none}.action{padding:12px 13px;font-size:14px}.query input{font-size:16px}
 .chips{gap:7px 11px}.chips button{font-size:13px}.result{grid-template-columns:1fr;padding:24px 20px;border-radius:21px}
 .answer{grid-row:1}.visual,.legend,.stats{grid-column:1;grid-row:auto}.visual{margin:12px 0 0}.visual svg{width:184px}.visual strong{font-size:32px}.visual small{font-size:12px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-bottom:16px}.stats{grid-template-columns:1fr;gap:10px;margin:0;padding:14px 0}.stats div{display:flex;align-items:center;justify-content:space-between;gap:6px}.stats b{font-size:18px}
 #detail{margin-top:12px}.answer .eyebrow{margin-bottom:12px}.breakdown{margin-top:25px}th,td{font-size:13px;padding:11px}
 }
-@media(max-width:445px){.top-tools{display:contents}#template{order:3;flex:1 0 100%;text-align:right}.bar{gap:4px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .catalog-link{display:inline-flex;align-items:center;gap:8px;margin-right:auto;color:#153851;background:#eff4f9;font-weight:620;font-size:14px;padding:10px 14px;border-radius:11px;text-decoration:none}.catalog-link:hover{background:#deecfb}.catalog-link svg{color:#245ea3}.sr-only-catalog{position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px}
 @media(max-width:920px){.bar{column-gap:12px}.catalog-link{margin:0 0 0 auto}.top-tools{width:100%;justify-content:flex-end}.top-tools .status{display:inline-flex;margin-right:auto}}
@@ -105,7 +131,11 @@ footer{padding:26px 0 45px;border-top:1px solid var(--line);font-size:14px;color
     Drandidis<span>AI</span>
   </a>
   <a class="catalog-link" href="https://k2-predel.github.io/one-c-margin-assistant/catalog.html" target="_blank" rel="noopener noreferrer"><svg width="17" height="17" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.45" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M1 1h5.4v5.4H1ZM9.6 1H15v5.4H9.6ZM1 9.6h5.4V15H1ZM9.6 9.6H15V15H9.6Z"/></svg>Все 14 скиллов<span class="sr-only-catalog"> (в новой вкладке)</span></a>
-  <div class="top-tools"><span class="status">Локальный анализ</span><button id="template" class="under">Шаблон CSV</button><button id="open" class="navBtn">Открыть выгрузку</button></div>
+  <div class="top-tools">
+    <span class="status">Локальный анализ</span>
+    <div class="file-option"><button id="template" class="under" aria-describedby="templateNote">Шаблон CSV</button><span id="templateNote">Два насоса · ноябрь</span></div>
+    <button id="open" class="navBtn">Открыть выгрузку</button>
+  </div>
 </div></header>
 <main class="wrap">
 <noscript>Для расчёта включите JavaScript в браузере.</noscript>
@@ -119,7 +149,9 @@ footer{padding:26px 0 45px;border-top:1px solid var(--line);font-size:14px;color
 <div class="play" id="demo"><span>Что вернул клиент?</span>
 <div id="options" role="group" aria-label="Сценарий возврата">
 <button data-pair="0,0">Без возврата</button><button data-pair="2,0" aria-pressed="true">Два насоса</button><button data-pair="0,2">Два редуктора</button><button data-pair="1,1">По одному</button><button data-pair="4,6">Все товары</button>
-</div></div>
+</div>
+<div class="file-option"><button id="downloadExample" class="under" aria-describedby="exampleNote">Скачать текущий пример</button><span id="exampleNote">CSV · все строки без фильтров</span></div>
+</div>
 <form id="ask"><label for="q">Вопрос по выбранным данным</label>
   <div class="query"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 1Q17 15 31 16Q17 17 16 31Q15 17 1 16Q15 15 16 1" fill="#fa7544"/></svg>
   <input type="text" id="q" maxlength="240" required value="Как возврат изменил маржу?" autocomplete="off"><button type="submit" class="action">Спросить</button></div>
@@ -162,6 +194,8 @@ footer{padding:26px 0 45px;border-top:1px solid var(--line);font-size:14px;color
   </div>
   <div class="legend"><span>С учётом возвратов</span><span id="base"></span></div>
 </section>
+<p id="comparison" hidden><strong>Как сверить октябрь и декабрь вручную</strong>
+Выберите «Без возврата» (октябрь), затем «Два редуктора» (декабрь). До возврата суммы совпадают. В каждом месяце выручка составила 100 000 ₽, себестоимость — 72 000 ₽, валовая прибыль — 28 000 ₽. В декабре возврат ВЗ-018 от 12.12.2026 по заказу З-502 снизил прибыль на 4 000 ₽.</p>
 <p id="notice" hidden></p>
 <section class="breakdown">
   <div class="row"><h2 id="breakTitle">По товарам</h2><button id="print" class="under">Печать / PDF</button></div>
@@ -176,15 +210,17 @@ footer{padding:26px 0 45px;border-top:1px solid var(--line);font-size:14px;color
 </div>
 <details id="help"><summary>Как подготовить выгрузку из 1С</summary>
   <p>Сохраните детализацию продаж и возвратов по строкам в текстовом CSV или TSV. Одна строка соответствует одной позиции документа. Оставьте заголовок и уберите промежуточные итоги. Файл Excel сначала сохраните как CSV. Можно перетащить файл на эту страницу.</p>
-  <p>Нужны дата, документ, операция, номенклатура, выручка без НДС и себестоимость. Количество и заказ необязательны. Укажите рубли за всю строку без знака минус. Для возврата укажите сумму сторно себестоимости. Образец можно скачать в шапке.</p>
-  <p>Все операции в одной валюте. Лимит 5 МБ и 25 000 строк. Фильтр по датам учитывает дату каждой операции. Возврат может относиться к продаже прошлого периода. Сравнение без возвратов показывает сумму тех же строк продаж.</p>
+  <p>Нужны дата, документ, операция, номенклатура, выручка без НДС и себестоимость. Количество и заказ необязательны. Укажите суммы за всю строку без знака минус. Для возврата укажите сумму сторно себестоимости.</p>
+  <p>Расчёт ведётся в российских рублях. Если есть столбец «Валюта», заполните его в каждой строке. Подойдут RUB, руб., руб, ₽, 643, «российский рубль», «рубль», «рубля» или «рублей». Без этого столбца все суммы считаются рублёвыми. Пересчёта по курсу нет.</p>
+  <p>Лимит файла — 5 МБ и 25 000 операций. Фильтр по датам учитывает дату каждой операции. Возврат может относиться к продаже прошлого периода. Показатель «Без возвратов» учитывает только продажи в выбранных строках.</p>
+  <p>«Шаблон CSV» всегда содержит ноябрьский пример с двумя насосами. Кнопка «Скачать текущий пример» сохраняет весь выбранный учебный сценарий, даже если часть строк скрыта фильтрами. При работе со своей выгрузкой эта кнопка скрыта.</p>
 </details>
 <details id="method"><summary>Что умеет локальная модель</summary>
   <p>Модель сопоставляет вопрос с примерами на русском языке. Она выбирает один из шести видов анализа. Все суммы вычисляет программа по данным файла. Для конкретного товара, периода или заказа воспользуйтесь фильтрами. Ответ относится ко всей указанной выборке.</p>
   <p>Валовая прибыль равна выручке без НДС за вычетом себестоимости. Маржа — доля этой прибыли в выручке. При нулевой или отрицательной выручке процент не показывается. Для отрицательной маржи читайте числовое значение, шкала колец ограничена диапазоном от 0 до 100 %.</p>
   <p>Нет прямого подключения к 1С, внешней языковой модели, автоматического закрытия месяца или проверки учётной политики. Для сверки возьмите те же даты и настройки отчёта 1С. Не включайте в файл персональные данные.</p>
 </details>
-<footer><span>Файл обрабатывается в этой вкладке.</span><a target="_blank" rel="noopener noreferrer" href="https://drandidis-ai.ru/solution-one-c.html#report-margin">Как подключить ассистента к 1С</a></footer>
+<footer><span>Файл обрабатывается в этой вкладке.</span><a target="_blank" rel="noopener noreferrer" href="https://drandidis-ai.ru/solution-one-c.html#pilot">Обсудить пилот для 1С</a></footer>
 </main>
 <script>/* Money is integer kopecks, quantities are optional. No text from the file is evaluated. */
 'use strict';
@@ -192,15 +228,31 @@ const Ledger = (() => {
   const maxBytes = 5 * 1024 * 1024;
   const maxRows = 25000;
   const header = 'Дата;Документ;Заказ;Операция;Номенклатура;Количество;Выручка без НДС;Себестоимость';
-  const base = [
-    '03.11.2026;РТ-101;З-401;Продажа;Насос;4;40000;24000',
-    '04.11.2026;РТ-102;З-402;Продажа;Редуктор;6;60000;48000'
-  ];
+  // The three reference scenarios match skills/one-c-financial-analyst/sample.csv.
+  const sales = {
+    october: [
+      '03.10.2026;РТ-091;З-301;Продажа;Насос;4;40000;24000',
+      '04.10.2026;РТ-092;З-302;Продажа;Редуктор;6;60000;48000'
+    ],
+    november: [
+      '03.11.2026;РТ-101;З-401;Продажа;Насос;4;40000;24000',
+      '04.11.2026;РТ-102;З-402;Продажа;Редуктор;6;60000;48000'
+    ],
+    december: [
+      '03.12.2026;РТ-111;З-501;Продажа;Насос;4;40000;24000',
+      '04.12.2026;РТ-112;З-502;Продажа;Редуктор;6;60000;48000'
+    ]
+  };
   function example(pumps = 2, gears = 0) {
+    const december=pumps===0 && gears===2;
+    const base=december?sales.december:(!pumps && !gears?sales.october:sales.november);
     const rows = [header, ...base];
     if (pumps) rows.push(['12.11.2026','ВЗ-017','З-401','Возврат','Насос',pumps,10000*pumps,6000*pumps].join(';'));
-    if (gears) rows.push(['12.11.2026','ВЗ-018','З-402','Возврат','Редуктор',gears,10000*gears,8000*gears].join(';'));
+    if (gears) rows.push([december?'12.12.2026':'12.11.2026','ВЗ-018',december?'З-502':'З-402','Возврат','Редуктор',gears,10000*gears,8000*gears].join(';'));
     return rows.join('\r\n') + '\r\n';
+  }
+  function exampleFile(pumps,gears) {
+    return new Blob(['\uFEFF',example(pumps,gears)],{type:'text/csv;charset=utf-8'});
   }
   function decode(buffer) {
     if (buffer.byteLength > maxBytes) throw Error('Размер файла превышает 5 МБ.');
@@ -248,6 +300,7 @@ const Ledger = (() => {
     return n;
   }
   const clean = s=>s.toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();
+  const rubles=new Set(['rub','руб.','руб','₽','рубль','рубля','рублей','российский рубль','643']);
   function parse(text) {
     if (text.length>maxBytes || /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(text)) throw Error('Ожидается текстовый CSV или TSV до 5 МБ.');
     const lines=text.replace(/^\uFEFF/,'').split(/\r\n?|\n/);
@@ -266,13 +319,18 @@ const Ledger = (() => {
     const revenue=find(['выручка без ндс','сумма без ндс','выручка (без ндс)']);
     const cost=find(['себестоимость','себестоимость продаж','себестоимость без ндс']);
     const qty=find(['количество','кол-во'],true);
-    const rows=[], seen=new Map();
+    const currency=find(['валюта','валюта документа','валюта операции','код валюты','currency','currency code'],true);
+    const rows=[], seen=new Map(), invalidCurrencies=[];
     let limit=0;
     for(let i=first+1; i<lines.length; i++) {
       if(!lines[i].trim()) continue;
       const line=i+1, f=splitRow(lines[i],sep,line);
       if(f.length!==names.length) fail(line,'Число ячеек отличается от заголовка.');
       if(rows.length>=maxRows) fail(line,'В файле больше 25 000 операций.');
+      if(currency!==-1 && !rubles.has(clean(f[currency]))) {
+        const value=f[currency];
+        invalidCurrencies.push('Строка '+line+'. '+(value?'Не удалось подтвердить рубли по значению «'+value.slice(0,30)+'».':'Валюта не указана.'));
+      }
       const item=f[product], document=f[doc], ref=f[order]||'', op=clean(f[type]);
       if(!document || !item || [document,item,ref].some(s=>s.length>200 || /^итого|^всего$/i.test(s))) {
         fail(line,'Проверьте документ, заказ и товар. Уберите строки итогов.');
@@ -292,6 +350,10 @@ const Ledger = (() => {
       if(seen.has(key)) fail(line,'Возможный повтор строки '+seen.get(key)+'. Проверьте выгрузку и объедините одинаковые строки одного документа.');
       seen.set(key,line);
       rows.push({line,day,document,ref,item,sign,q,net:net*sign,cost:c*sign});
+    }
+    if (invalidCurrencies.length) {
+      const more=invalidCurrencies.length>5?' Ещё строк с ошибками — '+(invalidCurrencies.length-5)+'.':'';
+      throw Error(invalidCurrencies.slice(0,5).join(' ')+more+' В столбце «Валюта» допустимы только российские рубли (RUB, руб. или ₽). Смешивать валюты нельзя.');
     }
     if (!rows.length) throw Error('В файле нет операций под заголовком.');
     return rows;
@@ -315,7 +377,7 @@ const Ledger = (() => {
     list.sort((a,b)=>b.profit-a.profit||a.key.localeCompare(b.key,'ru'));
     return {list,now,before,returns,reverse:totals(returns),sales,rows};
   }
-  return {example,decode,parse,totals,report,maxBytes,clean};
+  return {example,exampleFile,decode,parse,totals,report,maxBytes,clean};
 })();
 if (typeof module!=='undefined') module.exports=Ledger;
 </script><script>/* A small, inspectable nearest-neighbour model for Russian financial questions.
@@ -431,7 +493,7 @@ if(typeof module!=='undefined') module.exports=Analyst;
   const pretty = iso=>iso.split('-').reverse().join('.');
   function message(id,text=''){set(id,text);$(id).hidden=!text;}
   let rows=[], question={intent:'effect'}, page=0, docPage=0, data, docs=[], ticket=0;
-  let groupLabel='', blocked=false;
+  let groupLabel='', blocked=false, selectedPair='2,0';
   const labels={effect:'Влияние возвратов',summary:'Итоги продаж',audit:'Проверка расчёта',best:'Лидер выборки',loss:'Проверка на убытки',returns:'Возвраты клиентов'};
   function explain(d){
     const {now:a,before:b,list,returns,reverse}=d;
@@ -535,6 +597,7 @@ if(typeof module!=='undefined') module.exports=Analyst;
     groupLabel=field==='ref'?'По заказам':'По товарам';
     set('active',[groupLabel,...filters].join(' · '));
     $('results').hidden=!chosen.length;
+    $('comparison').hidden=$('demo').hidden || chosen.length!==rows.length || !['0,0','0,2'].includes(selectedPair);
     message('warn',chosen.length?'':'В выбранном диапазоне нет строк. Сбросьте фильтры или измените даты.');
     if(!chosen.length) return;
     data=Ledger.report(chosen,field);
@@ -614,6 +677,7 @@ if(typeof module!=='undefined') module.exports=Analyst;
   }
   function demo(pair){
     ticket++;
+    selectedPair=pair;
     for(const b of $('options').children)b.setAttribute('aria-pressed',String(b.dataset.pair===pair));
     load(Ledger.parse(Ledger.example(...pair.split(',').map(Number))));
   }
@@ -647,11 +711,17 @@ if(typeof module!=='undefined') module.exports=Analyst;
   for(const button of $('options').children)button.onclick=()=>demo(button.dataset.pair);
   for(const id of ['item','ref','from','to','group'])$(id).onchange=()=>{if(blocked)ask($('q').value);else show();};
   $('clear').onclick=clear;
-  $('reset').onclick=()=>demo('2,0');
-  $('template').onclick=()=>{
+  $('reset').onclick=()=>demo(selectedPair);
+  function download(file,name){
     const a=document.createElement('a');
-    a.href=URL.createObjectURL(new Blob(['\uFEFF',Ledger.example()],{type:'text/csv;charset=utf-8'}));
-    a.download='sample.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+    a.href=URL.createObjectURL(file);
+    a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  }
+  $('template').onclick=()=>download(Ledger.exampleFile(),'sample.csv');
+  $('downloadExample').onclick=()=>{
+    if($('demo').hidden)return;
+    const [pumps,gears]=selectedPair.split(',').map(Number);
+    download(Ledger.exampleFile(pumps,gears),'margin-'+rows[0].day.slice(0,7)+'-pumps-'+pumps+'-reducers-'+gears+'.csv');
   };
   let printing=false;
   window.addEventListener('beforeprint',()=>{if(data){printing=true;listRows();showDocs();}});

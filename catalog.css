@@ -38,22 +38,34 @@ h1{font-size:clamp(40px,4.28vw,59px)}
 .hot{color:#1c1c26;background:linear-gradient(#ffa07b,#ff855a);box-shadow:inset 0 1px 0 #ffbd9f,0 3px 0 #cb5636,0 6px 22px #ff805224;padding:15px 22px;font-size:16px}
 .hot svg{fill:currentColor}
 .hot:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #ffbd9f,0 4px 0 #cb5636,0 6px 30px #ff805243}
-.learn{font-size:15px;font-weight:540}
-.learn:hover,nav a:hover,footer a:hover{color:#ffab88}
+.learn,.jump{font-size:15px;font-weight:540}
+.jump{display:none}
+.learn:hover,.jump:hover,nav a:hover,footer a:hover{color:#ffab88}
 .art{position:absolute;right:-2%;height:104%;max-width:51%;width:100%;pointer-events:none}
 .pulse{animation:signal 3.8s ease-out infinite;transform-origin:center;transform-box:fill-box}
 @keyframes signal{0%,25%{transform:scale(.6);opacity:0}35%{opacity:1}80%,100%{transform:scale(1.7);opacity:0}}
 .collection{padding-block:46px 38px}
 h2{font-size:clamp(28px,2.4vw,35px);scroll-margin-top:32px}
-.tools{justify-content:space-between;margin-bottom:20px}
+.tools{flex-wrap:wrap;margin-bottom:16px}
+.role{position:relative;margin-left:auto;width:240px}
+.role select{appearance:none;width:100%;height:48px;padding:0 38px 0 15px;font:500 15px Golos,"Segoe UI",sans-serif;color:var(--ink);background:white;border:1px solid #cfd9e5;border-radius:12px;cursor:pointer}
+.role svg{pointer-events:none;position:absolute;right:14px;top:15px}
+.role select:hover{border-color:#7891b1}
+.role select:not(:has(option[value=all]:checked)){border-color:var(--blue);color:var(--blue)}
+.role option{color:var(--ink)}
 .search{padding:0 15px;color:#63748a;border-radius:12px;border:1px solid #cfd9e5;background:white;width:clamp(260px,27vw,340px)}
 .search:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px #285dce20}
 .search input{min-width:0;width:100%;height:46px;font-size:15px;color:var(--ink);outline:none}
 .search input::placeholder{color:#64748a}
-.filters{flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filter-row,.results{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;justify-content:space-between}
+.filter-row{margin-bottom:24px}
+.results{font-size:14px;color:var(--dim)}
+#reset{min-height:36px}
+.filters{flex-wrap:wrap;gap:8px}
 .filters button{padding:9px 16px;font-weight:520;font-size:14px;border-radius:100px;border:1px solid #d7e0ec;background:#fff}
 .filters span{padding-left:4px;opacity:.74;font-size:13px}
-.filters button:hover{border-color:#7891b1}
+.filters button:enabled:hover{border-color:#7891b1}
+.filters button:disabled{color:#607388;background:transparent;cursor:default}
 .filters [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .card{background:white;border:1px solid var(--line);border-radius:19px;box-shadow:0 5px 12px -6px #11274911;scroll-margin-top:20px}
@@ -90,7 +102,6 @@ footer{background:var(--navy);color:white}
 footer .wrap{padding-block:30px;gap:26px;flex-wrap:wrap;font-size:15px}
 footer a:last-child{margin-left:auto}
 .empty{border:1px dashed #b2c4d6;border-radius:18px;padding:38px 20px;text-align:center}
-.empty button{margin:20px auto 0}
 html:has(dialog[open]){overflow:hidden}
 dialog{width:min(640px,95%);border:0;border-radius:22px;padding:0;max-height:89vh;max-height:90dvh;color:var(--ink);overscroll-behavior:contain;box-shadow:0 18px 66px #08132740}
 dialog::backdrop{background:#07182f99;backdrop-filter:blur(4px)}
@@ -102,6 +113,8 @@ dialog::backdrop{background:#07182f99;backdrop-filter:blur(4px)}
 .example strong{color:#ffab87;font-size:26px;letter-spacing:-.035em;white-space:nowrap}
 h3{font-size:18px;letter-spacing:-.025em;margin:18px 0 4px}
 .body>p{font-size:15px}
+.periods{margin-top:9px}
+.demo-link{margin-top:6px;width:fit-content;min-height:34px}
 .actions{gap:15px 22px;flex-wrap:wrap;padding-block:16px 21px;border-bottom:1px solid var(--line)}
 .dark{background:var(--ink);color:white}
 .dark:hover{background:#214666}
@@ -119,6 +132,11 @@ code{display:block;overflow-wrap:anywhere;font:14px/1.5 Consolas,monospace}
  nav{gap:18px}
  .wrap{width:91%}
 }
+@media(max-width:930px){
+ .tools h2{flex-basis:100%;margin-bottom:6px}
+ .search,.role{flex:1}
+ .results{width:100%}
+}
 @media(max-width:840px){
  nav a:not(:last-child){display:none}
  .art{right:-5%;height:auto}
@@ -127,6 +145,7 @@ code{display:block;overflow-wrap:anywhere;font:14px/1.5 Consolas,monospace}
  .filters{gap:6px}
  .filters button{padding:8px 12px}
  .ctas .learn{display:none}
+ .jump{display:flex;gap:6px;align-items:center;padding:8px 0}
  h1{font-size:clamp(32px,4.8vw,40px)}
 }
 @media(max-width:680px){
@@ -138,14 +157,16 @@ code{display:block;overflow-wrap:anywhere;font:14px/1.5 Consolas,monospace}
  h1{font-size:clamp(27px,6.9vw,42px);line-height:1.18}
  .art{position:relative;display:block;max-width:320px;width:77%;margin:-10px auto -20px;right:auto}
  .copy p{font-size:16px;margin-top:15px}
- .ctas{margin-top:19px}
+ .ctas{margin-top:19px;flex-wrap:wrap;gap:10px 14px}
  .hot{font-size:15px;padding:12px 16px}
  .collection{padding:30px 0}
- .tools{align-items:stretch;flex-direction:column;gap:18px;margin-bottom:14px}
+ .tools{align-items:stretch;flex-direction:column;gap:10px;margin-bottom:14px}
+ .tools h2{flex-basis:auto}
  h2{font-size:25px}
- .search{width:100%}
+ .search,.role{width:100%;flex:auto}
+ .search input,.role select{font-size:16px}
  .filters button{font-size:13px;padding:9px 12px}
- .filters{margin-bottom:18px}
+ .filter-row{margin-bottom:16px}
  .grid{grid-template-columns:1fr;gap:12px}
  .card summary{padding:19px}
  .name{margin-top:15px}

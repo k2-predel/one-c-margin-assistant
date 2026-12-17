@@ -9,7 +9,7 @@
   const pretty = iso=>iso.split('-').reverse().join('.');
   function message(id,text=''){set(id,text);$(id).hidden=!text;}
   let rows=[], question={intent:'effect'}, page=0, docPage=0, data, docs=[], ticket=0;
-  let groupLabel='', blocked=false;
+  let groupLabel='', blocked=false, selectedPair='2,0';
   const labels={effect:'Влияние возвратов',summary:'Итоги продаж',audit:'Проверка расчёта',best:'Лидер выборки',loss:'Проверка на убытки',returns:'Возвраты клиентов'};
   function explain(d){
     const {now:a,before:b,list,returns,reverse}=d;
@@ -113,6 +113,7 @@
     groupLabel=field==='ref'?'По заказам':'По товарам';
     set('active',[groupLabel,...filters].join(' · '));
     $('results').hidden=!chosen.length;
+    $('comparison').hidden=$('demo').hidden || chosen.length!==rows.length || !['0,0','0,2'].includes(selectedPair);
     message('warn',chosen.length?'':'В выбранном диапазоне нет строк. Сбросьте фильтры или измените даты.');
     if(!chosen.length) return;
     data=Ledger.report(chosen,field);
@@ -192,6 +193,7 @@
   }
   function demo(pair){
     ticket++;
+    selectedPair=pair;
     for(const b of $('options').children)b.setAttribute('aria-pressed',String(b.dataset.pair===pair));
     load(Ledger.parse(Ledger.example(...pair.split(',').map(Number))));
   }
@@ -225,11 +227,17 @@
   for(const button of $('options').children)button.onclick=()=>demo(button.dataset.pair);
   for(const id of ['item','ref','from','to','group'])$(id).onchange=()=>{if(blocked)ask($('q').value);else show();};
   $('clear').onclick=clear;
-  $('reset').onclick=()=>demo('2,0');
-  $('template').onclick=()=>{
+  $('reset').onclick=()=>demo(selectedPair);
+  function download(file,name){
     const a=document.createElement('a');
-    a.href=URL.createObjectURL(new Blob(['\uFEFF',Ledger.example()],{type:'text/csv;charset=utf-8'}));
-    a.download='sample.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+    a.href=URL.createObjectURL(file);
+    a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  }
+  $('template').onclick=()=>download(Ledger.exampleFile(),'sample.csv');
+  $('downloadExample').onclick=()=>{
+    if($('demo').hidden)return;
+    const [pumps,gears]=selectedPair.split(',').map(Number);
+    download(Ledger.exampleFile(pumps,gears),'margin-'+rows[0].day.slice(0,7)+'-pumps-'+pumps+'-reducers-'+gears+'.csv');
   };
   let printing=false;
   window.addEventListener('beforeprint',()=>{if(data){printing=true;listRows();showDocs();}});

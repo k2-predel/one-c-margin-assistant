@@ -6,6 +6,24 @@
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Маржа по данным 1С · Ассистент Drandidis-AI</title>
+<meta name="description" content="Проверьте маржу и валовую прибыль по выгрузке из 1С. Разберите возврат двух редукторов на учебных данных или откройте свой CSV в браузере.">
+<link rel="canonical" href="https://k2-predel.github.io/one-c-margin-assistant/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Drandidis-AI">
+<meta property="og:url" content="https://k2-predel.github.io/one-c-margin-assistant/">
+<meta property="og:title" content="Маржа по данным 1С · Ассистент Drandidis-AI">
+<meta property="og:description" content="Почему маржа выросла с 28% до 30%, а валовая прибыль снизилась на 4 000 ₽? Проверьте расчёт по документам в демо.">
+<meta property="og:image" content="https://k2-predel.github.io/one-c-margin-assistant/margin-preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="После возврата ВЗ-018 маржа выросла с 28% до 30%, а валовая прибыль снизилась с 28 до 24 тыс. ₽.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Маржа по данным 1С · Ассистент Drandidis-AI">
+<meta name="twitter:description" content="Почему маржа выросла с 28% до 30%, а валовая прибыль снизилась на 4 000 ₽? Проверьте расчёт по документам в демо.">
+<meta name="twitter:image" content="https://k2-predel.github.io/one-c-margin-assistant/margin-preview.png">
+<meta name="twitter:image:alt" content="После возврата ВЗ-018 маржа выросла с 28% до 30%, а валовая прибыль снизилась с 28 до 24 тыс. ₽.">
 <link rel="stylesheet" href="style.css">
 <script defer src="ledger.js"></script>
 <script defer src="assistant.js"></script>
@@ -18,7 +36,11 @@
     Drandidis<span>AI</span>
   </a>
   <a class="catalog-link" href="https://k2-predel.github.io/one-c-margin-assistant/catalog.html" target="_blank" rel="noopener noreferrer"><svg width="17" height="17" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.45" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M1 1h5.4v5.4H1ZM9.6 1H15v5.4H9.6ZM1 9.6h5.4V15H1ZM9.6 9.6H15V15H9.6Z"/></svg>Все 14 скиллов<span class="sr-only-catalog"> (в новой вкладке)</span></a>
-  <div class="top-tools"><span class="status">Локальный анализ</span><button id="template" class="under">Шаблон CSV</button><button id="open" class="navBtn">Открыть выгрузку</button></div>
+  <div class="top-tools">
+    <span class="status">Локальный анализ</span>
+    <div class="file-option"><button id="template" class="under" aria-describedby="templateNote">Шаблон CSV</button><span id="templateNote">Два насоса · ноябрь</span></div>
+    <button id="open" class="navBtn">Открыть выгрузку</button>
+  </div>
 </div></header>
 <main class="wrap">
 <noscript>Для расчёта включите JavaScript в браузере.</noscript>
@@ -32,7 +54,9 @@
 <div class="play" id="demo"><span>Что вернул клиент?</span>
 <div id="options" role="group" aria-label="Сценарий возврата">
 <button data-pair="0,0">Без возврата</button><button data-pair="2,0" aria-pressed="true">Два насоса</button><button data-pair="0,2">Два редуктора</button><button data-pair="1,1">По одному</button><button data-pair="4,6">Все товары</button>
-</div></div>
+</div>
+<div class="file-option"><button id="downloadExample" class="under" aria-describedby="exampleNote">Скачать текущий пример</button><span id="exampleNote">CSV · все строки без фильтров</span></div>
+</div>
 <form id="ask"><label for="q">Вопрос по выбранным данным</label>
   <div class="query"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 1Q17 15 31 16Q17 17 16 31Q15 17 1 16Q15 15 16 1" fill="#fa7544"/></svg>
   <input type="text" id="q" maxlength="240" required value="Как возврат изменил маржу?" autocomplete="off"><button type="submit" class="action">Спросить</button></div>
@@ -75,6 +99,8 @@
   </div>
   <div class="legend"><span>С учётом возвратов</span><span id="base"></span></div>
 </section>
+<p id="comparison" hidden><strong>Как сверить октябрь и декабрь вручную</strong>
+Выберите «Без возврата» (октябрь), затем «Два редуктора» (декабрь). До возврата суммы совпадают. В каждом месяце выручка составила 100 000 ₽, себестоимость — 72 000 ₽, валовая прибыль — 28 000 ₽. В декабре возврат ВЗ-018 от 12.12.2026 по заказу З-502 снизил прибыль на 4 000 ₽.</p>
 <p id="notice" hidden></p>
 <section class="breakdown">
   <div class="row"><h2 id="breakTitle">По товарам</h2><button id="print" class="under">Печать / PDF</button></div>
@@ -89,14 +115,16 @@
 </div>
 <details id="help"><summary>Как подготовить выгрузку из 1С</summary>
   <p>Сохраните детализацию продаж и возвратов по строкам в текстовом CSV или TSV. Одна строка соответствует одной позиции документа. Оставьте заголовок и уберите промежуточные итоги. Файл Excel сначала сохраните как CSV. Можно перетащить файл на эту страницу.</p>
-  <p>Нужны дата, документ, операция, номенклатура, выручка без НДС и себестоимость. Количество и заказ необязательны. Укажите рубли за всю строку без знака минус. Для возврата укажите сумму сторно себестоимости. Образец можно скачать в шапке.</p>
-  <p>Все операции в одной валюте. Лимит 5 МБ и 25 000 строк. Фильтр по датам учитывает дату каждой операции. Возврат может относиться к продаже прошлого периода. Сравнение без возвратов показывает сумму тех же строк продаж.</p>
+  <p>Нужны дата, документ, операция, номенклатура, выручка без НДС и себестоимость. Количество и заказ необязательны. Укажите суммы за всю строку без знака минус. Для возврата укажите сумму сторно себестоимости.</p>
+  <p>Расчёт ведётся в российских рублях. Если есть столбец «Валюта», заполните его в каждой строке. Подойдут RUB, руб., руб, ₽, 643, «российский рубль», «рубль», «рубля» или «рублей». Без этого столбца все суммы считаются рублёвыми. Пересчёта по курсу нет.</p>
+  <p>Лимит файла — 5 МБ и 25 000 операций. Фильтр по датам учитывает дату каждой операции. Возврат может относиться к продаже прошлого периода. Показатель «Без возвратов» учитывает только продажи в выбранных строках.</p>
+  <p>«Шаблон CSV» всегда содержит ноябрьский пример с двумя насосами. Кнопка «Скачать текущий пример» сохраняет весь выбранный учебный сценарий, даже если часть строк скрыта фильтрами. При работе со своей выгрузкой эта кнопка скрыта.</p>
 </details>
 <details id="method"><summary>Что умеет локальная модель</summary>
   <p>Модель сопоставляет вопрос с примерами на русском языке. Она выбирает один из шести видов анализа. Все суммы вычисляет программа по данным файла. Для конкретного товара, периода или заказа воспользуйтесь фильтрами. Ответ относится ко всей указанной выборке.</p>
   <p>Валовая прибыль равна выручке без НДС за вычетом себестоимости. Маржа — доля этой прибыли в выручке. При нулевой или отрицательной выручке процент не показывается. Для отрицательной маржи читайте числовое значение, шкала колец ограничена диапазоном от 0 до 100 %.</p>
   <p>Нет прямого подключения к 1С, внешней языковой модели, автоматического закрытия месяца или проверки учётной политики. Для сверки возьмите те же даты и настройки отчёта 1С. Не включайте в файл персональные данные.</p>
 </details>
-<footer><span>Файл обрабатывается в этой вкладке.</span><a target="_blank" rel="noopener noreferrer" href="https://drandidis-ai.ru/solution-one-c.html#report-margin">Как подключить ассистента к 1С</a></footer>
+<footer><span>Файл обрабатывается в этой вкладке.</span><a target="_blank" rel="noopener noreferrer" href="https://drandidis-ai.ru/solution-one-c.html#pilot">Обсудить пилот для 1С</a></footer>
 </main>
 </body></html>
