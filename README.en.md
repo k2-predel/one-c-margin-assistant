@@ -1,6 +1,25 @@
 # Gross margin assistant for 1C exports
 
-[Live demo](https://k2-predel.github.io/one-c-margin-assistant/) · [Margin skill](skills/one-c-financial-analyst/) · [Inventory skill](skills/one-c-stock-analyst/) · [Procurement skill](skills/one-c-procurement-analyst/) · [Receivables skill](skills/one-c-receivables-analyst/) · [Cash flow skill](skills/one-c-cashflow-forecaster/) · [Customer profitability](skills/one-c-customer-profitability/) · [ABC/XYZ](skills/one-c-abc-xyz/) · [Sales decline](skills/one-c-sales-decline/) · [Demand planning](skills/one-c-demand-planner/) · [Supplier performance](skills/one-c-supplier-performance/) · [Sales and profit vs plan](skills/one-c-sales-plan-fact/) · [Sample sales](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [Русский](README.md)
+[Live demo](https://k2-predel.github.io/one-c-margin-assistant/) · [Margin skill](skills/one-c-financial-analyst/) · [Inventory skill](skills/one-c-stock-analyst/) · [Procurement skill](skills/one-c-procurement-analyst/) · [Receivables skill](skills/one-c-receivables-analyst/) · [Cash flow skill](skills/one-c-cashflow-forecaster/) · [Customer profitability](skills/one-c-customer-profitability/) · [ABC/XYZ](skills/one-c-abc-xyz/) · [Sales decline](skills/one-c-sales-decline/) · [Demand planning](skills/one-c-demand-planner/) · [Supplier performance](skills/one-c-supplier-performance/) · [Sales and profit vs plan](skills/one-c-sales-plan-fact/) · [Discount analysis](skills/one-c-discount-analyst/) · [Sample sales](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [Русский](README.md)
+
+## Sales discounts and gross profit at risk in 1C
+
+[one-c-discount-analyst](skills/one-c-discount-analyst/SKILL.md) compares transaction prices with the applicable price list and discount limits. It matches returns to original sales, accounts for documented exceptions and shows how much volume each repriced deal can lose before gross profit falls.
+
+The [November 2026 example](skills/one-c-discount-analyst/sample.csv) has RUB 99,000 in discounts. Three lines exceed their limits by RUB 20,500. If those prices rise to the minimum allowed, gross profit could increase from RUB 182,000 to RUB 202,500 at unchanged volume. Losing 10% of the affected volume leaves a RUB 3,900 gain. Losing 15% creates a RUB 4,400 shortfall. These scenarios assume unchanged unit costs. Missing limits are flagged separately.
+
+```text
+$skill-installer Install https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-discount-analyst
+$one-c-discount-analyst Audit the sample discounts for November 2026. Which lines need review? Compare 10% and 15% volume drops, identify the documents and export to Excel.
+```
+
+```sh
+python -m pip install -r skills/one-c-discount-analyst/scripts/requirements.txt
+python skills/one-c-discount-analyst/scripts/test_discounts.py
+python skills/one-c-discount-analyst/scripts/discounts.py skills/one-c-discount-analyst/sample.csv --from-date 2026-11-01 --as-of 2026-11-30 --volume-drop 10 --top 0 --xlsx discounts.xlsx
+```
+
+Use Python 3.10+. The CSV summary uses the standard library. Run again with `--volume-drop 15` and a new output filename to compare scenarios. Each workbook has seven sheets, including breakdowns by manager, customer and product and the source document numbers.
 
 ## Sales and gross profit against plan in 1C
 

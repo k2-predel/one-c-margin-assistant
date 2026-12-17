@@ -1,10 +1,49 @@
 # ИИ-ассистент для анализа выгрузок из 1С
 
-[Открыть демо](https://k2-predel.github.io/one-c-margin-assistant/) · [Маржа](skills/one-c-financial-analyst/) · [Запасы](skills/one-c-stock-analyst/) · [Закупки в Codex](skills/one-c-procurement-analyst/) · [Дебиторка в Codex](skills/one-c-receivables-analyst/) · [Кассовые разрывы](skills/one-c-cashflow-forecaster/) · [Рентабельность клиентов](skills/one-c-customer-profitability/) · [ABC/XYZ ассортимента](skills/one-c-abc-xyz/) · [Падение продаж](skills/one-c-sales-decline/) · [Прогноз спроса](skills/one-c-demand-planner/) · [Эффективность поставщиков](skills/one-c-supplier-performance/) · [План-факт продаж и прибыли](skills/one-c-sales-plan-fact/) · [Образец продаж](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [English](README.en.md)
+[Открыть демо](https://k2-predel.github.io/one-c-margin-assistant/) · [Маржа](skills/one-c-financial-analyst/) · [Запасы](skills/one-c-stock-analyst/) · [Закупки в Codex](skills/one-c-procurement-analyst/) · [Дебиторка в Codex](skills/one-c-receivables-analyst/) · [Кассовые разрывы](skills/one-c-cashflow-forecaster/) · [Рентабельность клиентов](skills/one-c-customer-profitability/) · [ABC/XYZ ассортимента](skills/one-c-abc-xyz/) · [Падение продаж](skills/one-c-sales-decline/) · [Прогноз спроса](skills/one-c-demand-planner/) · [Эффективность поставщиков](skills/one-c-supplier-performance/) · [План-факт продаж и прибыли](skills/one-c-sales-plan-fact/) · [Скидки и валовая прибыль](skills/one-c-discount-analyst/) · [Образец продаж](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [English](README.en.md)
 
 Как маржа могла вырасти, если за месяц заработали меньше? Ассистент отвечает на вопросы о продажах и возвратах по строкам выгрузки. Любое число в сводке можно проверить по исходным документам.
 
 ![Два возврата на одну сумму меняют маржу в разные стороны](margin.svg)
+
+## Анализ скидок и потерянной валовой прибыли в 1С для Codex
+
+У клиента скидка 25 %, у другого всего 11 %. С кем стоит обсуждать цену? [Скилл для анализа скидок](skills/one-c-discount-analyst/SKILL.md) сравнивает каждую строку с действовавшим прайсом и согласованным лимитом, вычитает возвраты и показывает, как изменится валовая прибыль, если часть заказов уйдёт.
+
+В [учебной выгрузке за ноябрь](skills/one-c-discount-analyst/sample.csv) после возвратов осталось товара на 800 000 ₽ по прайсу. Клиенты получили скидки на 99 000 ₽, а надбавки составили 2 000 ₽. Выручка получилась 703 000 ₽. В трёх позициях скидка превысила лимит на общую сумму 20 500 ₽.
+
+| Что меняем в этих трёх позициях | Валовая прибыль компании | Разница с фактом |
+|---|---:|---:|
+| Фактические цены и объём | 182 000 ₽ | — |
+| Поднимаем цены до разрешённого минимума, объём прежний | 202 500 ₽ | +20 500 ₽ |
+| При новых ценах объём падает на 10 % | 185 900 ₽ | +3 900 ₽ |
+| При новых ценах объём падает на 15 % | 177 600 ₽ | −4 400 ₽ |
+
+**Фильтры, Р-201, строка 2.** Скидку 25 % согласовали в спецификации А-7. Проверьте срок действия документа. Он объясняет, почему здесь не применяется общий лимит 10 %.
+
+**Клапаны, Р-205.** Клиент купил 100 штук по 4 450 ₽. Для соблюдения лимита цену нужно поднять до 4 500 ₽. При той же себестоимости достаточно сохранить 97 штук из 100, чтобы валовая прибыль осталась не ниже прежней. При заказе 90 штук прибыль снизится на 10 000 ₽. Сначала обсудите объём заказа и условия согласования.
+
+Установка в Codex
+
+```text
+$skill-installer Установи https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-discount-analyst
+```
+
+Первый запрос
+
+```text
+$one-c-discount-analyst Разбери скидки по учебным продажам за ноябрь 2026 года. Какие сделки стоит проверить? Сравни прибыль при снижении объёма на 10 и 15 процентов, покажи номера документов и собери Excel.
+```
+
+Из корня проекта, Python 3.10+. Для текстовой сводки CSV достаточно стандартной библиотеки. Зависимости из requirements.txt нужны для Excel.
+
+```sh
+python -m pip install -r skills/one-c-discount-analyst/scripts/requirements.txt
+python skills/one-c-discount-analyst/scripts/test_discounts.py
+python skills/one-c-discount-analyst/scripts/discounts.py skills/one-c-discount-analyst/sample.csv --from-date 2026-11-01 --as-of 2026-11-30 --volume-drop 10 --top 0 --xlsx discounts.xlsx
+```
+
+Для второго сценария замените `--volume-drop 10` на `--volume-drop 15` и укажите новое имя отчёта. По строкам без известного лимита цена останется прежней. Оценка предполагает постоянную себестоимость единицы. Фактическую реакцию клиентов нужно проверять отдельно. [Формат выгрузки и методика](skills/one-c-discount-analyst/SKILL.md).
 
 ## План-факт продаж и валовой прибыли в 1С для Codex
 
