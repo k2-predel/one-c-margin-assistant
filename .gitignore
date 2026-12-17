@@ -9,6 +9,7 @@
 !skills/one-c-cashflow-forecaster/scripts/requirements.txt
 !skills/one-c-customer-profitability/scripts/requirements.txt
 !skills/one-c-abc-xyz/scripts/requirements.txt
+!skills/one-c-sales-decline/scripts/requirements.txt
 __pycache__/
 *.py[cod]
 *.xls*

@@ -1,6 +1,27 @@
 # Gross margin assistant for 1C exports
 
-[Live demo](https://k2-predel.github.io/one-c-margin-assistant/) · [Margin skill](skills/one-c-financial-analyst/) · [Inventory skill](skills/one-c-stock-analyst/) · [Procurement skill](skills/one-c-procurement-analyst/) · [Receivables skill](skills/one-c-receivables-analyst/) · [Cash flow skill](skills/one-c-cashflow-forecaster/) · [Customer profitability](skills/one-c-customer-profitability/) · [ABC/XYZ](skills/one-c-abc-xyz/) · [Sample sales](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [Русский](README.md)
+[Live demo](https://k2-predel.github.io/one-c-margin-assistant/) · [Margin skill](skills/one-c-financial-analyst/) · [Inventory skill](skills/one-c-stock-analyst/) · [Procurement skill](skills/one-c-procurement-analyst/) · [Receivables skill](skills/one-c-receivables-analyst/) · [Cash flow skill](skills/one-c-cashflow-forecaster/) · [Customer profitability](skills/one-c-customer-profitability/) · [ABC/XYZ](skills/one-c-abc-xyz/) · [Sales decline](skills/one-c-sales-decline/) · [Sample sales](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [Русский](README.md)
+
+## Codex skill for investigating a decline in 1C sales
+
+[one-c-sales-decline](skills/one-c-sales-decline/SKILL.md) explains changes in net sales across two periods, down to the customer, SKU and document. It separates changes in volume, price, discounts and returns from customers and product purchases present in just one period. Missing discount data means the price effect includes discounts.
+
+In the [sample](skills/one-c-sales-decline/sample.csv), net sales fall from RUB 1,000,000 to RUB 750,000. One customer accounted for RUB 200,000 in the first four weeks and made no purchases in the next four. Check the ordering cycle before concluding that this customer has left. Another customer bought 70 pumps instead of 100. Document РТ-204 flags a stockout. Check the original order and daily inventory before attributing the decrease to shortages.
+
+```text
+$skill-installer Install https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-sales-decline
+$one-c-sales-decline Explain the decline in net sales in the sample. Trace the biggest changes to source documents and export the Excel report.
+```
+
+Run from the repository root with Python 3.10+. Use the Russian column headers in the sample and one row per transaction line. Excel needs the packages below. CSV/TSV summaries work with the standard library.
+
+```sh
+python -m pip install -r skills/one-c-sales-decline/scripts/requirements.txt
+python skills/one-c-sales-decline/scripts/test_sales_decline.py
+python skills/one-c-sales-decline/scripts/sales_decline.py skills/one-c-sales-decline/sample.csv --base-start 2026-10-05 --base-end 2026-11-01 --start 2026-11-02 --end 2026-11-29 --top 0 --xlsx sales-report.xlsx
+```
+
+The six worksheets include a signed contribution chart, customer, product and customer-by-product views, original transactions and review prompts. Each view reconciles to the same change in net sales. Adding views would double count it.
 
 ## Codex skill for 1C ABC/XYZ assortment analysis
 

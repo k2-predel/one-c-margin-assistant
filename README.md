@@ -1,10 +1,52 @@
 # ИИ-ассистент для анализа выгрузок из 1С
 
-[Открыть демо](https://k2-predel.github.io/one-c-margin-assistant/) · [Маржа](skills/one-c-financial-analyst/) · [Запасы](skills/one-c-stock-analyst/) · [Закупки в Codex](skills/one-c-procurement-analyst/) · [Дебиторка в Codex](skills/one-c-receivables-analyst/) · [Кассовые разрывы](skills/one-c-cashflow-forecaster/) · [Рентабельность клиентов](skills/one-c-customer-profitability/) · [ABC/XYZ ассортимента](skills/one-c-abc-xyz/) · [Образец продаж](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [English](README.en.md)
+[Открыть демо](https://k2-predel.github.io/one-c-margin-assistant/) · [Маржа](skills/one-c-financial-analyst/) · [Запасы](skills/one-c-stock-analyst/) · [Закупки в Codex](skills/one-c-procurement-analyst/) · [Дебиторка в Codex](skills/one-c-receivables-analyst/) · [Кассовые разрывы](skills/one-c-cashflow-forecaster/) · [Рентабельность клиентов](skills/one-c-customer-profitability/) · [ABC/XYZ ассортимента](skills/one-c-abc-xyz/) · [Падение продаж](skills/one-c-sales-decline/) · [Образец продаж](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [English](README.en.md)
 
 Как маржа могла вырасти, если за месяц заработали меньше? Ассистент отвечает на вопросы о продажах и возвратах по строкам выгрузки. Любое число в сводке можно проверить по исходным документам.
 
 ![Два возврата на одну сумму меняют маржу в разные стороны](margin.svg)
+
+## Анализ причин падения продаж в 1С для Codex
+
+Выручка снизилась на четверть. С чего начать разговор с отделом продаж? [Скилл для разбора падения продаж](skills/one-c-sales-decline/SKILL.md) сводит изменение до копейки и позволяет перейти от суммы к покупателю, товару и документу.
+
+В [учебной выгрузке](skills/one-c-sales-decline/sample.csv) сравниваются два периода по 28 дней, с 5 октября по 1 ноября и со 2 по 29 ноября 2026 года. Выручка после возвратов снизилась с 1 000 000 ₽ до 750 000 ₽.
+
+| Что изменилось | Вклад в выручку |
+|---|---:|
+| У «Техснаба» нет покупок в отчётном периоде | −200 000 ₽ |
+| «Север» покупал только в отчётном периоде | +90 000 ₽ |
+| «Монтаж Юг» не повторил заказ клапанов | −50 000 ₽ |
+| «Монтаж Юг» добавил редукторы | +30 000 ₽ |
+| Изменилось количество у тех же клиентов по тем же товарам | −80 000 ₽ |
+| Изменились цены до скидок по этим товарам | +5 000 ₽ |
+| Увеличилась общая сумма скидок по этим товарам | −20 000 ₽ |
+| Возвраты выросли с 20 000 ₽ до 45 000 ₽ | −25 000 ₽ |
+| **Общее изменение** | **−250 000 ₽** |
+
+Сначала проверьте, когда «Техснаб» планировал заказать следующую партию. Затем откройте документы РТ-201 и РТ-204. Покупатель «Теплосеть» взял 70 насосов против прежних 100. В РТ-204 отмечен дефицит. Чтобы понять, повлиял ли он на заказ, нужны даты отсутствия товара и первоначальная заявка покупателя.
+
+Установка в Codex
+
+```text
+$skill-installer Установи https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-sales-decline
+```
+
+Первый запрос
+
+```text
+$one-c-sales-decline Разбери падение выручки на учебном примере. Кто стал покупать меньше, какие товары просели и что компенсировало часть снижения? Покажи суммы по документам и собери Excel.
+```
+
+Локальный запуск из корня проекта с Python 3.10 или новее. Для сводки CSV достаточно стандартной библиотеки. Зависимости ниже нужны для Excel.
+
+```sh
+python -m pip install -r skills/one-c-sales-decline/scripts/requirements.txt
+python skills/one-c-sales-decline/scripts/test_sales_decline.py
+python skills/one-c-sales-decline/scripts/sales_decline.py skills/one-c-sales-decline/sample.csv --base-start 2026-10-05 --base-end 2026-11-01 --start 2026-11-02 --end 2026-11-29 --top 0 --xlsx sales-report.xlsx
+```
+
+В отчёте шесть листов с диаграммой изменений, клиентами, товарами, парами «клиент и товар», операциями и списком проверок. Показатели клиентов и товаров описывают одни и те же операции. Их нельзя складывать. [Подготовка выгрузки и метод расчёта](skills/one-c-sales-decline/SKILL.md).
 
 ## ABC/XYZ-анализ ассортимента в 1С для Codex
 
