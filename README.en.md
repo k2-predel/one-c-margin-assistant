@@ -1,6 +1,27 @@
 # Gross margin assistant for 1C exports
 
-[Live demo](https://k2-predel.github.io/one-c-margin-assistant/) · [Margin skill](skills/one-c-financial-analyst/) · [Inventory skill](skills/one-c-stock-analyst/) · [Procurement skill](skills/one-c-procurement-analyst/) · [Receivables skill](skills/one-c-receivables-analyst/) · [Cash flow skill](skills/one-c-cashflow-forecaster/) · [Customer profitability](skills/one-c-customer-profitability/) · [ABC/XYZ](skills/one-c-abc-xyz/) · [Sales decline](skills/one-c-sales-decline/) · [Demand planning](skills/one-c-demand-planner/) · [Sample sales](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [Русский](README.md)
+[Live demo](https://k2-predel.github.io/one-c-margin-assistant/) · [Margin skill](skills/one-c-financial-analyst/) · [Inventory skill](skills/one-c-stock-analyst/) · [Procurement skill](skills/one-c-procurement-analyst/) · [Receivables skill](skills/one-c-receivables-analyst/) · [Cash flow skill](skills/one-c-cashflow-forecaster/) · [Customer profitability](skills/one-c-customer-profitability/) · [ABC/XYZ](skills/one-c-abc-xyz/) · [Sales decline](skills/one-c-sales-decline/) · [Demand planning](skills/one-c-demand-planner/) · [Supplier performance](skills/one-c-supplier-performance/) · [Sample sales](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [Русский](README.md)
+
+## Codex skill for supplier performance in 1C
+
+[one-c-supplier-performance](skills/one-c-supplier-performance/SKILL.md) links orders to partial receipts, supplier returns and replacements. It ranks suppliers by on-time in-full delivery (OTIF). Cost-weighted fill and return rates, delays, open quantities and changes in agreed unit prices appear separately.
+
+In the [December 16, 2026 sample](skills/one-c-supplier-performance/sample.csv), the first receipt arrived on time for every due line. Only 9 of 12 eligible orders were complete by each line's deadline. A thirteenth order is still pending. Order Ю-202 received 30 pumps on time and 20 three days late. Order М-302 still lacks 15 pumps worth RUB 57,000. The net gap of RUB 58,200 already includes this amount plus four returned valves.
+
+```text
+$skill-installer Install https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-supplier-performance
+$one-c-supplier-performance Rank the sample suppliers as of December 16, 2026. Explain late deliveries, open quantities and changes in prices. Export to Excel.
+```
+
+Run from the repository root with Python 3.10+. Use the Russian headers in the sample. Excel needs the packages below. CSV/TSV summaries use the standard library.
+
+```sh
+python -m pip install -r skills/one-c-supplier-performance/scripts/requirements.txt
+python skills/one-c-supplier-performance/scripts/test_suppliers.py
+python skills/one-c-supplier-performance/scripts/suppliers.py skills/one-c-supplier-performance/sample.csv --as-of 2026-12-16 --min-orders 3 --top 0 --xlsx suppliers.xlsx
+```
+
+Suppliers below the minimum order count are shown without a rank. Later returns affect the current net gap but do not revise historical OTIF. Compare similar order mixes and verify the terms before drawing conclusions about quality or overpayment.
 
 ## Codex skill for 1C demand forecasting and purchase planning
 

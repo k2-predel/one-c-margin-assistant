@@ -1,10 +1,47 @@
 # ИИ-ассистент для анализа выгрузок из 1С
 
-[Открыть демо](https://k2-predel.github.io/one-c-margin-assistant/) · [Маржа](skills/one-c-financial-analyst/) · [Запасы](skills/one-c-stock-analyst/) · [Закупки в Codex](skills/one-c-procurement-analyst/) · [Дебиторка в Codex](skills/one-c-receivables-analyst/) · [Кассовые разрывы](skills/one-c-cashflow-forecaster/) · [Рентабельность клиентов](skills/one-c-customer-profitability/) · [ABC/XYZ ассортимента](skills/one-c-abc-xyz/) · [Падение продаж](skills/one-c-sales-decline/) · [Прогноз спроса](skills/one-c-demand-planner/) · [Образец продаж](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [English](README.en.md)
+[Открыть демо](https://k2-predel.github.io/one-c-margin-assistant/) · [Маржа](skills/one-c-financial-analyst/) · [Запасы](skills/one-c-stock-analyst/) · [Закупки в Codex](skills/one-c-procurement-analyst/) · [Дебиторка в Codex](skills/one-c-receivables-analyst/) · [Кассовые разрывы](skills/one-c-cashflow-forecaster/) · [Рентабельность клиентов](skills/one-c-customer-profitability/) · [ABC/XYZ ассортимента](skills/one-c-abc-xyz/) · [Падение продаж](skills/one-c-sales-decline/) · [Прогноз спроса](skills/one-c-demand-planner/) · [Эффективность поставщиков](skills/one-c-supplier-performance/) · [Образец продаж](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [English](README.en.md)
 
 Как маржа могла вырасти, если за месяц заработали меньше? Ассистент отвечает на вопросы о продажах и возвратах по строкам выгрузки. Любое число в сводке можно проверить по исходным документам.
 
 ![Два возврата на одну сумму меняют маржу в разные стороны](margin.svg)
+
+## Анализ эффективности поставщиков в 1С для Codex
+
+По каждой позиции первая партия пришла вовремя. Почему при этом каждый четвёртый заказ выполнен с нарушением? [Скилл для оценки поставщиков](skills/one-c-supplier-performance/SKILL.md) сопоставляет заказы, частичные приёмки, возвраты и замены по документам.
+
+На [учебных данных](skills/one-c-supplier-performance/sample.csv) к концу 16 декабря 2026 года наступили сроки по 12 заказам из 13. Только 9 из них выполнены вовремя и полностью. Доля таких заказов (OTIF) составила 75%.
+
+| Поставщик | В срок и полностью | OTIF | Что проверить |
+|---|---:|---:|---|
+| Северный склад | 4 из 4 | 100% | После срока вернули 4 клапана. Проверить замену или возврат денег. |
+| Поток Юг | 3 из 4 | 75% | По Ю-202 в срок привезли 30 насосов из 50. Остальные 20 поступили на три дня позже. |
+| Монтаж Комплект | 1 из 3 | 33,33% | По М-302 из 40 насосов поступило 25. Нужна дата довоза 15 штук. |
+| Новая линия | 1 из 1 | 100% | Одного заказа мало для места в рейтинге при пороге 3. |
+
+Стоимость недопоставленных насосов — 57 000 ₽. С учётом четырёх возвращённых клапанов нехватка по всем заказам составляет 58 200 ₽. Складывать эти суммы нельзя. На листе «Цены» видно, что у «Потока Юг» фильтр подорожал с 700 до 735 ₽. На партии из 200 штук разница составляет 7 000 ₽. Для переговоров сверьте условия оплаты и доставки.
+
+Установка в Codex
+
+```text
+$skill-installer Установи https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-supplier-performance
+```
+
+Первый запрос
+
+```text
+$one-c-supplier-performance Сравни поставщиков по учебной выгрузке на 16 декабря 2026 года. Кто срывает сроки, что нужно довезти или заменить, где выросли цены? Покажи документы и собери рейтинг в Excel.
+```
+
+Локальный запуск из корня проекта с Python 3.10 или новее. Для сводки CSV достаточно стандартной библиотеки. Зависимости ниже нужны для Excel.
+
+```sh
+python -m pip install -r skills/one-c-supplier-performance/scripts/requirements.txt
+python skills/one-c-supplier-performance/scripts/test_suppliers.py
+python skills/one-c-supplier-performance/scripts/suppliers.py skills/one-c-supplier-performance/sample.csv --as-of 2026-12-16 --min-orders 3 --top 0 --xlsx suppliers.xlsx
+```
+
+Отчёт содержит обзор, рейтинг, позиции, цены, операции и список проверок. Сравнивайте поставщиков на сопоставимых заказах и смотрите на число наблюдений. Место в рейтинге определяется по OTIF. [Описание выгрузки, формул и ограничений](skills/one-c-supplier-performance/SKILL.md).
 
 ## Прогноз спроса и план закупок в 1С для Codex
 
