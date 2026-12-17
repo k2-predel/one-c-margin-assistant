@@ -1,6 +1,27 @@
 # Gross margin assistant for 1C exports
 
-[Live demo](https://k2-predel.github.io/one-c-margin-assistant/) · [Margin skill](skills/one-c-financial-analyst/) · [Inventory skill](skills/one-c-stock-analyst/) · [Procurement skill](skills/one-c-procurement-analyst/) · [Receivables skill](skills/one-c-receivables-analyst/) · [Cash flow skill](skills/one-c-cashflow-forecaster/) · [Customer profitability](skills/one-c-customer-profitability/) · [Sample sales](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [Русский](README.md)
+[Live demo](https://k2-predel.github.io/one-c-margin-assistant/) · [Margin skill](skills/one-c-financial-analyst/) · [Inventory skill](skills/one-c-stock-analyst/) · [Procurement skill](skills/one-c-procurement-analyst/) · [Receivables skill](skills/one-c-receivables-analyst/) · [Cash flow skill](skills/one-c-cashflow-forecaster/) · [Customer profitability](skills/one-c-customer-profitability/) · [ABC/XYZ](skills/one-c-abc-xyz/) · [Sample sales](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [Русский](README.md)
+
+## Codex skill for 1C ABC/XYZ assortment analysis
+
+[one-c-abc-xyz](skills/one-c-abc-xyz/SKILL.md) compares the contribution of each SKU to revenue and gross profit. XYZ measures variation in monthly units sold. The four worksheets cover the matrix, SKU details, monthly source rows and exceptions.
+
+In the [June–November 2026 sample](skills/one-c-abc-xyz/sample.csv), 600 pumps generate RUB 2.7 million in revenue and RUB 6,000 in gross profit. The same number of filters generates RUB 360,000 in gross profit on RUB 1.2 million in revenue. Pumps move from AX to CX when ranked by profit. Filters stay in AY. Check discounts and purchase prices on the pumps before increasing orders.
+
+The revenue matrix covers 10 of 13 SKUs. Missing months, stockouts and zero sales explain the three exclusions. The profit matrix covers nine SKUs because another item has a loss. Totals retain every row in the selected period. The default thresholds are configurable.
+
+```text
+$skill-installer Install https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-abc-xyz
+$one-c-abc-xyz Compare the June–November 2026 sample by sales and gross profit. Export both matrices to Excel and explain what to check before replenishment.
+```
+
+Run from the repository root with Python 3.10+. Excel support uses the packages below. CSV/TSV summaries need only the standard library. Use one row per SKU per closed month and the Russian headers in the sample.
+
+```sh
+python -m pip install -r skills/one-c-abc-xyz/scripts/requirements.txt
+python skills/one-c-abc-xyz/scripts/test_abc_xyz.py
+python skills/one-c-abc-xyz/scripts/abc_xyz.py skills/one-c-abc-xyz/sample.csv --start 2026-06 --end 2026-11 --metric profit --xlsx profit.xlsx
+```
 
 ## Codex skill for 1C customer profitability
 

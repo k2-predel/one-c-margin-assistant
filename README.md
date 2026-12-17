@@ -1,10 +1,49 @@
 # ИИ-ассистент для анализа выгрузок из 1С
 
-[Открыть демо](https://k2-predel.github.io/one-c-margin-assistant/) · [Маржа](skills/one-c-financial-analyst/) · [Запасы](skills/one-c-stock-analyst/) · [Закупки в Codex](skills/one-c-procurement-analyst/) · [Дебиторка в Codex](skills/one-c-receivables-analyst/) · [Кассовые разрывы](skills/one-c-cashflow-forecaster/) · [Рентабельность клиентов](skills/one-c-customer-profitability/) · [Образец продаж](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [English](README.en.md)
+[Открыть демо](https://k2-predel.github.io/one-c-margin-assistant/) · [Маржа](skills/one-c-financial-analyst/) · [Запасы](skills/one-c-stock-analyst/) · [Закупки в Codex](skills/one-c-procurement-analyst/) · [Дебиторка в Codex](skills/one-c-receivables-analyst/) · [Кассовые разрывы](skills/one-c-cashflow-forecaster/) · [Рентабельность клиентов](skills/one-c-customer-profitability/) · [ABC/XYZ ассортимента](skills/one-c-abc-xyz/) · [Образец продаж](sample.csv) · [Drandidis-AI](https://drandidis-ai.ru/solution-one-c.html) · [English](README.en.md)
 
 Как маржа могла вырасти, если за месяц заработали меньше? Ассистент отвечает на вопросы о продажах и возвратах по строкам выгрузки. Любое число в сводке можно проверить по исходным документам.
 
 ![Два возврата на одну сумму меняют маржу в разные стороны](margin.svg)
+
+## ABC/XYZ-анализ ассортимента в 1С для Codex
+
+[Скилл для анализа ассортимента](skills/one-c-abc-xyz/SKILL.md) показывает, какие товары обеспечивают оборот, какие приносят валовую прибыль и как меняется количество продаж от месяца к месяцу. На листе «Товары» оба класса ABC видны рядом.
+
+В [учебной выгрузке за июнь–ноябрь 2026 года](skills/one-c-abc-xyz/sample.csv) магазин продал по 600 насосов и фильтров. Какой из этих товаров важнее для прибыли?
+
+| Товар | Выручка | Валовая прибыль | Группа по выручке | Группа по прибыли |
+|---|---:|---:|:---:|:---:|
+| Насос циркуляционный | 2 700 000 ₽ | 6 000 ₽ | AX | CX |
+| Фильтр магистральный | 1 200 000 ₽ | 360 000 ₽ | AY | AY |
+| Станция полива | 900 000 ₽ | 180 000 ₽ | AZ | AZ |
+
+На одном насосе остаётся 10 ₽, на одном фильтре — 600 ₽ до прочих расходов. По насосам стоит проверить закупочную цену и скидки. У станций полива продажи упали со 180 в июне до 10 в ноябре. Перед изменением заказа сравните эти месяцы с прошлым сезоном.
+
+В отчёте четыре листа с матрицей, деталями каждого артикула, месячными продажами и проверками. Из 13 товаров в матрицу выручки входят 10. Три исключения — пропущенные месяцы, дефицит и нулевые продажи. В матрицу прибыли входят 9 товаров, поскольку у одной позиции убыток. В итогах сохранены все 13.
+
+Установка в Codex
+
+```text
+$skill-installer Установи https://github.com/k2-predel/one-c-margin-assistant/tree/main/skills/one-c-abc-xyz
+```
+
+Первый запрос
+
+```text
+$one-c-abc-xyz Сравни ассортимент из учебной выгрузки за июнь–ноябрь 2026 года по выручке и валовой прибыли. Какие товары проверить перед закупкой и почему? Собери обе матрицы в Excel.
+```
+
+Локальный запуск из корня репозитория с Python 3.10 или новее. Для сводки CSV достаточно Python. Для Excel установите зависимости из файла ниже.
+
+```sh
+python -m pip install -r skills/one-c-abc-xyz/scripts/requirements.txt
+python skills/one-c-abc-xyz/scripts/test_abc_xyz.py
+python skills/one-c-abc-xyz/scripts/abc_xyz.py skills/one-c-abc-xyz/sample.csv --start 2026-06 --end 2026-11 --metric revenue --xlsx revenue.xlsx
+python skills/one-c-abc-xyz/scripts/abc_xyz.py skills/one-c-abc-xyz/sample.csv --start 2026-06 --end 2026-11 --metric profit --xlsx profit.xlsx
+```
+
+Укажите по одной строке на товар за каждый закрытый месяц. Пороги ABC и XYZ можно менять. Для расчёта XYZ по умолчанию нужно шесть месяцев. [Описание полей, формул и исключений](skills/one-c-abc-xyz/SKILL.md). Веб-демо выше относится к расчёту маржи.
 
 ## Рентабельность клиентов в 1С для Codex
 
