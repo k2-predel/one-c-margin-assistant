@@ -25,6 +25,8 @@
 
 ## Финансовый аналитик 1С для Codex
 
+[Проверка расчёта и график](skills/one-c-financial-analyst/README.md) · [Изменить числа в калькуляторе](https://k2-predel.github.io/one-c-margin-assistant/calculators.html#margin)
+
 [Скилл $one-c-financial-analyst](skills/one-c-financial-analyst/SKILL.md) сравнивает периоды, ищет убыточные заказы, показывает вклад товаров в изменение прибыли и формирует Excel с диаграммой и расшифровкой до документов. В [учебном примере](skills/one-c-financial-analyst/sample.csv) маржа в декабре выросла с 28% до 30% по сравнению с октябрём, а валовая прибыль сократилась с 28 000 до 24 000 ₽. Разницу объясняет [возврат двух редукторов ВЗ-018 по заказу З-502](margin.md).
 
 Скилл работает в рублях. В CSV, TSV и на выбранном листе XLSX он проверяет столбец «Валюта», если тот есть. Проверка охватывает и файл сравнения. При пустой ячейке или другой валюте расчёт остановится до применения фильтров и создания отчёта.
@@ -53,6 +55,8 @@ python skills/one-c-financial-analyst/scripts/test_analyst.py
 <a name="one-c-receivables-analyst"></a>
 
 ## Дебиторская задолженность в 1С для Codex
+
+[Проверка расчёта и график](skills/one-c-receivables-analyst/README.md) · [Изменить числа в калькуляторе](https://k2-predel.github.io/one-c-margin-assistant/calculators.html#debt)
 
 Клиент должен 365 000 ₽ и уже перечислил 80 000 ₽ по другому договору. Сколько просрочено? [Скилл для анализа дебиторской задолженности](skills/one-c-receivables-analyst/SKILL.md) покажет оба договора отдельно. Пока назначение аванса не сверено, в просрочке останутся все 365 000 ₽.
 
@@ -87,6 +91,8 @@ python skills/one-c-receivables-analyst/scripts/receivables.py skills/one-c-rece
 <a name="one-c-cashflow-forecaster"></a>
 
 ## Прогноз кассовых разрывов в 1С для Codex
+
+[Проверка расчёта и график](skills/one-c-cashflow-forecaster/README.md) · [Изменить числа в калькуляторе](https://k2-predel.github.io/one-c-margin-assistant/calculators.html#cash)
 
 К 28 декабря у завода по плану останется 220 000 ₽. Почему уже 16 декабря ему может не хватить денег на аренду? [Скилл для прогноза кассовых разрывов](skills/one-c-cashflow-forecaster/SKILL.md) показывает остаток по дням и связывает каждую выплату с документом.
 
@@ -125,6 +131,8 @@ python skills/one-c-cashflow-forecaster/scripts/cashflow.py skills/one-c-cashflo
 <a name="one-c-sales-plan-fact"></a>
 
 ## План-факт продаж и валовой прибыли в 1С для Codex
+
+[Проверка расчёта и график](skills/one-c-sales-plan-fact/README.md) · [Изменить числа в калькуляторе](https://k2-predel.github.io/one-c-margin-assistant/calculators.html#plan)
 
 Выручка превысила план на 10 %, а валовая прибыль отстала на 20 %. Какие сделки проверить первыми? [Скилл для сравнения плана с фактом](skills/one-c-sales-plan-fact/SKILL.md) связывает показатели компании с подразделениями, менеджерами, товарами, клиентами и строками документов.
 
@@ -166,6 +174,8 @@ python skills/one-c-sales-plan-fact/scripts/plan_fact.py skills/one-c-sales-plan
 <a name="one-c-customer-profitability"></a>
 
 ## Рентабельность клиентов в 1С для Codex
+
+[Проверка расчёта и график](skills/one-c-customer-profitability/README.md) · [Изменить числа в калькуляторе](https://k2-predel.github.io/one-c-margin-assistant/calculators.html#client)
 
 Крупнейший покупатель принёс заводу миллион рублей выручки. Почему на его заказах потеряли 25 000 ₽? [Скилл для анализа клиентов](skills/one-c-customer-profitability/SKILL.md) сводит продажи, возвраты и прямые затраты по каждому покупателю. В [учебной выгрузке](skills/one-c-customer-profitability/sample.csv) за 1–15 декабря 2026 года у двух покупателей почти одинаковая валовая прибыль.
 
@@ -211,6 +221,8 @@ python skills/one-c-customer-profitability/scripts/profitability.py skills/one-c
 
 ## Складские остатки и неликвиды 1С для Codex
 
+[Проверка расчёта и график](skills/one-c-stock-analyst/README.md) · [Изменить числа в калькуляторе](https://k2-predel.github.io/one-c-margin-assistant/calculators.html#stock)
+
 Стоит ли покупать ещё десять редукторов в Ростове, если в Таганроге лежат двадцать свободных? [Скилл для склада](skills/one-c-stock-analyst/SKILL.md) оценивает спрос по каждому складу и подбирает варианты перемещения. Резервы под заказы, отмеченные особые запасы и товары без достаточной истории в излишки не попадают.
 
 В [учебном примере](skills/one-c-stock-analyst/sample.csv) на двух складах лежит товар на 1 055 200 ₽. За последние 90 дней не было продаж по свободным запасам на 280 000 ₽. Ещё 180 000 ₽ составляет избыток ходового товара при целевом запасе на 45 дней. Если изменить цель до 60 дней, избыток снизится до 138 000 ₽. Так можно проверить, насколько решение зависит от нормы закупки. Все суммы даны по себестоимости. Фактическая выгода зависит от спроса, сроков и стоимости перевозки.
@@ -240,6 +252,8 @@ python skills/one-c-stock-analyst/scripts/inventory.py skills/one-c-stock-analys
 <a name="one-c-procurement-analyst"></a>
 
 ## Анализ закупок и переплат в 1С для Codex
+
+[Проверка расчёта и график](skills/one-c-procurement-analyst/README.md) · [Изменить числа в калькуляторе](https://k2-predel.github.io/one-c-margin-assistant/calculators.html#purchase)
 
 Завод купил 100 подшипников по 2 580 ₽. В спецификации на дату закупки стоит 2 400 ₽. Какие документы стоит поднять и где есть повод поторговаться? [Скилл для закупок](skills/one-c-procurement-analyst/SKILL.md) разделяет эти два вопроса.
 
@@ -276,6 +290,8 @@ python skills/one-c-procurement-analyst/scripts/procurement.py skills/one-c-proc
 <a name="one-c-abc-xyz"></a>
 
 ## ABC/XYZ-анализ ассортимента в 1С для Codex
+
+[Проверка расчёта и график](skills/one-c-abc-xyz/README.md) · [Изменить числа в калькуляторе](https://k2-predel.github.io/one-c-margin-assistant/calculators.html#mix)
 
 [Скилл для анализа ассортимента](skills/one-c-abc-xyz/SKILL.md) показывает, какие товары обеспечивают оборот, какие приносят валовую прибыль и как меняется количество продаж от месяца к месяцу. На листе «Товары» оба класса ABC видны рядом.
 
@@ -317,6 +333,8 @@ python skills/one-c-abc-xyz/scripts/abc_xyz.py skills/one-c-abc-xyz/sample.csv -
 <a name="one-c-demand-planner"></a>
 
 ## Прогноз спроса и план закупок в 1С для Codex
+
+[Проверка расчёта и график](skills/one-c-demand-planner/README.md) · [Изменить числа в калькуляторе](https://k2-predel.github.io/one-c-margin-assistant/calculators.html#order)
 
 [Скилл для закупщика](skills/one-c-demand-planner/SKILL.md) рассчитывает, что заказать сегодня, когда поставка нужна на складе и где товар закончится раньше. В Excel можно проверить прогноз, срок, резерв, поступления по дням, страховой запас, упаковку и стоимость каждой новой партии.
 
@@ -360,6 +378,8 @@ python skills/one-c-demand-planner/scripts/demand.py skills/one-c-demand-planner
 
 ## Анализ эффективности поставщиков в 1С для Codex
 
+[Проверка расчёта и график](skills/one-c-supplier-performance/README.md) · [Изменить числа в калькуляторе](https://k2-predel.github.io/one-c-margin-assistant/calculators.html#otif)
+
 По каждой позиции первая партия пришла вовремя. Почему при этом каждый четвёртый заказ выполнен с нарушением? [Скилл для оценки поставщиков](skills/one-c-supplier-performance/SKILL.md) сопоставляет заказы, частичные приёмки, возвраты и замены по документам.
 
 На [учебных данных](skills/one-c-supplier-performance/sample.csv) к концу 16 декабря 2026 года наступили сроки по 12 заказам из 13. Только 9 из них выполнены вовремя и полностью. Доля таких заказов (OTIF) составила 75%.
@@ -398,6 +418,8 @@ python skills/one-c-supplier-performance/scripts/suppliers.py skills/one-c-suppl
 <a name="one-c-sales-decline"></a>
 
 ## Анализ причин падения продаж в 1С для Codex
+
+[Проверка расчёта и график](skills/one-c-sales-decline/README.md) · [Изменить числа в калькуляторе](https://k2-predel.github.io/one-c-margin-assistant/calculators.html#decline)
 
 Выручка снизилась на четверть. С чего начать разговор с отделом продаж? [Скилл для разбора падения продаж](skills/one-c-sales-decline/SKILL.md) сводит изменение до копейки и позволяет перейти от суммы к покупателю, товару и документу.
 
@@ -443,6 +465,8 @@ python skills/one-c-sales-decline/scripts/sales_decline.py skills/one-c-sales-de
 
 ## Анализ скидок и потерянной валовой прибыли в 1С для Codex
 
+[Проверка расчёта и график](skills/one-c-discount-analyst/README.md) · [Изменить числа в калькуляторе](https://k2-predel.github.io/one-c-margin-assistant/calculators.html#discount)
+
 У клиента скидка 25 %, у другого всего 11 %. С кем стоит обсуждать цену? [Скилл для анализа скидок](skills/one-c-discount-analyst/SKILL.md) сравнивает каждую строку с действовавшим прайсом и согласованным лимитом, вычитает возвраты и показывает, как изменится валовая прибыль, если часть заказов уйдёт.
 
 В [учебной выгрузке за ноябрь](skills/one-c-discount-analyst/sample.csv) после возвратов осталось товара на 800 000 ₽ по прайсу. Клиенты получили скидки на 99 000 ₽, а надбавки составили 2 000 ₽. Выручка получилась 703 000 ₽. В трёх позициях скидка превысила лимит на общую сумму 20 500 ₽.
@@ -483,6 +507,8 @@ python skills/one-c-discount-analyst/scripts/discounts.py skills/one-c-discount-
 <a name="one-c-customer-churn"></a>
 
 ## Отток клиентов и прогноз потери выручки в 1С
+
+[Проверка расчёта и график](skills/one-c-customer-churn/README.md) · [Изменить числа в калькуляторе](https://k2-predel.github.io/one-c-margin-assistant/calculators.html#churn)
 
 Завод обычно заказывает комплектующие на 120 000 ₽ каждые 20 дней. Прошло 44 дня. Сколько выручки под риском на ближайший месяц? [Скилл для Codex](skills/one-c-customer-churn/SKILL.md) сравнивает паузу с ритмом самого покупателя. Для завода обычный оборот на 30 дней равен 180 000 ₽. Менеджеру стоит проверить, есть ли открытый заказ и когда запланирована следующая закупка.
 
@@ -526,6 +552,8 @@ python skills/one-c-customer-churn/scripts/churn.py skills/one-c-customer-churn/
 <a name="one-c-market-basket"></a>
 
 ## Анализ корзины и поиск допродаж в 1С
+
+[Проверка расчёта и график](skills/one-c-market-basket/README.md) · [Изменить числа в калькуляторе](https://k2-predel.github.io/one-c-margin-assistant/calculators.html#basket)
 
 Что предложить покупателю дрели? В [учебной выгрузке](skills/one-c-market-basket/sample.csv) чаще всего встречается упаковочная лента. Но в половине заказов с дрелью есть набор свёрл Д12. Во всей выборке свёрла встречаются лишь в 7 из 53 заказов. [Скилл для Codex](skills/one-c-market-basket/SKILL.md) сравнивает эти частоты, учитывает возвраты и подбирает дополнение, которого клиент ещё не покупал.
 

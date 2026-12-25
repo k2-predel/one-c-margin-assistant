@@ -1,5 +1,9 @@
 # Gross margin assistant for 1C exports
 
+[Business calculators in Russian](https://k2-predel.github.io/one-c-margin-assistant/calculators.html) · [14 examples](skills.en.md) · [Source and reference checks](examples.py)
+
+Run `python examples.py --all` with Python 3.10+ to reproduce the 14 bundled cases. Run `node --test calculator.test.js` to check the 16 calculator scenarios.
+
 Why did gross margin rise while gross profit fell? In the sample, a customer returned two gearboxes. Their margin was 20%, below the 28% average across all sales. The remaining sales earned **30%**, but gross profit fell from **RUB 28,000 to RUB 24,000**.
 
 [Try the margin demo](https://k2-predel.github.io/one-c-margin-assistant/?return=reducers) · [Browse 14 Codex skills](https://k2-predel.github.io/one-c-margin-assistant/catalog.html) · [Discuss a pilot](https://drandidis-ai.ru/solution-one-c.html#pilot)

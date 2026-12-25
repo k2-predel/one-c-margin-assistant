@@ -1,5 +1,9 @@
 # ИИ-ассистент для анализа выгрузок из 1С
 
+[Бесплатные калькуляторы](https://k2-predel.github.io/one-c-margin-assistant/calculators.html) · [14 разборов по данным 1С](skills.md) · [Код проверок](examples.py)
+
+Команда `python examples.py --all` воспроизводит 14 учебных примеров на Python 3.10+. Для проверки 16 калькуляторов запустите `node --test calculator.test.js`.
+
 Почему маржа выросла, а валовая прибыль упала? В учебном примере покупатель вернул два редуктора. На редукторах магазин зарабатывал 20% выручки, а по всем товарам в среднем 28%. После возврата маржа выросла **до 30%**, а валовая прибыль сократилась **с 28 000 до 24 000 ₽**.
 
 [Проверить маржу в демо](https://k2-predel.github.io/one-c-margin-assistant/?return=reducers) · [Выбрать из 14 скиллов Codex](https://k2-predel.github.io/one-c-margin-assistant/catalog.html) · [Обсудить пилот](https://drandidis-ai.ru/solution-one-c.html#pilot)

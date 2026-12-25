@@ -25,6 +25,8 @@ Run commands from the **repository root** with Python 3.10 or newer. For a text 
 
 ## Codex skill for 1C financial analysis
 
+[Worked example and chart](skills/one-c-financial-analyst/README.en.md) · [Interactive calculator in Russian](https://k2-predel.github.io/one-c-margin-assistant/calculators.html#margin)
+
 The [one-c-financial-analyst skill](skills/one-c-financial-analyst/SKILL.md) compares periods, identifies unprofitable orders and traces changes in gross profit to source documents. In the [three-month sample](skills/one-c-financial-analyst/sample.csv), margin rose from 28% in October to 30% in December while gross profit fell from RUB 28,000 to RUB 24,000. [Trace the change to return ВЗ-018 on order З-502](margin.en.md). CSV and TSV analysis uses Python 3.10+ and the standard library. Optional [Excel dependencies](skills/one-c-financial-analyst/scripts/requirements.txt) support reading flat XLSX sheets and writing an executive workbook with a chart and line items.
 
 This skill expects RUB. It checks the optional **Валюта** column in CSV, TSV and the selected XLSX sheet, including a separate comparison file. A blank currency or a foreign currency stops the run before filtering or writing the report.
@@ -40,6 +42,8 @@ The scripts read files locally. Command output may enter the Codex conversation.
 <a name="one-c-receivables-analyst"></a>
 
 ## Codex skill for 1C accounts receivable
+
+[Worked example and chart](skills/one-c-receivables-analyst/README.en.md) · [Interactive calculator in Russian](https://k2-predel.github.io/one-c-margin-assistant/calculators.html#debt)
 
 [one-c-receivables-analyst](skills/one-c-receivables-analyst/SKILL.md) groups open balances by customer, installment and days past due. Credits stay separate until reconciled. Customer promises do not move contractual due dates. The workbook includes a summary, document details, customer totals and a due date calendar.
 
@@ -57,6 +61,8 @@ Requires Python 3.10+ and a dated RUB balance export in CSV, TSV or XLSX with Ru
 
 ## Codex skill for 1C cash flow forecasting
 
+[Worked example and chart](skills/one-c-cashflow-forecaster/README.en.md) · [Interactive calculator in Russian](https://k2-predel.github.io/one-c-margin-assistant/calculators.html#cash)
+
 [one-c-cashflow-forecaster](skills/one-c-cashflow-forecaster/SKILL.md) uses an opening cash balance and a local payment calendar to find the first shortfall, peak funding gap and recovery dates. It checks the target reserve separately and shows what happens if payments go out before same-day receipts.
 
 The [sample calendar](skills/one-c-cashflow-forecaster/sample.csv) starts with RUB 500,000 on December 15, 2026. By December 28 the plan ends at RUB 220,000, yet on December 16 rent leaves an RUB 80,000 gap. Delaying unconfirmed receipts by seven days raises the peak shortfall to RUB 400,000. Counting only confirmed receipts raises it to RUB 410,000. All scenarios keep the same payments. The workbook includes an overview, daily balances, gap periods and source documents.
@@ -72,6 +78,8 @@ Use Python 3.10+ with a CSV, TSV or XLSX payment calendar in RUB with Russian he
 <a name="one-c-sales-plan-fact"></a>
 
 ## Sales and gross profit against plan in 1C
+
+[Worked example and chart](skills/one-c-sales-plan-fact/README.en.md) · [Interactive calculator in Russian](https://k2-predel.github.io/one-c-margin-assistant/calculators.html#plan)
 
 [one-c-sales-plan-fact](skills/one-c-sales-plan-fact/SKILL.md) reconciles monthly targets with sales and returns. Compare revenue, cost of sales, gross profit and gross margin by department, manager, product and customer where the plan supports that detail.
 
@@ -94,6 +102,8 @@ Python 3.10+ runs the CSV summary without extra packages. Use `--from-month 2026
 
 ## Codex skill for 1C customer profitability
 
+[Worked example and chart](skills/one-c-customer-profitability/README.en.md) · [Interactive calculator in Russian](https://k2-predel.github.io/one-c-margin-assistant/calculators.html#client)
+
 [one-c-customer-profitability](skills/one-c-customer-profitability/SKILL.md) reconciles discounted sales, returns, cost of goods sold and direct expenses by customer. The workbook shows contribution before shared overhead, contribution margin, and the separate cost reductions needed to break even or reach a target at constant revenue.
 
 In the [December 1–15, 2026 sample](skills/one-c-customer-profitability/sample.csv), the largest buyer has RUB 1,000,000 in net sales. Delivery, service and other direct costs total RUB 225,000 against RUB 200,000 in gross profit. This customer contributes −2.5% of sales. Another buyer contributes 25% on RUB 650,000. Missing costs and returns tied to earlier periods are flagged for review.
@@ -110,6 +120,8 @@ Use Python 3.10+ with a local CSV, TSV or XLSX export in RUB excluding VAT. Use 
 
 ## Codex skill for 1C inventory and dead stock
 
+[Worked example and chart](skills/one-c-stock-analyst/README.en.md) · [Interactive calculator in Russian](https://k2-predel.github.io/one-c-margin-assistant/calculators.html#stock)
+
 [one-c-stock-analyst](skills/one-c-stock-analyst/SKILL.md) uses an inventory snapshot and sales quantities by warehouse and SKU. It separates reserved stock, exceptions and short histories from potential dead stock, estimates excess inventory at cost and suggests transfers for review. In the [two-warehouse example](skills/one-c-stock-analyst/sample.csv), changing the target from 45 to 60 days reduces the estimated excess from RUB 180,000 to RUB 138,000. The value of stock under review does not predict cash savings.
 
 ```text
@@ -123,6 +135,8 @@ CSV and TSV use the Python 3.10+ standard library. For Excel support, run `pytho
 <a name="one-c-procurement-analyst"></a>
 
 ## Codex skill for 1C procurement analysis
+
+[Worked example and chart](skills/one-c-procurement-analyst/README.en.md) · [Interactive calculator in Russian](https://k2-predel.github.io/one-c-margin-assistant/calculators.html#purchase)
 
 [one-c-procurement-analyst](skills/one-c-procurement-analyst/SKILL.md) checks purchase amounts against applicable contract prices. Where no contract is supplied, it compares equivalent orders including freight against the median of the latest eligible purchases from other suppliers. Defaults are a 90-day lookback, at least two other suppliers and a 5% threshold for peer comparisons.
 
@@ -139,6 +153,8 @@ Python 3.10+ reads CSV and TSV locally. For Excel install [these dependencies](s
 <a name="one-c-abc-xyz"></a>
 
 ## Codex skill for 1C ABC/XYZ assortment analysis
+
+[Worked example and chart](skills/one-c-abc-xyz/README.en.md) · [Interactive calculator in Russian](https://k2-predel.github.io/one-c-margin-assistant/calculators.html#mix)
 
 [one-c-abc-xyz](skills/one-c-abc-xyz/SKILL.md) compares the contribution of each SKU to revenue and gross profit. XYZ measures variation in monthly units sold. The four worksheets cover the matrix, SKU details, monthly source rows and exceptions.
 
@@ -163,6 +179,8 @@ python skills/one-c-abc-xyz/scripts/abc_xyz.py skills/one-c-abc-xyz/sample.csv -
 
 ## Codex skill for 1C demand forecasting and purchase planning
 
+[Worked example and chart](skills/one-c-demand-planner/README.en.md) · [Interactive calculator in Russian](https://k2-predel.github.io/one-c-margin-assistant/calculators.html#order)
+
 [one-c-demand-planner](skills/one-c-demand-planner/SKILL.md) estimates weekly unit sales and projects stock for each day through the next replenishment cycle. It considers reservations, scheduled receipts, lead time, safety stock, minimum orders and pack multiples. A separate alert shows when a regular order would arrive too late.
 
 In the [December 14, 2026 sample](skills/one-c-demand-planner/sample.csv), six of eight SKUs have enough usable history. Four new orders cost RUB 474,498. Pumps have 30 free units and 20 incoming against 140 expected sales and a safety target of 15. The gap of 105 rounds up to 108 pumps in packs of 12. The first shortage is projected for December 17, four days before the regular order arrives. Bring part of the supply forward and recalculate before purchasing.
@@ -185,6 +203,8 @@ With 12 uninterrupted weeks of sales without shortages, the planner compares fou
 <a name="one-c-supplier-performance"></a>
 
 ## Codex skill for supplier performance in 1C
+
+[Worked example and chart](skills/one-c-supplier-performance/README.en.md) · [Interactive calculator in Russian](https://k2-predel.github.io/one-c-margin-assistant/calculators.html#otif)
 
 [one-c-supplier-performance](skills/one-c-supplier-performance/SKILL.md) links orders to partial receipts, supplier returns and replacements. It ranks suppliers by on-time in-full delivery (OTIF). Cost-weighted fill and return rates, delays, open quantities and changes in agreed unit prices appear separately.
 
@@ -209,6 +229,8 @@ Suppliers below the minimum order count are shown without a rank. Later returns 
 
 ## Codex skill for investigating a decline in 1C sales
 
+[Worked example and chart](skills/one-c-sales-decline/README.en.md) · [Interactive calculator in Russian](https://k2-predel.github.io/one-c-margin-assistant/calculators.html#decline)
+
 [one-c-sales-decline](skills/one-c-sales-decline/SKILL.md) explains changes in net sales across two periods, down to the customer, SKU and document. It separates changes in volume, price, discounts and returns from customers and product purchases present in just one period. Missing discount data means the price effect includes discounts.
 
 In the [sample](skills/one-c-sales-decline/sample.csv), net sales fall from RUB 1,000,000 to RUB 750,000. One customer accounted for RUB 200,000 in the first four weeks and made no purchases in the next four. Check the ordering cycle before concluding that this customer has left. Another customer bought 70 pumps instead of 100. Document РТ-204 flags a stockout. Check the original order and daily inventory before attributing the decrease to shortages.
@@ -232,6 +254,8 @@ The six worksheets include a signed contribution chart, customer, product and cu
 
 ## Sales discounts and gross profit at risk in 1C
 
+[Worked example and chart](skills/one-c-discount-analyst/README.en.md) · [Interactive calculator in Russian](https://k2-predel.github.io/one-c-margin-assistant/calculators.html#discount)
+
 [one-c-discount-analyst](skills/one-c-discount-analyst/SKILL.md) compares transaction prices with the applicable price list and discount limits. It matches returns to original sales, accounts for documented exceptions and shows how much volume each repriced deal can lose before gross profit falls.
 
 The [November 2026 example](skills/one-c-discount-analyst/sample.csv) has RUB 99,000 in discounts. Three lines exceed their limits by RUB 20,500. If those prices rise to the minimum allowed, gross profit could increase from RUB 182,000 to RUB 202,500 at unchanged volume. Losing 10% of the affected volume leaves a RUB 3,900 gain. Losing 15% creates a RUB 4,400 shortfall. These scenarios assume unchanged unit costs. Missing limits are flagged separately.
@@ -252,6 +276,8 @@ Use Python 3.10+. The CSV summary uses the standard library. Run again with `--v
 <a name="one-c-customer-churn"></a>
 
 ## Customer churn and revenue at risk in 1C
+
+[Worked example and chart](skills/one-c-customer-churn/README.en.md) · [Interactive calculator in Russian](https://k2-predel.github.io/one-c-margin-assistant/calculators.html#churn)
 
 A factory usually buys RUB 120,000 in components every 20 days. Its last order was 44 days ago. [one-c-customer-churn](skills/one-c-customer-churn/SKILL.md) estimates a normal 30-day run rate of RUB 180,000 for that account. Check outstanding orders and the procurement schedule before assuming the customer has left.
 
@@ -282,6 +308,8 @@ python skills/one-c-customer-churn/scripts/churn.py skills/one-c-customer-churn/
 <a name="one-c-market-basket"></a>
 
 ## Market basket analysis and cross-selling in 1C
+
+[Worked example and chart](skills/one-c-market-basket/README.en.md) · [Interactive calculator in Russian](https://k2-predel.github.io/one-c-margin-assistant/calculators.html#basket)
 
 What would you offer a drill buyer? Packing tape is the most common item in the [fictional orders](skills/one-c-market-basket/sample.csv). Drill bits appear in just 7 of 53 baskets overall, yet 5 of the 10 orders with a drill include bits. [one-c-market-basket](skills/one-c-market-basket/SKILL.md) compares both rates and suggests previously unpurchased items for each customer's latest shopping day. A returned item stays excluded from that customer's suggestions.
 
